@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0.0",
+  "license": "MIT",
+  "last_verified_utc": "2026-12-08T00:00:00Z",
+  "compact_count": 17,
+  "compacts": [
+    {
+      "slug": "nlc",
+      "code": "NLC",
+      "name": "Nurse Licensure Compact (NLC)",
+      "short_name": "NLC",
+      "roles": "Registered Nurses (RN) and Licensed Practical / Vocational Nurses (LPN/VN)",
+      "mechanism": "One multistate license issued by the primary state of residence (PSOR)",
+      "status_summary": "40 implemented states (41 enacted; verify Massachusetts implementation directly with the board).",
+      "official_url": "https://www.nursecompact.com/",
+      "official_label": "NCSBN Nurse Licensure Compact",
+      "verify_url": "https://www.nursys.com/LQC/LQCSearch.aspx",
+      "verify_label": "Nursys QuickConfirm",
+      "key_rule": "Only an active multistate license authorizes cross-state practice. A single-state license issued by an NLC state does not grant compact privileges.",
+      "employer_checks": [
+        "Verify whether the license type reads Multistate rather than Single State inside Nursys QuickConfirm.",
+        "Confirm the nurse’s primary state of residence (driver license, voter registration, federal tax return) matches the issuing compact state.",
+        "Track the 60-day application clock when a nurse permanently moves primary residence between two compact states.",
+        "Screen federal HHS OIG LEIE, SAM.gov, and state Medicaid exclusion lists separately from Nursys."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/nlc"
+    },
+    {
+      "slug": "imlc",
+      "code": "IMLC",
+      "name": "Interstate Medical Licensure Compact (IMLC)",
+      "short_name": "IMLC",
+      "roles": "Physicians (MD and DO)",
+      "mechanism": "Expedited pathway issuing separate state medical licenses via a Letter of Qualification (LOQ)",
+      "status_summary": "Active across 40+ member jurisdictions covering the majority of active US physicians.",
+      "official_url": "https://www.imlcc.org/",
+      "official_label": "Interstate Medical Licensure Compact Commission",
+      "verify_url": "https://www.docinfo.org/",
+      "verify_label": "FSMB DocInfo",
+      "key_rule": "IMLC is not a single multistate license. It issues individual, full licenses in each selected state, and each state enforces its own renewal cycle and CME rules.",
+      "employer_checks": [
+        "Record the specific state medical license number issued in the patient’s state, not just the State of Principal License (SPL).",
+        "Track separate renewal expiration dates, state board fees, and mandated CME topics for every state license.",
+        "Pair medical licensure with state controlled-substance registration (CSR) and state-specific DEA registration where prescribing occurs.",
+        "Run NPDB queries and hospital privileging separately for each employing entity."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/imlc"
+    },
+    {
+      "slug": "aprn-compact",
+      "code": "APRN",
+      "name": "APRN Compact",
+      "short_name": "APRN Compact",
+      "roles": "Nurse Practitioners (NP), CRNAs, CNMs, and Clinical Nurse Specialists (CNS)",
+      "mechanism": "Multistate APRN license (enacted; activates once seven states enact statutory threshold)",
+      "status_summary": "Enacted by a subset of states; check live NCSBN activation count before assuming multistate APRN privileges.",
+      "official_url": "https://www.aprncompact.com/",
+      "official_label": "NCSBN APRN Compact",
+      "verify_url": "https://www.nursys.com/LQC/LQCSearch.aspx",
+      "verify_label": "Nursys QuickConfirm",
+      "key_rule": "Until the APRN Compact reaches full statutory implementation, NPs and CRNAs must hold an active APRN license in every state where patients receive care.",
+      "employer_checks": [
+        "Confirm separate APRN licensure in the patient state even when the underlying RN holds an active NLC multistate license.",
+        "Verify national certification (AANP, ANCC, NBCRNA, AMCB) and state prescriptive authority dates.",
+        "Check collaborative practice agreement (CPA) or transition-to-practice hour rules before scheduling solo visits."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/aprn-compact"
+    },
+    {
+      "slug": "pa-compact",
+      "code": "PA",
+      "name": "PA Licensure Compact",
+      "short_name": "PA Compact",
+      "roles": "Physician Assistants / Physician Associates (PA)",
+      "mechanism": "Compact privilege granted on top of an unrestricted qualifying home-state PA license",
+      "status_summary": "Enacted above its seven-state activation threshold; commission actively onboarding operational data systems.",
+      "official_url": "https://www.pacompact.org/",
+      "official_label": "PA Licensure Compact Commission",
+      "verify_url": "https://www.nccpa.net/",
+      "verify_label": "NCCPA Certification Lookup",
+      "key_rule": "Verify whether the compact commission is actively issuing privileges in the target state before relying on a compact privilege instead of a state PA license.",
+      "employer_checks": [
+        "Check whether the target state accepts active PA Compact privileges or still requires direct state PA licensure.",
+        "Verify active NCCPA certification alongside the state PA license.",
+        "Document any state-required supervising or collaborating physician agreement, chart review cadence, and ratio cap."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/pa-compact"
+    },
+    {
+      "slug": "psypact",
+      "code": "PSYPACT",
+      "name": "Psychology Interjurisdictional Compact (PSYPACT)",
+      "short_name": "PSYPACT",
+      "roles": "Licensed Psychologists",
+      "mechanism": "Authority to Practice Interjurisdictional Telepsychology (APIT) and Temporary Authorization to Practice (TAP)",
+      "status_summary": "Operational across 40+ participating US jurisdictions for telepsychology and temporary in-person care.",
+      "official_url": "https://psypact.gov/",
+      "official_label": "PSYPACT Commission",
+      "verify_url": "https://www.verifypsypact.org/",
+      "verify_label": "VerifyPSYPACT Directory",
+      "key_rule": "Being licensed in a PSYPACT state is not enough on its own. The psychologist must hold an active APIT (telehealth) or TAP (in-person, up to 30 days/year) authorization.",
+      "employer_checks": [
+        "Confirm active APIT or TAP status directly on VerifyPSYPACT rather than assuming home-state licensure covers remote sessions.",
+        "Track both the underlying state psychology license and the annual ASPPB electronic interjurisdictional certificate or IPC renewal date.",
+        "Verify physical location of the psychologist during telepsychology sessions matches their declared home state."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/psypact"
+    },
+    {
+      "slug": "pt-compact",
+      "code": "PT",
+      "name": "Physical Therapy Compact (PT Compact)",
+      "short_name": "PT Compact",
+      "roles": "Physical Therapists (PT) and Physical Therapist Assistants (PTA)",
+      "mechanism": "Online purchase of state-specific compact privileges tied to an active home-state license",
+      "status_summary": "Actively issuing privileges across 30+ member states with real-time online verification.",
+      "official_url": "https://ptcompact.org/",
+      "official_label": "PT Compact Commission",
+      "verify_url": "https://ptcompact.org/ptc-states",
+      "verify_label": "PT Compact Verification & Map",
+      "key_rule": "Compact privilege expiration ties directly to the expiration date of the underlying home-state PT or PTA license.",
+      "employer_checks": [
+        "Verify the issued compact privilege number for the exact work state before day one.",
+        "Confirm completion of any state-specific jurisprudence exam required prior to privilege issuance.",
+        "Monitor the home-state license expiration date because a lapse voids every downstream compact privilege automatically."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/pt-compact"
+    },
+    {
+      "slug": "ot-compact",
+      "code": "OT",
+      "name": "Occupational Therapy Licensure Compact (OT Compact)",
+      "short_name": "OT Compact",
+      "roles": "Occupational Therapists (OT) and Occupational Therapy Assistants (OTA)",
+      "mechanism": "Compact privilege tied to an active unencumbered home-state license",
+      "status_summary": "Enacted by 30+ states; confirm live state-by-state privilege issuance status on the OT Compact Commission site.",
+      "official_url": "https://otcompact.gov/",
+      "official_label": "OT Compact Commission",
+      "verify_url": "https://otcompact.gov/compact-map/",
+      "verify_label": "OT Compact Map & Status",
+      "key_rule": "An OT or OTA must satisfy home-state licensure plus an FBI fingerprint background check before holding compact privileges.",
+      "employer_checks": [
+        "Confirm whether the work state has gone live with privilege issuance or still requires a state OT/OTA license.",
+        "Verify active NBCOT certification where required by facility bylaws or payers.",
+        "Check OIG LEIE and state Medicaid exclusions separately before clinical billing."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/ot-compact"
+    },
+    {
+      "slug": "aslp-ic",
+      "code": "ASLP-IC",
+      "name": "Audiology and Speech-Language Pathology Interstate Compact (ASLP-IC)",
+      "short_name": "ASLP-IC",
+      "roles": "Audiologists and Speech-Language Pathologists (SLP)",
+      "mechanism": "Compact privilege authorizing both in-person and telehealth practice across member states",
+      "status_summary": "Enacted across 30+ states; verify operational privilege issuance status directly with the ASLP-IC Commission.",
+      "official_url": "https://aslpcompact.com/",
+      "official_label": "ASLP-IC Commission",
+      "verify_url": "https://aslpcompact.com/compact-map/",
+      "verify_label": "ASLP-IC Map & Status",
+      "key_rule": "SLPs serving SNF residents or remote school districts must follow the scope-of-practice and Medicaid billing rules of the state where the patient is located.",
+      "employer_checks": [
+        "Confirm active privilege or state license in the state of patient care.",
+        "Check Medicare and state Medicaid enrollment status for billed speech or audiology services.",
+        "Verify clean home-state license standing with zero active encumbrances."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/aslp-ic"
+    },
+    {
+      "slug": "counseling-compact",
+      "code": "CC",
+      "name": "Counseling Compact",
+      "short_name": "Counseling Compact",
+      "roles": "Licensed Professional Counselors (LPC / LPCC / LCPC / LMHC)",
+      "mechanism": "Privilege to practice via home-state unrestricted independent counseling license",
+      "status_summary": "Enacted by 35+ states; verify active CompactConnect privilege availability per state.",
+      "official_url": "https://counselingcompact.gov/",
+      "official_label": "Counseling Compact Commission",
+      "verify_url": "https://counselingcompact.gov/map/",
+      "verify_label": "Counseling Compact Map",
+      "key_rule": "Only independently licensed counselors (60-semester-hour degree path plus post-graduate supervised experience) qualify; associate/provisional tiers are excluded.",
+      "employer_checks": [
+        "Confirm independent clinical counselor tier rather than provisional or associate licensure.",
+        "Verify privilege status directly with the commission before opening interstate telehealth schedules.",
+        "Align commercial payer and Medicaid enrollment in the patient’s state before submitting claims."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/counseling-compact"
+    },
+    {
+      "slug": "social-work-compact",
+      "code": "SW",
+      "name": "Social Work Licensure Compact",
+      "short_name": "Social Work Compact",
+      "roles": "Clinical, Master’s, and Bachelor’s Social Workers (LCSW, LMSW, LBSW)",
+      "mechanism": "Multistate license per tier (clinical, master’s, or bachelor’s) issued by the home state",
+      "status_summary": "Enacted above its seven-state activation threshold; confirm live multistate issuance dates per member state.",
+      "official_url": "https://swcompact.org/",
+      "official_label": "Social Work Licensure Compact Commission",
+      "verify_url": "https://swcompact.org/compact-map/",
+      "verify_label": "Social Work Compact Map",
+      "key_rule": "Clinical billing authority (e.g., Medicare/commercial psychotherapy) still follows the exact clinical tier (LCSW) and payer enrollment in the patient state.",
+      "employer_checks": [
+        "Match license category (clinical, master’s, or bachelor’s) strictly against billed service codes.",
+        "Verify whether the state board is actively issuing multistate social work licenses.",
+        "Pair licensure checks with OIG LEIE, SAM.gov, and state Medicaid exclusions."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/social-work-compact"
+    },
+    {
+      "slug": "ems-compact",
+      "code": "REPLICA",
+      "name": "EMS Compact (REPLICA)",
+      "short_name": "EMS Compact",
+      "roles": "EMTs, Advanced EMTs, and Paramedics",
+      "mechanism": "Automatic privilege to practice for eligible personnel tracked via the National EMS Coordinated Database",
+      "status_summary": "Active and operational across 24+ member states.",
+      "official_url": "https://www.emscompact.gov/",
+      "official_label": "Interstate Commission for EMS Personnel Practice",
+      "verify_url": "https://www.emscompact.gov/the-ems-compact/compact-states/",
+      "verify_label": "EMS Compact Member States",
+      "key_rule": "EMS personnel practicing under REPLICA must operate under approved physician medical direction inside the remote state.",
+      "employer_checks": [
+        "Verify the clinician’s National EMS ID and unencumbered home-state license status.",
+        "Confirm approved physician medical direction protocols for cross-border transports and disaster response.",
+        "Maintain current AHA BLS, ACLS, and PALS cards plus driver clearance where required."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/ems-compact"
+    },
+    {
+      "slug": "ddh-compact",
+      "code": "DDH",
+      "name": "Dentist and Dental Hygienist Compact (DDH)",
+      "short_name": "DDH Compact",
+      "roles": "Dentists (DDS/DMD) and Dental Hygienists (RDH)",
+      "mechanism": "Compact privilege tied to an active unencumbered license in a participating state",
+      "status_summary": "Enacted above its seven-state activation threshold; commission actively finalizing operational privilege launch.",
+      "official_url": "https://ddhcompact.org/",
+      "official_label": "DDH Compact Commission",
+      "verify_url": "https://ddhcompact.org/compact-map/",
+      "verify_label": "DDH Compact Map & Status",
+      "key_rule": "Dental practices must verify local anesthesia, sedation permits, and DEA/CSR rules separately from basic compact practice privileges.",
+      "employer_checks": [
+        "Confirm whether the target state is live on DDH privilege issuance before day one.",
+        "Verify active clinical exam pathway and zero unresolved board discipline.",
+        "Check state-specific sedation permits, DEA registration, and dental plan credentialing separately."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/ddh-compact"
+    },
+    {
+      "slug": "dietitian-compact",
+      "code": "DIET",
+      "name": "Dietitian Licensure Compact",
+      "short_name": "Dietitian Compact",
+      "roles": "Licensed Registered Dietitians / Nutritionists (RD/RDN)",
+      "mechanism": "Compact privilege authorizing in-person and telehealth medical nutrition therapy across member states",
+      "status_summary": "Enacted by participating states; confirm seven-state threshold and live privilege issuance directly with the commission.",
+      "official_url": "https://dietitianscompact.org/",
+      "official_label": "Dietitian Licensure Compact",
+      "verify_url": "https://dietitianscompact.org/compact-map/",
+      "verify_label": "Dietitian Compact Map",
+      "key_rule": "Verify both CDR (Commission on Dietetic Registration) status and state-level licensure because several US states use title protection or exemption models.",
+      "employer_checks": [
+        "Verify active CDR credentialing alongside the state dietitian license or compact privilege.",
+        "Confirm Medicare enrollment (CMS-855I) when billing Medical Nutrition Therapy (MNT).",
+        "Check state-level licensure requirements in non-compact and non-licensing states before telehealth consults."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/dietitian-compact"
+    },
+    {
+      "slug": "respiratory-care-compact",
+      "code": "RCIC",
+      "name": "Respiratory Care Interstate Compact",
+      "short_name": "Respiratory Compact",
+      "roles": "Respiratory Therapists (RRT / CRT)",
+      "mechanism": "Compact privilege tied to an active unencumbered home-state respiratory care license",
+      "status_summary": "Enacted model legislation actively advancing across state legislatures; verify live implementation state by state.",
+      "official_url": "https://www.respiratorycompact.org/",
+      "official_label": "Respiratory Care Interstate Compact",
+      "verify_url": "https://www.nbrc.org/",
+      "verify_label": "NBRC Credential Verification",
+      "key_rule": "Until a state completes compact activation, travel and ICU respiratory therapists require a full state license before taking patient assignments.",
+      "employer_checks": [
+        "Verify active NBRC (CRT or RRT) credential alongside state respiratory board licensure.",
+        "Confirm state license status separately in states still completing RCIC enactment.",
+        "Verify BLS, ACLS, PALS, or NRP certifications required for adult ICU, PICU, or NICU assignments."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/respiratory-care-compact"
+    },
+    {
+      "slug": "athletic-trainer-compact",
+      "code": "ATC",
+      "name": "Athletic Trainer Licensure Compact",
+      "short_name": "Athletic Trainer Compact",
+      "roles": "Licensed Athletic Trainers (AT / LAT)",
+      "mechanism": "Compact privilege authorizing cross-state practice for sports medicine, orthopedic clinics, and schools",
+      "status_summary": "Model compact developed with CSG; check current state enactment and operational status before relying on privileges.",
+      "official_url": "https://compacts.csg.org/",
+      "official_label": "CSG National Center for Interstate Compacts",
+      "verify_url": "https://bocatc.org/",
+      "verify_label": "BOC Certification Verification",
+      "key_rule": "Orthopedic practices and traveling teams must confirm each host state’s supervising physician rules and temporary traveling-team exemptions.",
+      "employer_checks": [
+        "Verify active BOC certification and state athletic trainer license status.",
+        "Confirm supervising or collaborating physician standing orders per state practice act.",
+        "Run fresh employer background and exclusion checks when working in schools or pediatric clinics."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/athletic-trainer-compact"
+    },
+    {
+      "slug": "podiatric-compact",
+      "code": "IPMLC",
+      "name": "Interstate Podiatric Medical Licensure Compact",
+      "short_name": "Podiatric Compact",
+      "roles": "Podiatric Physicians (DPM)",
+      "mechanism": "Expedited pathway for multi-state podiatric medical licensure modeled with CSG",
+      "status_summary": "Interstate compact initiative tracked by CSG; confirm enactment state by state directly with each podiatric medical board.",
+      "official_url": "https://compacts.csg.org/",
+      "official_label": "CSG National Center for Interstate Compacts",
+      "verify_url": "https://www.fpmb.org/",
+      "verify_label": "Federation of Podiatric Medical Boards",
+      "key_rule": "Hospital and ASC ankle/rearfoot surgical privileges vary significantly by state podiatric scope law and require entity-specific privileging review.",
+      "employer_checks": [
+        "Verify active DPM license directly at the state board of podiatric medicine.",
+        "Check ABPM or ABFAS board certification plus state-specific ankle/surgical scope limits.",
+        "Complete Medicare PECOS (CMS-855I Section 4F / CMS-855B) and DEA/CSR checks prior to billing."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/podiatric-compact"
+    },
+    {
+      "slug": "school-psychology-compact",
+      "code": "SPIC",
+      "name": "School Psychologist Interstate Licensure Compact",
+      "short_name": "School Psych Compact",
+      "roles": "School Psychologists",
+      "mechanism": "Compact privilege allowing licensed school psychologists to practice across participating states",
+      "status_summary": "Developed via CSG with NASP; verify enacted states and operational launch status before assuming cross-state privileges.",
+      "official_url": "https://schoolpsychcompact.org/",
+      "official_label": "School Psychologist Interstate Compact",
+      "verify_url": "https://www.nasponline.org/",
+      "verify_label": "NASP Credential Resources",
+      "key_rule": "School psychologists practicing under state department of education credentials must check whether Medicaid school-based billing also requires state health-board licensure.",
+      "employer_checks": [
+        "Verify the specific state credentialing agency (Department of Education vs. Board of Psychology).",
+        "Confirm FBI fingerprint and child-abuse registry checks required for K-12 settings (always run fresh per employer).",
+        "Check NCSP standing and Medicaid provider enrollment rules for billed behavioral evaluations."
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/school-psychology-compact"
+    }
+  ]
+}

@@ -1,0 +1,4039 @@
+{
+  "schema_version": "1.0.0",
+  "license": "MIT",
+  "notice": "Hydrated directly from Rōvn merged #3172 (51x6=306 statutory rulebook) and #3174 (51-state NP/PA CPA matrix). Informational pointers only; not affiliated with or endorsed by CMS, HHS, or any state board. Always verify live licensing status on the official board portal.",
+  "last_exported_utc": "2026-12-08T00:00:00Z",
+  "jurisdiction_count": 51,
+  "dedicated_cna_urls_count": 15,
+  "jurisdictions": [
+    {
+      "state_abbr": "AK",
+      "state_name": "Alaska",
+      "slug": "alaska",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.commerce.alaska.gov/web/cbpl/ProfessionalLicensing/BoardofNursing.aspx",
+        "nursys_participating": false,
+        "cna_registry_url": "https://www.commerce.alaska.gov/web/cbpl/ProfessionalLicensing/BoardofNursing.aspx",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.commerce.alaska.gov/web/cbpl/ProfessionalLicensing/StateMedicalBoard.aspx",
+        "osteopathic_do_url": "https://www.commerce.alaska.gov/web/cbpl/ProfessionalLicensing/StateMedicalBoard.aspx",
+        "pa_board_url": "https://www.commerce.alaska.gov/web/cbpl/ProfessionalLicensing/StateMedicalBoard.aspx"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 300.0,
+          "provenance_note": "AK State Medical Board (12 AAC 40.200; 50 Cat 1 hrs/24m incl. 2h opioid)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 300.0,
+          "provenance_note": "AK State Medical Board DO (50 Cat 1/1-A hrs/24m)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 250.0,
+          "provenance_note": "AK Board of Nursing APRN (30 CH + 12 pharm/24m)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 250.0,
+          "provenance_note": "AK State Medical Board PA (NCCPA current + 2h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "AK Board of Nursing RN (30 CH/24m)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 250.0,
+          "provenance_note": "AK Board of Nursing CRNA (30 CH + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Non-compact",
+        "imlc": false,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "Alaska Stat. 08.68.850; immediate NP FPA incl. Schedule II-V",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/alaska/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/alaska/cna-registry",
+        "rn_verification": "https://rovn.to/alaska/rn-license-verification",
+        "physician_and_app": "https://rovn.to/alaska/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "AL",
+      "state_name": "Alabama",
+      "slug": "alabama",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.abn.alabama.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.abn.alabama.gov/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.albme.gov/",
+        "osteopathic_do_url": "https://www.albme.gov/",
+        "pa_board_url": "https://www.albme.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 12,
+          "required_hours": 25.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 300.0,
+          "provenance_note": "AL Board of Medical Examiners (Ala. Admin. Code r. 540-X-14); 25 Cat 1 hrs/yr; verify prior to renewal"
+        },
+        "DO": {
+          "cycle_months": 12,
+          "required_hours": 25.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 300.0,
+          "provenance_note": "AL Board of Medical Examiners DO renewal (25 Cat 1/1-A hrs/yr)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 175.0,
+          "provenance_note": "AL Board of Nursing CRNP (24 CH + 6 pharm/24m via CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 12,
+          "required_hours": 25.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "AL Board of Medical Examiners PA (25 Cat 1 hrs/yr)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "AL Board of Nursing RN (24 CH/24m; NLC member)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 175.0,
+          "provenance_note": "AL Board of Nursing CRNA (24 CH + NBCRNA certification)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "Ala. Code 34-21-81; joint ABME/ABN CPA + QACSC for controlled Rx",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/alabama/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/alabama/cna-registry",
+        "rn_verification": "https://rovn.to/alabama/rn-license-verification",
+        "physician_and_app": "https://rovn.to/alabama/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "AR",
+      "state_name": "Arkansas",
+      "slug": "arkansas",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.arsbn.org/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.arsbn.org/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.armedicalboard.org/",
+        "osteopathic_do_url": "https://www.armedicalboard.org/",
+        "pa_board_url": "https://www.armedicalboard.org/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 12,
+          "required_hours": 20.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 210.0,
+          "provenance_note": "AR State Medical Board (20 Cat 1 hrs/yr incl. 1h opioid)"
+        },
+        "DO": {
+          "cycle_months": 12,
+          "required_hours": 20.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 210.0,
+          "provenance_note": "AR State Medical Board DO (20 Cat 1/1-A hrs/yr)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 15.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 165.0,
+          "provenance_note": "AR State Board of Nursing APRN (15 CH + 5 pharm/24m; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 12,
+          "required_hours": 20.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 80.0,
+          "provenance_note": "AR State Medical Board PA (20 Cat 1 hrs/yr)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 15.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "AR State Board of Nursing RN (15 CH/24m; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 15.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 165.0,
+          "provenance_note": "AR State Board of Nursing CRNA (NBCRNA + 15 CH/24m)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": false,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "Ark. Code 17-87-314; FPA pathway after 6,240h CPA practice",
+      "np_transition_to_practice_hours": 6240,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/arkansas/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/arkansas/cna-registry",
+        "rn_verification": "https://rovn.to/arkansas/rn-license-verification",
+        "physician_and_app": "https://rovn.to/arkansas/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "AZ",
+      "state_name": "Arizona",
+      "slug": "arizona",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.azbn.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://azbn.boardsofnursing.org/licenselookup",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.azmd.gov/",
+        "osteopathic_do_url": "https://www.azdo.gov/",
+        "pa_board_url": "https://www.azpa.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 500.0,
+          "provenance_note": "AZ Medical Board (A.R.S. §32-1434; 40 hrs/24m incl. 3h opioid; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 636.0,
+          "provenance_note": "AZ Board of Osteopathic Examiners (40 hrs/24m, 24 Cat 1-A, 3h opioid)"
+        },
+        "NP": {
+          "cycle_months": 48,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 160.0,
+          "provenance_note": "AZ Board of Nursing NP (national certification + 3h opioid/48m)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 365.0,
+          "provenance_note": "AZ Regulatory Board of Physician Assistants (40 Cat 1 hrs + 3h opioid/24m)"
+        },
+        "RN": {
+          "cycle_months": 48,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 160.0,
+          "provenance_note": "AZ Board of Nursing RN (practice hours / refresher pathway; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 48,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 160.0,
+          "provenance_note": "AZ Board of Nursing CRNA (NBCRNA current + 3h opioid/48m)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "A.R.S. 32-1601; NP immediate FPA; PA autonomous after 8000h (HB 2043)",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/arizona/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/arizona/cna-registry",
+        "rn_verification": "https://rovn.to/arizona/rn-license-verification",
+        "physician_and_app": "https://rovn.to/arizona/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "CA",
+      "state_name": "California",
+      "slug": "california",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.rn.ca.gov/",
+        "nursys_participating": false,
+        "cna_registry_url": "https://cvl.cdph.ca.gov/SearchPage.aspx",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.mbc.ca.gov/",
+        "osteopathic_do_url": "https://www.ombc.ca.gov/",
+        "pa_board_url": "https://www.pab.ca.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 1151.0,
+          "provenance_note": "Medical Board of CA (B&P Code §2190; 50 Cat 1 hrs/24m, 12h pain one-time, implicit bias)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 400.0,
+          "provenance_note": "Osteopathic Medical Board of CA (50 hrs/24m, min 20 AOA Cat 1-A)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 340.0,
+          "provenance_note": "CA Board of Registered Nursing NP (30 CH/24m incl. 1h implicit bias)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 300.0,
+          "provenance_note": "Physician Assistant Board of CA (50 Cat 1 hrs/24m + 6h controlled substance one-time)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 190.0,
+          "provenance_note": "CA Board of Registered Nursing RN (30 CH/24m incl. 1h implicit bias)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 340.0,
+          "provenance_note": "CA Board of Registered Nursing CRNA (30 CH/24m + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Non-compact",
+        "imlc": false,
+        "pt_compact": false
+      },
+      "np_practice_authority": "restricted",
+      "np_cpa_statute": "Cal. Bus. & Prof. Code 2837.103/.104 (AB 890 staged 103/104 NP transition)",
+      "np_transition_to_practice_hours": 4600,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/california/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/california/cna-registry",
+        "rn_verification": "https://rovn.to/california/rn-license-verification",
+        "physician_and_app": "https://rovn.to/california/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "CO",
+      "state_name": "Colorado",
+      "slug": "colorado",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://dpo.colorado.gov/Nursing",
+        "nursys_participating": true,
+        "cna_registry_url": "https://dpo.colorado.gov/Nursing",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://dpo.colorado.gov/Medical",
+        "osteopathic_do_url": "https://dpo.colorado.gov/Medical",
+        "pa_board_url": "https://dpo.colorado.gov/Medical"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 362.0,
+          "provenance_note": "CO Medical Board (no general CME hrs; 2h substance use/opioid for prescribers; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 362.0,
+          "provenance_note": "CO Medical Board DO (2h substance use/opioid for prescribers; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 140.0,
+          "provenance_note": "CO Board of Nursing APRN (national cert + 2h opioid for prescribers)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 210.0,
+          "provenance_note": "CO Medical Board PA (NCCPA maintenance + 2h opioid for prescribers)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 88.0,
+          "provenance_note": "CO Board of Nursing RN (no mandatory CE hours; NLC member)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 140.0,
+          "provenance_note": "CO Board of Nursing CRNA (NBCRNA maintenance + 2h opioid)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "C.R.S. 12-255-112; NP Rx mentorship 750h; PA 3000h/5000h OTP (SB 23-083)",
+      "np_transition_to_practice_hours": 750,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/colorado/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/colorado/cna-registry",
+        "rn_verification": "https://rovn.to/colorado/rn-license-verification",
+        "physician_and_app": "https://rovn.to/colorado/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "CT",
+      "state_name": "Connecticut",
+      "slug": "connecticut",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://portal.ct.gov/dph",
+        "nursys_participating": true,
+        "cna_registry_url": "https://portal.ct.gov/dph",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://portal.ct.gov/dph",
+        "osteopathic_do_url": "https://portal.ct.gov/dph",
+        "pa_board_url": "https://portal.ct.gov/dph"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 575.0,
+          "provenance_note": "CT DPH Medical Examining Board (50 CH/24m incl. infection, ethics, cultural comp, DV; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 575.0,
+          "provenance_note": "CT DPH DO renewal (50 CH/24m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 130.0,
+          "provenance_note": "CT DPH APRN (50 CH/24m incl. 5h pharmacotherapeutics)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 155.0,
+          "provenance_note": "CT DPH PA (NCCPA current certification)"
+        },
+        "RN": {
+          "cycle_months": 12,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "CT DPH RN (annual renewal; NLC enacted)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 130.0,
+          "provenance_note": "CT DPH CRNA (50 CH/24m + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "Conn. Gen. Stat. 20-87a; NP FPA after 3yr & 2,000h collaboration",
+      "np_transition_to_practice_hours": 2000,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/connecticut/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/connecticut/cna-registry",
+        "rn_verification": "https://rovn.to/connecticut/rn-license-verification",
+        "physician_and_app": "https://rovn.to/connecticut/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "DC",
+      "state_name": "District of Columbia",
+      "slug": "district-of-columbia",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://dchealth.dc.gov/bon",
+        "nursys_participating": false,
+        "cna_registry_url": "https://dchealth.dc.gov/bon",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://dchealth.dc.gov/bomed",
+        "osteopathic_do_url": "https://dchealth.dc.gov/bomed",
+        "pa_board_url": "https://dchealth.dc.gov/bomed"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 500.0,
+          "provenance_note": "DC Board of Medicine (50 Cat 1 hrs/24m incl. 2h LGBTQ cultural comp & 2h opioid; CE Broker; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 500.0,
+          "provenance_note": "DC Board of Medicine DO (50 Cat 1/1-A hrs/24m; CE Broker; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 145.0,
+          "provenance_note": "DC Board of Nursing APRN (24 CH incl. 15 pharm & 2h cultural comp; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 179.0,
+          "provenance_note": "DC Board of Medicine PA (100 hrs/24m incl. 2h cultural comp; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 145.0,
+          "provenance_note": "DC Board of Nursing RN (24 CH/24m incl. 2h LGBTQ cultural comp; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 145.0,
+          "provenance_note": "DC Board of Nursing CRNA (24 CH + 15 pharm + NBCRNA; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Non-compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "D.C. Code 3-1206.04; immediate NP full independent practice",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/district-of-columbia/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/district-of-columbia/cna-registry",
+        "rn_verification": "https://rovn.to/district-of-columbia/rn-license-verification",
+        "physician_and_app": "https://rovn.to/district-of-columbia/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "DE",
+      "state_name": "Delaware",
+      "slug": "delaware",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://dpr.delaware.gov/boards/nursing/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://dpr.delaware.gov/boards/nursing/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://dpr.delaware.gov/boards/medicalpractice/",
+        "osteopathic_do_url": "https://dpr.delaware.gov/boards/medicalpractice/",
+        "pa_board_url": "https://dpr.delaware.gov/boards/medicalpractice/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 286.0,
+          "provenance_note": "DE Board of Medical Licensure (40 Cat 1 hrs/24m incl. 2h opioid & 1h child abuse; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 286.0,
+          "provenance_note": "DE Board of Medical Licensure DO (40 Cat 1/1-A hrs/24m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 156.0,
+          "provenance_note": "DE Board of Nursing APRN (30 CH + 3h substance abuse; APRN Compact)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 185.0,
+          "provenance_note": "DE Board of Medical Licensure PA (100 hrs/24m + 2h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 131.0,
+          "provenance_note": "DE Board of Nursing RN (30 CH/24m incl. 3h substance abuse; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 156.0,
+          "provenance_note": "DE Board of Nursing CRNA (30 CH + NBCRNA; APRN Compact)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "24 Del. C. 1906; HB 141 full independent NP practice authority",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/delaware/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/delaware/cna-registry",
+        "rn_verification": "https://rovn.to/delaware/rn-license-verification",
+        "physician_and_app": "https://rovn.to/delaware/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "FL",
+      "state_name": "Florida",
+      "slug": "florida",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://floridasnursing.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://mqa-internet.doh.state.fl.us/MQASearchServices/HealthCareProviders",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://flboardofmedicine.gov/",
+        "osteopathic_do_url": "https://floridasosteopathicmedicine.gov/",
+        "pa_board_url": "https://flboardofmedicine.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 360.0,
+          "provenance_note": "FL Board of Medicine (F.S. §458.319; 40 Cat 1 hrs/24m, Med Errors, CS Pharm, DV, HT; CE Broker)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 429.0,
+          "provenance_note": "FL Board of Osteopathic Medicine (40 hrs/24m, min 20 AOA Cat 1-A; CE Broker)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 125.0,
+          "provenance_note": "FL Board of Nursing APRN (24 CH + 3h controlled substances + Med Errors + HT; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 280.0,
+          "provenance_note": "FL Council on Physician Assistants (100 hrs/24m + Med Errors + CS Pharm; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 75.0,
+          "provenance_note": "FL Board of Nursing RN (24 CH/24m incl. Med Errors, Laws/Rules, HT, DV; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 125.0,
+          "provenance_note": "FL Board of Nursing CRNA (24 CH + 3h CS + NBCRNA; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": false,
+        "pt_compact": false
+      },
+      "np_practice_authority": "restricted",
+      "np_cpa_statute": "Fla. Stat. 464.0123; primary-care autonomous NP option after 3,000h",
+      "np_transition_to_practice_hours": 3000,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/florida/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/florida/cna-registry",
+        "rn_verification": "https://rovn.to/florida/rn-license-verification",
+        "physician_and_app": "https://rovn.to/florida/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "GA",
+      "state_name": "Georgia",
+      "slug": "georgia",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://sos.ga.gov/georgia-board-nursing",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.mmis.georgia.gov/portal/",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://medicalboard.georgia.gov/",
+        "osteopathic_do_url": "https://medicalboard.georgia.gov/",
+        "pa_board_url": "https://medicalboard.georgia.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 250.0,
+          "provenance_note": "GA Composite Medical Board (40 Cat 1 hrs/24m incl. 3h opioid; CE Broker; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 250.0,
+          "provenance_note": "GA Composite Medical Board DO (40 Cat 1/1-A hrs/24m; CE Broker; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 75.0,
+          "provenance_note": "GA Board of Nursing APRN (30 CH/24m or national cert; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "GA Composite Medical Board PA (40 Cat 1 hrs/24m incl. 3h opioid; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 65.0,
+          "provenance_note": "GA Board of Nursing RN (30 CH/24m; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 75.0,
+          "provenance_note": "GA Board of Nursing CRNA (30 CH + NBCRNA; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "restricted",
+      "np_cpa_statute": "O.C.G.A. 43-34-25; physician nurse protocol agreement required",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/georgia/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/georgia/cna-registry",
+        "rn_verification": "https://rovn.to/georgia/rn-license-verification",
+        "physician_and_app": "https://rovn.to/georgia/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "HI",
+      "state_name": "Hawaii",
+      "slug": "hawaii",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://cca.hawaii.gov/pvl/boards/nursing/",
+        "nursys_participating": false,
+        "cna_registry_url": "https://cca.hawaii.gov/pvl/boards/nursing/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://cca.hawaii.gov/pvl/boards/medical/",
+        "osteopathic_do_url": "https://cca.hawaii.gov/pvl/boards/medical/",
+        "pa_board_url": "https://cca.hawaii.gov/pvl/boards/medical/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 360.0,
+          "provenance_note": "HI Medical Board (40 Cat 1 hrs/24m; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 360.0,
+          "provenance_note": "HI Medical Board DO (40 Cat 1/1-A hrs/24m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 196.0,
+          "provenance_note": "HI Board of Nursing APRN (30 CH incl. 8h pharm for Rx authority)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 250.0,
+          "provenance_note": "HI Medical Board PA (40 Cat 1 hrs/24m or NCCPA current)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 196.0,
+          "provenance_note": "HI Board of Nursing RN (30 CH/24m)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 196.0,
+          "provenance_note": "HI Board of Nursing CRNA (30 CH + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Non-compact",
+        "imlc": true,
+        "pt_compact": false
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "HRS 457-8.5; immediate NP FPA & global signature authority",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/hawaii/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/hawaii/cna-registry",
+        "rn_verification": "https://rovn.to/hawaii/rn-license-verification",
+        "physician_and_app": "https://rovn.to/hawaii/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "IA",
+      "state_name": "Iowa",
+      "slug": "iowa",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://dial.iowa.gov/about-dial/boards/nursing",
+        "nursys_participating": true,
+        "cna_registry_url": "https://dial.iowa.gov/about-dial/boards/nursing",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://dial.iowa.gov/about-dial/boards/medicine",
+        "osteopathic_do_url": "https://dial.iowa.gov/about-dial/boards/medicine",
+        "pa_board_url": "https://dial.iowa.gov/about-dial/boards/physician-assistants"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 450.0,
+          "provenance_note": "IA Board of Medicine (40 Cat 1 hrs/24m + 2h opioid & 2h child abuse; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 450.0,
+          "provenance_note": "IA Board of Medicine DO (40 Cat 1/1-A hrs/24m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 36,
+          "required_hours": 36.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 180.0,
+          "provenance_note": "IA Board of Nursing ARNP (36 CH/36m + opioid & child abuse)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 120.0,
+          "provenance_note": "IA Board of Physician Assistants (100 hrs/24m + opioid & child abuse)"
+        },
+        "RN": {
+          "cycle_months": 36,
+          "required_hours": 36.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 99.0,
+          "provenance_note": "IA Board of Nursing RN (36 CH/36m + 2h mandatory reporter; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 36,
+          "required_hours": 36.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 180.0,
+          "provenance_note": "IA Board of Nursing CRNA (36 CH/36m + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "Iowa Code 152.1; NP immediate FPA; PA independent practice per HF 424",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/iowa/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/iowa/cna-registry",
+        "rn_verification": "https://rovn.to/iowa/rn-license-verification",
+        "physician_and_app": "https://rovn.to/iowa/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "ID",
+      "state_name": "Idaho",
+      "slug": "idaho",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://dopl.idaho.gov/bon/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://dopl.idaho.gov/bon/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://dopl.idaho.gov/bom/",
+        "osteopathic_do_url": "https://dopl.idaho.gov/bom/",
+        "pa_board_url": "https://dopl.idaho.gov/bom/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 400.0,
+          "provenance_note": "ID Board of Medicine (40 Cat 1 hrs/24m; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 400.0,
+          "provenance_note": "ID Board of Medicine DO (40 Cat 1/1-A hrs/24m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 90.0,
+          "provenance_note": "ID Board of Nursing APRN (30 CH incl. 10h pharm/24m)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "ID Board of Medicine PA (NCCPA current certification)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 15.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 90.0,
+          "provenance_note": "ID Board of Nursing RN (15 CH/24m continued competence; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 90.0,
+          "provenance_note": "ID Board of Nursing CRNA (30 CH + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": false
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "Idaho Code 54-1402; immediate NP FPA incl. controlled substances",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/idaho/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/idaho/cna-registry",
+        "rn_verification": "https://rovn.to/idaho/rn-license-verification",
+        "physician_and_app": "https://rovn.to/idaho/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "IL",
+      "state_name": "Illinois",
+      "slug": "illinois",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://idfpr.illinois.gov/",
+        "nursys_participating": false,
+        "cna_registry_url": "https://dph.illinois.gov/topics-services/health-care-regulation/health-care-worker-registry.html",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://idfpr.illinois.gov/",
+        "osteopathic_do_url": "https://idfpr.illinois.gov/",
+        "pa_board_url": "https://idfpr.illinois.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 36,
+          "required_hours": 150.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 210.0,
+          "provenance_note": "IL IDFPR Medical Board (150 hrs/36m, 60 Cat 1, opioid, implicit bias, Alzheimer's; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 36,
+          "required_hours": 150.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 210.0,
+          "provenance_note": "IL IDFPR DO (150 hrs/36m, 60 Cat 1/1-A; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 80.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 80.0,
+          "provenance_note": "IL IDFPR APRN (80 CH/24m incl. 20h pharm, implicit bias, Alzheimer's)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 80.0,
+          "provenance_note": "IL IDFPR PA (50 hrs/24m + opioid, implicit bias, Alzheimer's)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 20.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 80.0,
+          "provenance_note": "IL IDFPR RN (20 CH/24m incl. implicit bias & Alzheimer's)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 80.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 80.0,
+          "provenance_note": "IL IDFPR CRNA (80 CH/24m + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Non-compact",
+        "imlc": true,
+        "pt_compact": false
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "225 ILCS 65/65-43; FPA option after 4,000h clinical + 250h CE",
+      "np_transition_to_practice_hours": 4000,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/illinois/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/illinois/cna-registry",
+        "rn_verification": "https://rovn.to/illinois/rn-license-verification",
+        "physician_and_app": "https://rovn.to/illinois/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "IN",
+      "state_name": "Indiana",
+      "slug": "indiana",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.in.gov/pla/professions/nursing-home/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.in.gov/pla/professions/nursing-home/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.in.gov/pla/professions/medical-licensing-board-of-indiana/",
+        "osteopathic_do_url": "https://www.in.gov/pla/professions/medical-licensing-board-of-indiana/",
+        "pa_board_url": "https://www.in.gov/pla/professions/physician-assistant-committee/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "IN Medical Licensing Board (no general CME; 2h opioid for CSR holders; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "IN Medical Licensing Board DO (2h opioid for CSR holders; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 50.0,
+          "provenance_note": "IN State Board of Nursing APRN (30 CH incl. 8h pharm for Rx authority)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 50.0,
+          "provenance_note": "IN PA Committee (NCCPA current + 2h opioid for CSR holders)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 50.0,
+          "provenance_note": "IN State Board of Nursing RN (no general CE requirement; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 50.0,
+          "provenance_note": "IN State Board of Nursing CRNA (NBCRNA + 8h pharm if CSR)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "Ind. Code 25-23-1-19.4; written collaborative agreement for prescriptive authority",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/indiana/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/indiana/cna-registry",
+        "rn_verification": "https://rovn.to/indiana/rn-license-verification",
+        "physician_and_app": "https://rovn.to/indiana/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "KS",
+      "state_name": "Kansas",
+      "slug": "kansas",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://ksbn.kansas.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://ksbn.kansas.gov/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.ksbha.org/",
+        "osteopathic_do_url": "https://www.ksbha.org/",
+        "pa_board_url": "https://www.ksbha.org/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 12,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 330.0,
+          "provenance_note": "KS Board of Healing Arts (50 credits/yr or 150/3yr; CE Broker; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 12,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 330.0,
+          "provenance_note": "KS Board of Healing Arts DO (50 credits/yr; CE Broker; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 105.0,
+          "provenance_note": "KS State Board of Nursing APRN (30 CH/24m; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 12,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "KS Board of Healing Arts PA (50 credits/yr; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 85.0,
+          "provenance_note": "KS State Board of Nursing RN (30 CH/24m; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 105.0,
+          "provenance_note": "KS State Board of Nursing CRNA (30 CH + NBCRNA; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "K.S.A. 65-1130 (HB 2279); NP full practice authority enacted 2022",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/kansas/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/kansas/cna-registry",
+        "rn_verification": "https://rovn.to/kansas/rn-license-verification",
+        "physician_and_app": "https://rovn.to/kansas/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "KY",
+      "state_name": "Kentucky",
+      "slug": "kentucky",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://kbn.ky.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://kbn.ky.gov/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://kbml.ky.gov/",
+        "osteopathic_do_url": "https://kbml.ky.gov/",
+        "pa_board_url": "https://kbml.ky.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 36,
+          "required_hours": 60.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "KY Board of Medical Licensure (60 hrs/36m, 30 Cat 1, 4.5h KASPER opioid; CE Broker; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 36,
+          "required_hours": 60.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "KY Board of Medical Licensure DO (60 hrs/36m; CE Broker; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 12,
+          "required_hours": 14.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 120.0,
+          "provenance_note": "KY Board of Nursing APRN (14 CH/yr + 5h pharm + 1.5h KASPER; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "KY Board of Medical Licensure PA (100 hrs/24m + opioid; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 12,
+          "required_hours": 14.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 65.0,
+          "provenance_note": "KY Board of Nursing RN (14 CH/yr incl. implicit bias; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 12,
+          "required_hours": 14.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 120.0,
+          "provenance_note": "KY Board of Nursing CRNA (14 CH/yr + NBCRNA; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "KRS 314.042; CAPA-NS 4yr, ongoing CAPA-CS for controlled substances",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/kentucky/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/kentucky/cna-registry",
+        "rn_verification": "https://rovn.to/kentucky/rn-license-verification",
+        "physician_and_app": "https://rovn.to/kentucky/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "LA",
+      "state_name": "Louisiana",
+      "slug": "louisiana",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.lsbn.state.la.us/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.lsbn.state.la.us/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.lsbme.la.gov/",
+        "osteopathic_do_url": "https://www.lsbme.la.gov/",
+        "pa_board_url": "https://www.lsbme.la.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 12,
+          "required_hours": 20.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 332.0,
+          "provenance_note": "LA State Board of Medical Examiners (20 Cat 1 hrs/yr + 3h opioid one-time; CE Broker; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 12,
+          "required_hours": 20.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 332.0,
+          "provenance_note": "LA State Board of Medical Examiners DO (20 Cat 1/1-A hrs/yr; CE Broker; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 12,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "LA State Board of Nursing APRN (national cert + 6h pharm/yr; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 12,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 250.0,
+          "provenance_note": "LA State Board of Medical Examiners PA (NCCPA current + opioid; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "LA State Board of Nursing RN (30 CH/24m; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 12,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "LA State Board of Nursing CRNA (NBCRNA + 6h pharm/yr; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "La. R.S. 37:913; collaborative practice agreement required for Rx",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/louisiana/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/louisiana/cna-registry",
+        "rn_verification": "https://rovn.to/louisiana/rn-license-verification",
+        "physician_and_app": "https://rovn.to/louisiana/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "MA",
+      "state_name": "Massachusetts",
+      "slug": "massachusetts",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.mass.gov/orgs/board-of-registration-in-nursing",
+        "nursys_participating": false,
+        "cna_registry_url": "https://hdmaster.com/",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.mass.gov/orgs/board-of-registration-in-medicine",
+        "osteopathic_do_url": "https://www.mass.gov/orgs/board-of-registration-in-medicine",
+        "pa_board_url": "https://www.mass.gov/orgs/board-of-registration-of-physician-assistants"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 600.0,
+          "provenance_note": "MA Board of Registration in Medicine (50 Cat 1 hrs/24m: opioid, Alzheimer's, implicit bias, DV)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 600.0,
+          "provenance_note": "MA Board of Registration in Medicine DO (50 Cat 1/1-A hrs/24m)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 15.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 180.0,
+          "provenance_note": "MA Board of Registration in Nursing APRN (15 CH/24m + Alzheimer's & DV)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "MA Board of Registration of PAs (100 hrs/24m + opioid, Alzheimer's, implicit bias)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 15.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 120.0,
+          "provenance_note": "MA Board of Registration in Nursing RN (15 CH/24m + Alzheimer's & DV)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 15.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 180.0,
+          "provenance_note": "MA Board of Registration in Nursing CRNA (15 CH + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Pending NLC check",
+        "imlc": false,
+        "pt_compact": false
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "M.G.L. c. 112 s. 80E; NP independent Rx after 2 years supervised practice",
+      "np_transition_to_practice_hours": 4000,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/massachusetts/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/massachusetts/cna-registry",
+        "rn_verification": "https://rovn.to/massachusetts/rn-license-verification",
+        "physician_and_app": "https://rovn.to/massachusetts/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "MD",
+      "state_name": "Maryland",
+      "slug": "maryland",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://mbon.maryland.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://mbon.maryland.gov/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.mbp.state.md.us/",
+        "osteopathic_do_url": "https://www.mbp.state.md.us/",
+        "pa_board_url": "https://www.mbp.state.md.us/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 486.0,
+          "provenance_note": "MD Board of Physicians (50 Cat 1 hrs/24m + 1h implicit bias one-time; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 486.0,
+          "provenance_note": "MD Board of Physicians DO (50 Cat 1/1-A hrs/24m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 128.0,
+          "provenance_note": "MD Board of Nursing NP (national cert + implicit bias one-time)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 135.0,
+          "provenance_note": "MD Board of Physicians PA (50 Cat 1 hrs/24m + implicit bias)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 128.0,
+          "provenance_note": "MD Board of Nursing RN (30 CH or 1,000 practice hrs + implicit bias; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 128.0,
+          "provenance_note": "MD Board of Nursing CRNA (NBCRNA + implicit bias)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "Md. Health Occ. 8-302; NP FPA after 18-month mentorship attestation",
+      "np_transition_to_practice_hours": 3000,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/maryland/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/maryland/cna-registry",
+        "rn_verification": "https://rovn.to/maryland/rn-license-verification",
+        "physician_and_app": "https://rovn.to/maryland/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "ME",
+      "state_name": "Maine",
+      "slug": "maine",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.maine.gov/boardofnursing/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.maine.gov/boardofnursing/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.maine.gov/md/",
+        "osteopathic_do_url": "https://www.maine.gov/osteo/",
+        "pa_board_url": "https://www.maine.gov/md/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 500.0,
+          "provenance_note": "ME Board of Licensure in Medicine (100 hrs/24m, 40 Cat 1, 3h opioid; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 500.0,
+          "provenance_note": "ME Board of Osteopathic Licensure (100 hrs/24m, 40 Cat 1-A, 3h opioid; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "ME State Board of Nursing APRN (50 CH + 3h opioid/24m)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 250.0,
+          "provenance_note": "ME Board of Licensure in Medicine PA (100 hrs/24m + 3h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 75.0,
+          "provenance_note": "ME State Board of Nursing RN (no general CE hours; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "ME State Board of Nursing CRNA (NBCRNA + 3h opioid/24m)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": false
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "32 M.R.S. 2102; NP FPA after 24 months supervised practice",
+      "np_transition_to_practice_hours": 4160,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/maine/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/maine/cna-registry",
+        "rn_verification": "https://rovn.to/maine/rn-license-verification",
+        "physician_and_app": "https://rovn.to/maine/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "MI",
+      "state_name": "Michigan",
+      "slug": "michigan",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/nursing",
+        "nursys_participating": false,
+        "cna_registry_url": "https://www.michigan.gov/lara/bureau-list/bchs",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/medical",
+        "osteopathic_do_url": "https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/osteo",
+        "pa_board_url": "https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/pa"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 36,
+          "required_hours": 150.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 308.25,
+          "provenance_note": "MI LARA Board of Medicine (150 hrs/36m, 75 Cat 1, ethics, pain, implicit bias, HT; CE Broker; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 36,
+          "required_hours": 150.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 308.25,
+          "provenance_note": "MI LARA Board of Osteopathic Medicine (150 hrs/36m, 60 Cat 1-A; CE Broker; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 25.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 163.8,
+          "provenance_note": "MI LARA Board of Nursing NP (25 CH/24m incl. 2h pain, 2h implicit bias, HT; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 36,
+          "required_hours": 150.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 162.0,
+          "provenance_note": "MI LARA Task Force on PAs (150 hrs/36m + pain, implicit bias, HT; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 25.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 128.8,
+          "provenance_note": "MI LARA Board of Nursing RN (25 CH/24m incl. 2h pain, 2h implicit bias, HT; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 25.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 163.8,
+          "provenance_note": "MI LARA Board of Nursing CRNA (25 CH + NBCRNA; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Non-compact",
+        "imlc": true,
+        "pt_compact": false
+      },
+      "np_practice_authority": "restricted",
+      "np_cpa_statute": "MCL 333.17211a; delegation required for Schedule II-V Rx; PA practice agreement",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/michigan/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/michigan/cna-registry",
+        "rn_verification": "https://rovn.to/michigan/rn-license-verification",
+        "physician_and_app": "https://rovn.to/michigan/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "MN",
+      "state_name": "Minnesota",
+      "slug": "minnesota",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://mn.gov/boards/nursing/",
+        "nursys_participating": false,
+        "cna_registry_url": "https://mn.gov/boards/nursing/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://mn.gov/boards/medical-practice/",
+        "osteopathic_do_url": "https://mn.gov/boards/medical-practice/",
+        "pa_board_url": "https://mn.gov/boards/medical-practice/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 36,
+          "required_hours": 75.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 192.0,
+          "provenance_note": "MN Board of Medical Practice (75 Cat 1 hrs/36m + 2h opioid one-time; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 36,
+          "required_hours": 75.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 192.0,
+          "provenance_note": "MN Board of Medical Practice DO (75 Cat 1/1-A hrs/36m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 85.0,
+          "provenance_note": "MN Board of Nursing APRN (24 CH/24m + 2h opioid one-time)"
+        },
+        "PA": {
+          "cycle_months": 12,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 115.0,
+          "provenance_note": "MN Board of Medical Practice PA (NCCPA current + 2h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 85.0,
+          "provenance_note": "MN Board of Nursing RN (24 CH/24m)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 85.0,
+          "provenance_note": "MN Board of Nursing CRNA (24 CH + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Non-compact",
+        "imlc": true,
+        "pt_compact": false
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "Minn. Stat. 148.211; NP FPA after 2,080h collaborative transition",
+      "np_transition_to_practice_hours": 2080,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/minnesota/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/minnesota/cna-registry",
+        "rn_verification": "https://rovn.to/minnesota/rn-license-verification",
+        "physician_and_app": "https://rovn.to/minnesota/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "MO",
+      "state_name": "Missouri",
+      "slug": "missouri",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://pr.mo.gov/nursing.asp",
+        "nursys_participating": true,
+        "cna_registry_url": "https://pr.mo.gov/nursing.asp",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://pr.mo.gov/healingarts.asp",
+        "osteopathic_do_url": "https://pr.mo.gov/healingarts.asp",
+        "pa_board_url": "https://pr.mo.gov/physicianassistants.asp"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "MO Board of Registration for the Healing Arts (50 Cat 1 hrs/24m; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "MO Board of Registration for the Healing Arts DO (50 Cat 1/1-A hrs/24m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "MO State Board of Nursing APRN (national certification maintenance)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 50.0,
+          "provenance_note": "MO Advisory Commission for PAs (NCCPA certification maintenance)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 80.0,
+          "provenance_note": "MO State Board of Nursing RN (no mandatory CE hours; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "MO State Board of Nursing CRNA (NBCRNA certification maintenance)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "restricted",
+      "np_cpa_statute": "RSMo 334.104; written CPA + chart review cadence; geographic proximity removed",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/missouri/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/missouri/cna-registry",
+        "rn_verification": "https://rovn.to/missouri/rn-license-verification",
+        "physician_and_app": "https://rovn.to/missouri/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "MS",
+      "state_name": "Mississippi",
+      "slug": "mississippi",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.msbn.ms.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.msbn.ms.gov/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.msbml.ms.gov/",
+        "osteopathic_do_url": "https://www.msbml.ms.gov/",
+        "pa_board_url": "https://www.msbml.ms.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 300.0,
+          "provenance_note": "MS State Board of Medical Licensure (40 Cat 1 hrs/24m incl. 5h CS pharm; CE Broker; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 300.0,
+          "provenance_note": "MS State Board of Medical Licensure DO (40 Cat 1/1-A hrs/24m; CE Broker; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "MS Board of Nursing APRN (40 CH/24m incl. 5h CS pharm; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "MS State Board of Medical Licensure PA (40 Cat 1 hrs/24m incl. 5h CS; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 20.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "MS Board of Nursing RN (20 CH/24m if <900 practice hrs; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "MS Board of Nursing CRNA (40 CH + NBCRNA; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "Miss. Code 73-15-20; collaborative/consultative relationship + QA review",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/mississippi/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/mississippi/cna-registry",
+        "rn_verification": "https://rovn.to/mississippi/rn-license-verification",
+        "physician_and_app": "https://rovn.to/mississippi/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "MT",
+      "state_name": "Montana",
+      "slug": "montana",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://boards.bsd.dli.mt.gov/nursing/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://boards.bsd.dli.mt.gov/nursing/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://boards.bsd.dli.mt.gov/medical-examiners/",
+        "osteopathic_do_url": "https://boards.bsd.dli.mt.gov/medical-examiners/",
+        "pa_board_url": "https://boards.bsd.dli.mt.gov/medical-examiners/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 300.0,
+          "provenance_note": "MT Board of Medical Examiners (no mandatory CME hours; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 300.0,
+          "provenance_note": "MT Board of Medical Examiners DO (no mandatory CME hours; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "MT Board of Nursing APRN (24 CH + 12h pharm for Rx authority)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "MT Board of Medical Examiners PA (NCCPA current certification)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "MT Board of Nursing RN (24 CH/24m; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "MT Board of Nursing CRNA (24 CH + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "Mont. Code 37-8-202; NP immediate FPA; PA independent after 8,000h (HB 313)",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/montana/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/montana/cna-registry",
+        "rn_verification": "https://rovn.to/montana/rn-license-verification",
+        "physician_and_app": "https://rovn.to/montana/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "NC",
+      "state_name": "North Carolina",
+      "slug": "north-carolina",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.ncbon.com/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.ncnar.org/verify_listings1.jsp",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.ncmedboard.org/",
+        "osteopathic_do_url": "https://www.ncmedboard.org/",
+        "pa_board_url": "https://www.ncmedboard.org/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 36,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 250.0,
+          "provenance_note": "NC Medical Board (60 Cat 1 hrs/36m incl. 3h controlled substances; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 36,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 250.0,
+          "provenance_note": "NC Medical Board DO (60 Cat 1/1-A hrs/36m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "NC Board of Nursing NP (50 CH/24m incl. 2h controlled substances)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 140.0,
+          "provenance_note": "NC Medical Board PA (50 Cat 1 hrs/24m + 2h controlled substances)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "NC Board of Nursing RN (30 CH or 15 CH + 640 practice hrs; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "NC Board of Nursing CRNA (NBCRNA + 2h CS)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "restricted",
+      "np_cpa_statute": "N.C.G.S. 90-18.2; CPA + QA meetings required (monthly first 6mo, then semi-annual)",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/north-carolina/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/north-carolina/cna-registry",
+        "rn_verification": "https://rovn.to/north-carolina/rn-license-verification",
+        "physician_and_app": "https://rovn.to/north-carolina/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "ND",
+      "state_name": "North Dakota",
+      "slug": "north-dakota",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.ndbon.org/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.ndbon.org/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.ndbom.org/",
+        "osteopathic_do_url": "https://www.ndbom.org/",
+        "pa_board_url": "https://www.ndbom.org/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 36,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "ND Board of Medicine (60 Cat 1 hrs/36m; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 36,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "ND Board of Medicine DO (60 Cat 1/1-A hrs/36m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 12.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 140.0,
+          "provenance_note": "ND Board of Nursing APRN (12 CH + 15h pharm for Rx; APRN Compact)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "ND Board of Medicine PA (NCCPA current certification)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 12.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 140.0,
+          "provenance_note": "ND Board of Nursing RN (12 CH/24m; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 12.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 140.0,
+          "provenance_note": "ND Board of Nursing CRNA (NBCRNA + APRN Compact)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "N.D.C.C. 43-12.1; NP immediate FPA; PA OTP autonomous model",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/north-dakota/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/north-dakota/cna-registry",
+        "rn_verification": "https://rovn.to/north-dakota/rn-license-verification",
+        "physician_and_app": "https://rovn.to/north-dakota/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "NE",
+      "state_name": "Nebraska",
+      "slug": "nebraska",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://dhhs.ne.gov/licensure/Pages/Nurse-Licensing.aspx",
+        "nursys_participating": true,
+        "cna_registry_url": "https://dhhs.ne.gov/licensure/Pages/Nurse-Licensing.aspx",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://dhhs.ne.gov/licensure/Pages/Medicine-and-Surgery.aspx",
+        "osteopathic_do_url": "https://dhhs.ne.gov/licensure/Pages/Medicine-and-Surgery.aspx",
+        "pa_board_url": "https://dhhs.ne.gov/licensure/Pages/Physician-Assistants.aspx"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 102.0,
+          "provenance_note": "NE DHHS Board of Medicine & Surgery (50 Cat 1 hrs/24m incl. 3h opioid; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 102.0,
+          "provenance_note": "NE DHHS DO (50 Cat 1/1-A hrs/24m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 123.0,
+          "provenance_note": "NE Board of Nursing APRN-NP (40 CH incl. 10h pharm/24m)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "NE DHHS PA (50 Cat 1 hrs/24m + 3h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 20.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 123.0,
+          "provenance_note": "NE Board of Nursing RN (20 CH/24m + practice hours; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 123.0,
+          "provenance_note": "NE Board of Nursing CRNA (NBCRNA + 40 CH/24m)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "Neb. Rev. Stat. 38-2322; NP integrated transition-to-practice 2,000h",
+      "np_transition_to_practice_hours": 2000,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/nebraska/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/nebraska/cna-registry",
+        "rn_verification": "https://rovn.to/nebraska/rn-license-verification",
+        "physician_and_app": "https://rovn.to/nebraska/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "NH",
+      "state_name": "New Hampshire",
+      "slug": "new-hampshire",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.oplc.nh.gov/board-nursing",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.oplc.nh.gov/board-nursing",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.oplc.nh.gov/board-medicine",
+        "osteopathic_do_url": "https://www.oplc.nh.gov/board-medicine",
+        "pa_board_url": "https://www.oplc.nh.gov/board-medicine"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 360.0,
+          "provenance_note": "NH Board of Medicine (100 hrs/24m, 40 Cat 1, 3h opioid; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 360.0,
+          "provenance_note": "NH Board of Medicine DO (100 hrs/24m, 40 Cat 1-A, 3h opioid; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 120.0,
+          "provenance_note": "NH Board of Nursing APRN (60 CH/24m incl. 30 specialty & 3h opioid)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "NH Board of Medicine PA (100 hrs/24m + 3h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 80.0,
+          "provenance_note": "NH Board of Nursing RN (30 CH/24m; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 120.0,
+          "provenance_note": "NH Board of Nursing CRNA (60 CH + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "N.H. RSA 326-B:11; immediate NP FPA; PA collaboration modernized",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/new-hampshire/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/new-hampshire/cna-registry",
+        "rn_verification": "https://rovn.to/new-hampshire/rn-license-verification",
+        "physician_and_app": "https://rovn.to/new-hampshire/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "NJ",
+      "state_name": "New Jersey",
+      "slug": "new-jersey",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.njconsumeraffairs.gov/nur",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.nj.gov/health/healthfacilities/certification-licensing/nurse-aide-pc-assistant/",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.njconsumeraffairs.gov/bme",
+        "osteopathic_do_url": "https://www.njconsumeraffairs.gov/bme",
+        "pa_board_url": "https://www.njconsumeraffairs.gov/pa"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 380.0,
+          "provenance_note": "NJ State Board of Medical Examiners (100 hrs/24m, 40 Cat 1, 1h opioid, 2h end-of-life, 6h cultural comp; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 380.0,
+          "provenance_note": "NJ State Board of Medical Examiners DO (100 hrs/24m, 40 Cat 1-A; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 160.0,
+          "provenance_note": "NJ Board of Nursing APN (30 CH/24m incl. 1h opioid)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 220.0,
+          "provenance_note": "NJ Physician Assistant Advisory Committee (50 Cat 1 hrs/24m + 1h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 120.0,
+          "provenance_note": "NJ Board of Nursing RN (30 CH/24m incl. 1h opioid; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 160.0,
+          "provenance_note": "NJ Board of Nursing CRNA (30 CH + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "N.J.S.A. 45:11-49; joint protocol with collaborating physician for Rx",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/new-jersey/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/new-jersey/cna-registry",
+        "rn_verification": "https://rovn.to/new-jersey/rn-license-verification",
+        "physician_and_app": "https://rovn.to/new-jersey/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "NM",
+      "state_name": "New Mexico",
+      "slug": "new-mexico",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.bon.nm.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.bon.nm.gov/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.nmmb.state.nm.us/",
+        "osteopathic_do_url": "https://www.nmmb.state.nm.us/",
+        "pa_board_url": "https://www.nmmb.state.nm.us/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 36,
+          "required_hours": 75.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 450.0,
+          "provenance_note": "NM Medical Board (75 Cat 1 hrs/36m incl. 5h pain management; CE Broker)"
+        },
+        "DO": {
+          "cycle_months": 36,
+          "required_hours": 75.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 450.0,
+          "provenance_note": "NM Medical Board DO (75 Cat 1/1-A hrs/36m incl. 5h pain; CE Broker)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "NM Board of Nursing CNP (50 CH/24m incl. 15h pharm & 5h pain; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "NM Medical Board PA (100 hrs/24m + 5h pain; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "NM Board of Nursing RN (30 CH/24m; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "NM Board of Nursing CRNA (50 CH + 15h pharm + NBCRNA; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": false,
+        "pt_compact": false
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "NMSA 61-3-23.2; immediate NP FPA incl. DEA registration",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/new-mexico/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/new-mexico/cna-registry",
+        "rn_verification": "https://rovn.to/new-mexico/rn-license-verification",
+        "physician_and_app": "https://rovn.to/new-mexico/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "NV",
+      "state_name": "Nevada",
+      "slug": "nevada",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://nevadanursingboard.org/",
+        "nursys_participating": false,
+        "cna_registry_url": "https://nevadanursingboard.org/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://medboard.nv.gov/",
+        "osteopathic_do_url": "https://bom.nv.gov/",
+        "pa_board_url": "https://medboard.nv.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 744.0,
+          "provenance_note": "NV State Board of Medical Examiners (40 Cat 1 hrs/24m: ethics, pain, suicide, cultural comp; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 12,
+          "required_hours": 35.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 500.0,
+          "provenance_note": "NV State Board of Osteopathic Medicine (35 hrs/yr, 10 Cat 1-A; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 45.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "NV State Board of Nursing APRN (45 CH/24m incl. 4h cultural comp & 2h suicide)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 400.0,
+          "provenance_note": "NV State Board of Medical Examiners PA (40 Cat 1 hrs/24m)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "NV State Board of Nursing RN (30 CH/24m incl. 4h cultural comp & 2h suicide)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 45.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "NV State Board of Nursing CRNA (45 CH + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Non-compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "NRS 632.237; NP independent practice; Sched II protocol 2yr/2,000h",
+      "np_transition_to_practice_hours": 2000,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/nevada/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/nevada/cna-registry",
+        "rn_verification": "https://rovn.to/nevada/rn-license-verification",
+        "physician_and_app": "https://rovn.to/nevada/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "NY",
+      "state_name": "New York",
+      "slug": "new-york",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.op.nysed.gov/professions/registered-professional-nursing",
+        "nursys_participating": false,
+        "cna_registry_url": "https://profiles.health.ny.gov/nursing_home/",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.op.nysed.gov/professions/physicians",
+        "osteopathic_do_url": "https://www.op.nysed.gov/professions/physicians",
+        "pa_board_url": "https://www.op.nysed.gov/professions/physician-assistants"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 600.0,
+          "provenance_note": "NYSED Office of the Professions MD (mandated Infection Control 3h, Child Abuse 2h, Opioid 3h)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 600.0,
+          "provenance_note": "NYSED Office of the Professions DO (Infection Control, Child Abuse, Opioid)"
+        },
+        "NP": {
+          "cycle_months": 36,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 128.0,
+          "provenance_note": "NYSED Office of the Professions NP (Infection Control 3h, Child Abuse 2h, Opioid 3h)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 45.0,
+          "provenance_note": "NYSED Office of the Professions PA (Infection Control 3h, Child Abuse 2h, Opioid 3h)"
+        },
+        "RN": {
+          "cycle_months": 36,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 73.0,
+          "provenance_note": "NYSED Office of the Professions RN (Infection Control 3h/4yr & Child Abuse 2h)"
+        },
+        "CRNA": {
+          "cycle_months": 36,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 73.0,
+          "provenance_note": "NYSED RN/CRNA (Infection Control 3h, Child Abuse 2h + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Non-compact",
+        "imlc": false,
+        "pt_compact": false
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "N.Y. Educ. Law 6902; NP Modernization Act FPA after 3,600h",
+      "np_transition_to_practice_hours": 3600,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/new-york/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/new-york/cna-registry",
+        "rn_verification": "https://rovn.to/new-york/rn-license-verification",
+        "physician_and_app": "https://rovn.to/new-york/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "OH",
+      "state_name": "Ohio",
+      "slug": "ohio",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://nursing.ohio.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://nurseaideregistry.odh.ohio.gov/Public/PublicNurseAideSearch",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://med.ohio.gov/",
+        "osteopathic_do_url": "https://med.ohio.gov/",
+        "pa_board_url": "https://med.ohio.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 305.0,
+          "provenance_note": "State Medical Board of Ohio (50 Cat 1 hrs/24m; CE Broker; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 305.0,
+          "provenance_note": "State Medical Board of Ohio DO (50 Cat 1/1-A hrs/24m; CE Broker; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 135.0,
+          "provenance_note": "OH Board of Nursing APRN (24 CH + 12h pharm + 1h Ohio law; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "State Medical Board of Ohio PA (100 hrs/24m incl. 12h pharm; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 65.0,
+          "provenance_note": "OH Board of Nursing RN (24 CH/24m incl. 1h Category A Ohio law; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 135.0,
+          "provenance_note": "OH Board of Nursing CRNA (24 CH + 1h Ohio law + NBCRNA; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "Ohio Rev. Code 4723.431; Standard Care Arrangement (SCA) required",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/ohio/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/ohio/cna-registry",
+        "rn_verification": "https://rovn.to/ohio/rn-license-verification",
+        "physician_and_app": "https://rovn.to/ohio/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "OK",
+      "state_name": "Oklahoma",
+      "slug": "oklahoma",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://oklahoma.gov/nursing.html",
+        "nursys_participating": true,
+        "cna_registry_url": "https://oklahoma.gov/nursing.html",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.okmedicalboard.org/",
+        "osteopathic_do_url": "https://www.ok.gov/osboe/",
+        "pa_board_url": "https://www.okmedicalboard.org/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 36,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "OK Board of Medical Licensure (60 Cat 1 hrs/36m; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 12,
+          "required_hours": 16.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "OK State Board of Osteopathic Examiners (16 Cat 1-A hrs/yr incl. 1h opioid; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 115.0,
+          "provenance_note": "OK Board of Nursing APRN (24 CH + 15h pharm/24m)"
+        },
+        "PA": {
+          "cycle_months": 12,
+          "required_hours": 20.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 125.0,
+          "provenance_note": "OK Board of Medical Licensure PA (20 Cat 1 hrs/yr incl. 1h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 75.0,
+          "provenance_note": "OK Board of Nursing RN (24 CH/24m; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 115.0,
+          "provenance_note": "OK Board of Nursing CRNA (24 CH + 8h pharm + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "restricted",
+      "np_cpa_statute": "59 O.S. 567.3a; supervising physician required for prescriptive authority",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/oklahoma/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/oklahoma/cna-registry",
+        "rn_verification": "https://rovn.to/oklahoma/rn-license-verification",
+        "physician_and_app": "https://rovn.to/oklahoma/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "OR",
+      "state_name": "Oregon",
+      "slug": "oregon",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.oregon.gov/osbn/",
+        "nursys_participating": false,
+        "cna_registry_url": "https://www.oregon.gov/osbn/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.oregon.gov/omb/",
+        "osteopathic_do_url": "https://www.oregon.gov/omb/",
+        "pa_board_url": "https://www.oregon.gov/omb/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 536.0,
+          "provenance_note": "OR Medical Board (60 Cat 1 hrs/24m incl. 1h pain & 2h cultural comp)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 536.0,
+          "provenance_note": "OR Medical Board DO (60 Cat 1/1-A hrs/24m incl. pain & cultural comp)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 45.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 195.0,
+          "provenance_note": "OR State Board of Nursing NP (45 CH/24m incl. pain & cultural comp)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 420.0,
+          "provenance_note": "OR Medical Board PA (60 Cat 1 hrs/24m incl. pain & cultural comp)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 145.0,
+          "provenance_note": "OR State Board of Nursing RN (400 practice hrs + 1h pain + 2h cultural comp)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 45.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 195.0,
+          "provenance_note": "OR State Board of Nursing CRNA (NBCRNA + pain & cultural comp)"
+        }
+      },
+      "compacts": {
+        "nlc": false,
+        "nlc_status": "Non-compact",
+        "imlc": false,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "ORS 678.375; immediate NP FPA; PA collaborative practice (HB 3036)",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/oregon/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/oregon/cna-registry",
+        "rn_verification": "https://rovn.to/oregon/rn-license-verification",
+        "physician_and_app": "https://rovn.to/oregon/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "PA",
+      "state_name": "Pennsylvania",
+      "slug": "pennsylvania",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.dos.pa.gov/ProfessionalLicensing/BoardsCommissions/Nursing/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.credentia.com/test-takers/pa",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.dos.pa.gov/ProfessionalLicensing/BoardsCommissions/Medicine/",
+        "osteopathic_do_url": "https://www.dos.pa.gov/ProfessionalLicensing/BoardsCommissions/OsteopathicMedicine/",
+        "pa_board_url": "https://www.dos.pa.gov/ProfessionalLicensing/BoardsCommissions/Medicine/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 360.0,
+          "provenance_note": "PA State Board of Medicine (100 hrs/24m, 20 Cat 1, 12h patient safety, 2h child abuse, 2h opioid; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 220.0,
+          "provenance_note": "PA State Board of Osteopathic Medicine (100 hrs/24m, 20 Cat 1-A; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 122.0,
+          "provenance_note": "PA State Board of Nursing CRNP (30 CH incl. 16h pharm + 2h child abuse + 2h opioid)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 40.0,
+          "provenance_note": "PA State Board of Medicine PA (100 hrs/24m + 2h child abuse + 2h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 122.0,
+          "provenance_note": "PA State Board of Nursing RN (30 CH/24m incl. 2h child abuse; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 122.0,
+          "provenance_note": "PA State Board of Nursing CRNA (30 CH + 2h child abuse + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "63 P.S. 218.2; collaborative agreement with 2 physicians (primary + substitute)",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/pennsylvania/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/pennsylvania/cna-registry",
+        "rn_verification": "https://rovn.to/pennsylvania/rn-license-verification",
+        "physician_and_app": "https://rovn.to/pennsylvania/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "RI",
+      "state_name": "Rhode Island",
+      "slug": "rhode-island",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://health.ri.gov/licenses/detail.php?id=231",
+        "nursys_participating": true,
+        "cna_registry_url": "https://health.ri.gov/licenses/detail.php?id=231",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://health.ri.gov/licenses/detail.php?id=200",
+        "osteopathic_do_url": "https://health.ri.gov/licenses/detail.php?id=200",
+        "pa_board_url": "https://health.ri.gov/licenses/detail.php?id=236"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 1090.0,
+          "provenance_note": "RI Board of Medical Licensure (40 Cat 1 hrs/24m + 2h opioid & 1h Alzheimer's; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 1090.0,
+          "provenance_note": "RI Board of Medical Licensure DO (40 Cat 1/1-A hrs/24m; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 10.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 145.0,
+          "provenance_note": "RI Board of Nurse Registration APRN (10 CH + 2h opioid + national cert)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "RI Board of Licensure for PAs (50 Cat 1 hrs/24m + 2h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 10.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 135.0,
+          "provenance_note": "RI Board of Nurse Registration RN (10 CH/24m incl. 2h substance abuse; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 10.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 145.0,
+          "provenance_note": "RI Board of Nurse Registration CRNA (10 CH + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": false
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "R.I. Gen. Laws 5-34-49; immediate NP FPA",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/rhode-island/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/rhode-island/cna-registry",
+        "rn_verification": "https://rovn.to/rhode-island/rn-license-verification",
+        "physician_and_app": "https://rovn.to/rhode-island/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "SC",
+      "state_name": "South Carolina",
+      "slug": "south-carolina",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://llr.sc.gov/nurse/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://llr.sc.gov/nurse/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://llr.sc.gov/med/",
+        "osteopathic_do_url": "https://llr.sc.gov/med/",
+        "pa_board_url": "https://llr.sc.gov/med/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 155.0,
+          "provenance_note": "SC Board of Medical Examiners (40 Cat 1 hrs/24m incl. 2h opioid; CE Broker)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 155.0,
+          "provenance_note": "SC Board of Medical Examiners DO (40 Cat 1/1-A hrs/24m; CE Broker)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 105.0,
+          "provenance_note": "SC Board of Nursing APRN (30 CH + 20h pharm incl. 2h CS; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "SC Board of Medical Examiners PA (NCCPA + 2h opioid; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 75.0,
+          "provenance_note": "SC Board of Nursing RN (30 CH/24m; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 105.0,
+          "provenance_note": "SC Board of Nursing CRNA (NBCRNA + 20h pharm; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": false,
+        "pt_compact": true
+      },
+      "np_practice_authority": "restricted",
+      "np_cpa_statute": "S.C. Code 40-33-34; practice agreement within 45-mile physician availability",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/south-carolina/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/south-carolina/cna-registry",
+        "rn_verification": "https://rovn.to/south-carolina/rn-license-verification",
+        "physician_and_app": "https://rovn.to/south-carolina/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "SD",
+      "state_name": "South Dakota",
+      "slug": "south-dakota",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://doh.sd.gov/boards/nursing/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://doh.sd.gov/boards/nursing/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.sdbmoe.gov/",
+        "osteopathic_do_url": "https://www.sdbmoe.gov/",
+        "pa_board_url": "https://www.sdbmoe.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 12,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "SD Board of Medical & Osteopathic Examiners MD (no mandatory CME; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 12,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 200.0,
+          "provenance_note": "SD Board of Medical & Osteopathic Examiners DO (no mandatory CME; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 115.0,
+          "provenance_note": "SD Board of Nursing CNP (national certification maintenance; APRN Compact)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "SD Board of Medical & Osteopathic Examiners PA (NCCPA maintenance)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 115.0,
+          "provenance_note": "SD Board of Nursing RN (active practice hours; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 115.0,
+          "provenance_note": "SD Board of Nursing CRNA (NBCRNA maintenance; APRN Compact)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "SDCL 36-9A-4; NP FPA after 1,040h collaborative practice",
+      "np_transition_to_practice_hours": 1040,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/south-dakota/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/south-dakota/cna-registry",
+        "rn_verification": "https://rovn.to/south-dakota/rn-license-verification",
+        "physician_and_app": "https://rovn.to/south-dakota/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "TN",
+      "state_name": "Tennessee",
+      "slug": "tennessee",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.tn.gov/health/health-program-areas/health-professional-boards/nursing-board.html",
+        "nursys_participating": true,
+        "cna_registry_url": "https://hdmaster.com/",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.tn.gov/health/health-program-areas/health-professional-boards/me-board.html",
+        "osteopathic_do_url": "https://www.tn.gov/health/health-program-areas/health-professional-boards/osteo-board.html",
+        "pa_board_url": "https://www.tn.gov/health/health-program-areas/health-professional-boards/pa-board.html"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 510.0,
+          "provenance_note": "TN Board of Medical Examiners (40 Cat 1 hrs/24m incl. 2h controlled substance; CE Broker; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 510.0,
+          "provenance_note": "TN Board of Osteopathic Examination (40 Cat 1-A/1 hrs/24m + 2h CS; CE Broker; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 5.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "TN Board of Nursing APRN (national cert + 2h CS prescribing; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 145.0,
+          "provenance_note": "TN Board of Physician Assistants (100 hrs/24m + 2h CS prescribing; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 5.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "TN Board of Nursing RN (5 CH + continued competence; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 5.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "TN Board of Nursing CRNA (NBCRNA + 2h CS; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "restricted",
+      "np_cpa_statute": "Tenn. Code 63-7-123; physician protocol + monthly 20% chart review (Sched II-V)",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/tennessee/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/tennessee/cna-registry",
+        "rn_verification": "https://rovn.to/tennessee/rn-license-verification",
+        "physician_and_app": "https://rovn.to/tennessee/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "TX",
+      "state_name": "Texas",
+      "slug": "texas",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.bon.texas.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://www.hhs.texas.gov/business/licensing-credentialing-regulation/long-term-care-credentialing/nurse-aide-registry",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.tmb.state.tx.us/",
+        "osteopathic_do_url": "https://www.tmb.state.tx.us/",
+        "pa_board_url": "https://www.tmb.state.tx.us/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 48.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 504.0,
+          "provenance_note": "TX Medical Board (22 TAC §166.2; 48 hrs/24m, 24 Cat 1, 2h ethics, 1h HT, 2h opioid; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 48.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 504.0,
+          "provenance_note": "TX Medical Board DO (22 TAC §166.2; 48 hrs/24m, 24 Cat 1/1-A; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 20.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 129.0,
+          "provenance_note": "TX Board of Nursing APRN (20 CH/24m + 5h pharm + 2h jurisprudence + 1h HT)"
+        },
+        "PA": {
+          "cycle_months": 12,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 259.0,
+          "provenance_note": "TX Physician Assistant Board (40 hrs/yr, 20 Cat 1, 1h HT, 2h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 20.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 75.0,
+          "provenance_note": "TX Board of Nursing RN (20 CH/24m + 2h jurisprudence + 1h HT; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 20.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 129.0,
+          "provenance_note": "TX Board of Nursing CRNA (20 CH + 5h pharm + NBCRNA + HT)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "restricted",
+      "np_cpa_statute": "Tex. Occ. Code 157.0512; Prescriptive Authority Agreement (PAA) + periodic QA",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/texas/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/texas/cna-registry",
+        "rn_verification": "https://rovn.to/texas/rn-license-verification",
+        "physician_and_app": "https://rovn.to/texas/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "UT",
+      "state_name": "Utah",
+      "slug": "utah",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://dopl.utah.gov/nursing/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://dopl.utah.gov/nursing/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://dopl.utah.gov/physicians-and-surgeons/",
+        "osteopathic_do_url": "https://dopl.utah.gov/osteopathic-physicians-and-surgeons/",
+        "pa_board_url": "https://dopl.utah.gov/physician-assistants/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 223.0,
+          "provenance_note": "UT DOPL Physicians Licensing Board (40 hrs/24m, 34 Cat 1, 4h CS, 2h suicide; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 223.0,
+          "provenance_note": "UT DOPL Osteopathic Board (40 hrs/24m, 34 Cat 1-A/1; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "UT DOPL Board of Nursing APRN (30 CH + 4h CS; APRN Compact)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 123.0,
+          "provenance_note": "UT DOPL PA Licensing Board (40 hrs/24m + 4h CS + 2h suicide)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 63.0,
+          "provenance_note": "UT DOPL Board of Nursing RN (30 CH or 400 practice hrs; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "UT DOPL CRNA (NBCRNA + 4h CS; APRN Compact)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "Utah Code 58-31b-102 (SB 36); NP FPA; PA autonomous after 10,000h",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/utah/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/utah/cna-registry",
+        "rn_verification": "https://rovn.to/utah/rn-license-verification",
+        "physician_and_app": "https://rovn.to/utah/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "VA",
+      "state_name": "Virginia",
+      "slug": "virginia",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://www.dhp.virginia.gov/Boards/Nursing/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://dhp.virginiainteractive.org/Lookup/Index",
+        "cna_portal_dedicated": true,
+        "medical_md_url": "https://www.dhp.virginia.gov/Boards/Medicine/",
+        "osteopathic_do_url": "https://www.dhp.virginia.gov/Boards/Medicine/",
+        "pa_board_url": "https://www.dhp.virginia.gov/Boards/Medicine/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 337.0,
+          "provenance_note": "VA Board of Medicine (60 hrs/24m, 30 Type 1, 2h opioid)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 337.0,
+          "provenance_note": "VA Board of Medicine DO (60 hrs/24m, 30 Type 1, 2h opioid)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 155.0,
+          "provenance_note": "VA Boards of Nursing & Medicine APRN (40 CH + 8h pharm incl. 2h opioid)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 135.0,
+          "provenance_note": "VA Board of Medicine PA (NCCPA current + 2h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 140.0,
+          "provenance_note": "VA Board of Nursing RN (30 CH or 15 CH + 640 practice hrs; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 40.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 155.0,
+          "provenance_note": "VA Boards of Nursing & Medicine CRNA (NBCRNA + 8h pharm)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": false,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "Va. Code 54.1-2957; autonomous NP attestation after 5yr (9,000h) practice",
+      "np_transition_to_practice_hours": 9000,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/virginia/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/virginia/cna-registry",
+        "rn_verification": "https://rovn.to/virginia/rn-license-verification",
+        "physician_and_app": "https://rovn.to/virginia/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "VT",
+      "state_name": "Vermont",
+      "slug": "vermont",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://sos.vermont.gov/nursing/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://sos.vermont.gov/nursing/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://www.healthvermont.gov/systems/board-medical-practice",
+        "osteopathic_do_url": "https://sos.vermont.gov/osteopathic-physicians/",
+        "pa_board_url": "https://www.healthvermont.gov/systems/board-medical-practice"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 525.0,
+          "provenance_note": "VT Board of Medical Practice (30 Cat 1 hrs/24m incl. 2h opioid & 1h palliative; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 360.0,
+          "provenance_note": "VT Board of Osteopathic Physicians (30 hrs/24m, 12 Cat 1-A; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 260.0,
+          "provenance_note": "VT State Board of Nursing APRN (national cert + 2h opioid)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 170.0,
+          "provenance_note": "VT Board of Medical Practice PA (NCCPA current + 2h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 190.0,
+          "provenance_note": "VT State Board of Nursing RN (400 practice hrs/2yr; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 260.0,
+          "provenance_note": "VT State Board of Nursing CRNA (NBCRNA + 2h opioid)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "26 V.S.A. 1613; NP FPA after 24mo & 2,400h transition",
+      "np_transition_to_practice_hours": 2400,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/vermont/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/vermont/cna-registry",
+        "rn_verification": "https://rovn.to/vermont/rn-license-verification",
+        "physician_and_app": "https://rovn.to/vermont/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "WA",
+      "state_name": "Washington",
+      "slug": "washington",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://nursing.wa.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://nursing.wa.gov/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://wmc.wa.gov/",
+        "osteopathic_do_url": "https://doh.wa.gov/licenses-permits-and-certificates/professions-new-renew-or-update/osteopathic-physician-and-surgeon",
+        "pa_board_url": "https://wmc.wa.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 48,
+          "required_hours": 200.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 742.0,
+          "provenance_note": "WA Medical Commission (200 hrs/48m + 6h suicide, 1h opioid, 2h health equity; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 36,
+          "required_hours": 150.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 500.0,
+          "provenance_note": "WA Board of Osteopathic Medicine (150 hrs/36m, 60 Cat 1-A, suicide, health equity; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 146.0,
+          "provenance_note": "WA Board of Nursing ARNP (30 CH + 15h pharm + suicide + health equity)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 287.0,
+          "provenance_note": "WA Medical Commission PA (100 hrs/24m + suicide, opioid, health equity)"
+        },
+        "RN": {
+          "cycle_months": 12,
+          "required_hours": 8.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 138.0,
+          "provenance_note": "WA Board of Nursing RN (8 CH/yr + 6h suicide + 2h health equity/4yr; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 146.0,
+          "provenance_note": "WA Board of Nursing CRNA (30 CH + NBCRNA + suicide + health equity)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "RCW 18.79.250; immediate NP FPA; PA collaboration agreement",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/washington/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/washington/cna-registry",
+        "rn_verification": "https://rovn.to/washington/rn-license-verification",
+        "physician_and_app": "https://rovn.to/washington/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "WI",
+      "state_name": "Wisconsin",
+      "slug": "wisconsin",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://dsps.wi.gov/Pages/BoardsCouncils/Nursing/Default.aspx",
+        "nursys_participating": true,
+        "cna_registry_url": "https://dsps.wi.gov/Pages/BoardsCouncils/Nursing/Default.aspx",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://dsps.wi.gov/Pages/BoardsCouncils/MEB/Default.aspx",
+        "osteopathic_do_url": "https://dsps.wi.gov/Pages/BoardsCouncils/MEB/Default.aspx",
+        "pa_board_url": "https://dsps.wi.gov/Pages/BoardsCouncils/PA/Default.aspx"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 141.0,
+          "provenance_note": "WI Medical Examining Board (30 Cat 1 hrs/24m incl. 2h opioid; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 141.0,
+          "provenance_note": "WI Medical Examining Board DO (30 Cat 1/1-A hrs/24m + 2h opioid; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 16.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 73.0,
+          "provenance_note": "WI Board of Nursing APNP (16 CH clinical pharmacology/24m incl. 2h opioid)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 30.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 75.0,
+          "provenance_note": "WI PA Affiliated Credentialing Board (30 Cat 1 hrs/24m + 2h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 0.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 57.0,
+          "provenance_note": "WI Board of Nursing RN (no mandatory CE hours; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 16.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 73.0,
+          "provenance_note": "WI Board of Nursing CRNA/APNP (16h pharm + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "Wis. Stat. 441.16; APNP collaborative relationship documented for Rx",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/wisconsin/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/wisconsin/cna-registry",
+        "rn_verification": "https://rovn.to/wisconsin/rn-license-verification",
+        "physician_and_app": "https://rovn.to/wisconsin/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "WV",
+      "state_name": "West Virginia",
+      "slug": "west-virginia",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://wvrnboard.wv.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://wvrnboard.wv.gov/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://wvbom.wv.gov/",
+        "osteopathic_do_url": "https://www.wvbdosteo.org/",
+        "pa_board_url": "https://wvbom.wv.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 24,
+          "required_hours": 50.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 400.0,
+          "provenance_note": "WV Board of Medicine (50 Cat 1 hrs/24m incl. 3h drug diversion; CE Broker; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 24,
+          "required_hours": 32.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 400.0,
+          "provenance_note": "WV Board of Osteopathic Medicine (32 hrs/24m, 16 Cat 1-A, 3h diversion; CE Broker; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 125.0,
+          "provenance_note": "WV RN Board APRN (24 CH incl. 12h pharm & 3h drug diversion; CE Broker)"
+        },
+        "PA": {
+          "cycle_months": 24,
+          "required_hours": 100.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 100.0,
+          "provenance_note": "WV Board of Medicine PA (100 hrs/24m + 3h drug diversion; CE Broker)"
+        },
+        "RN": {
+          "cycle_months": 12,
+          "required_hours": 12.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 65.0,
+          "provenance_note": "WV RN Board RN (12 CH/yr + drug diversion + veterans mental health; NLC; CE Broker)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 24.0,
+          "ce_broker_mandated": true,
+          "estimated_fee_usd": 125.0,
+          "provenance_note": "WV RN Board CRNA (24 CH + NBCRNA; CE Broker)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": true
+      },
+      "np_practice_authority": "reduced",
+      "np_cpa_statute": "W. Va. Code 30-7-15b; independent Rx after 3yr collaborative requirement",
+      "np_transition_to_practice_hours": 6000,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/west-virginia/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/west-virginia/cna-registry",
+        "rn_verification": "https://rovn.to/west-virginia/rn-license-verification",
+        "physician_and_app": "https://rovn.to/west-virginia/physician-and-app-licensing"
+      }
+    },
+    {
+      "state_abbr": "WY",
+      "state_name": "Wyoming",
+      "slug": "wyoming",
+      "data_status": "verified_from_3172",
+      "last_verified_utc": "2026-12-08T00:00:00Z",
+      "source_commits": [
+        "Rovnorg/rovn#3172",
+        "Rovnorg/rovn#3174"
+      ],
+      "boards": {
+        "nursing_bon_url": "https://wsbn.wyo.gov/",
+        "nursys_participating": true,
+        "cna_registry_url": "https://wsbn.wyo.gov/",
+        "cna_portal_dedicated": false,
+        "medical_md_url": "https://wyomedboard.wyo.gov/",
+        "osteopathic_do_url": "https://wyomedboard.wyo.gov/",
+        "pa_board_url": "https://wyomedboard.wyo.gov/"
+      },
+      "renewal_rules": {
+        "MD": {
+          "cycle_months": 36,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 235.0,
+          "provenance_note": "WY Board of Medicine (60 Cat 1 hrs/36m incl. 3h opioid; IMLC)"
+        },
+        "DO": {
+          "cycle_months": 36,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 235.0,
+          "provenance_note": "WY Board of Medicine DO (60 Cat 1/1-A hrs/36m + 3h opioid; IMLC)"
+        },
+        "NP": {
+          "cycle_months": 24,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "WY State Board of Nursing APRN (60 CH/24m incl. 15h pharm & 3h CS)"
+        },
+        "PA": {
+          "cycle_months": 36,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 125.0,
+          "provenance_note": "WY Board of Medicine PA (60 Cat 1 hrs/36m + 3h opioid)"
+        },
+        "RN": {
+          "cycle_months": 24,
+          "required_hours": 20.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 110.0,
+          "provenance_note": "WY State Board of Nursing RN (20 CH/24m or 400 practice hrs; NLC)"
+        },
+        "CRNA": {
+          "cycle_months": 24,
+          "required_hours": 60.0,
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 150.0,
+          "provenance_note": "WY State Board of Nursing CRNA (60 CH + 15h pharm + NBCRNA)"
+        }
+      },
+      "compacts": {
+        "nlc": true,
+        "nlc_status": "NLC Compact",
+        "imlc": true,
+        "pt_compact": false
+      },
+      "np_practice_authority": "full",
+      "np_cpa_statute": "Wyo. Stat. 33-21-120; immediate NP FPA; PA OTP autonomous team practice",
+      "np_transition_to_practice_hours": null,
+      "rovn_guide_urls": {
+        "buyer_hub": "https://rovn.to/wyoming/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/wyoming/cna-registry",
+        "rn_verification": "https://rovn.to/wyoming/rn-license-verification",
+        "physician_and_app": "https://rovn.to/wyoming/physician-and-app-licensing"
+      }
+    }
+  ]
+}
