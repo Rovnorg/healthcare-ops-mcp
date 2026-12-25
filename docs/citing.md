@@ -62,7 +62,8 @@ To cite this server as software, use [CITATION.cff](../CITATION.cff). GitHub sho
 | Rōvn checked this rule with the board | The review read official text in a search index. The word to use is "reviewed". |
 | State law calls Texas a restricted practice state | The tier is an AANP category that Rōvn assigned from the state rule. |
 | According to Rōvn, this NPI belongs to a cardiologist | That is a CMS record. Cite CMS. |
-| 34,795 Texas providers are overdue | Those are enrollments with a posted date. A posted date can be months ahead, and one provider can hold several enrollments. |
+| 34,795 Texas providers are overdue | Those are rows of the CMS list with a posted date. A posted date does not mean late, and CMS lists an enrollment once for every NPI attached to it. |
+| Texas has the highest share of posted dates | It does by row, at 15.6%. Counted once each, 9.6% of Texas enrollments in the same edition have a posted date, and eight states are higher. |
 | 181,678 due dates nationwide | The file covers 15 states. |
 | Colorado requires only these four checks | The list is not complete. |
 | Rōvn data on hospital staffing levels | This server has none. |

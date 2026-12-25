@@ -263,6 +263,7 @@ async function lookupMedicareRevalidation({ npi: rawNpi }, fetchImpl) {
     enrollmentsMayBeIncomplete: full,
     upstreamUnavailable: Boolean(noAnswer),
     howToRead: [
+      'A posted date that has passed does not show that a provider is late. Most dates in the CMS list are in the past, and CMS describes that column as the previously assigned due date.',
       'A blank or TBD date does not show that a provider is exempt, compliant or not due. CMS says TBD means it has not set the date yet.',
       noAnswer ?? 'No row for an NPI does not show that the provider has no Medicare enrollment or nothing to do.',
       'This reads the edition CMS serves at the time of the lookup. The response does not state which edition that is.',
@@ -828,9 +829,10 @@ function getMedicareRevalidationExposure({ state }) {
     states_covered: covered,
     states_not_covered: notCovered,
     how_to_read: [
-      'A posted date does not mean a provider is late. CMS posts dates months ahead, and the list can also show dates that have passed.',
+      'A posted date does not mean a provider is late. CMS posts dates months ahead, and most dates in the list have already passed.',
       'A blank or TBD date does not show that a provider is exempt, compliant or not due. CMS says TBD means it has not set the date yet. This file counts blank and TBD together.',
-      'Counts are enrollments, not providers. One provider can hold several.',
+      'Counts are rows of the CMS list, not enrollments or providers. CMS lists an enrollment once for every NPI attached to it, so total_medicare_enrollments is higher than the number of enrollments.',
+      'Do not rank states by posted_share_pct. A few enrollments fill thousands of rows. Texas is at 15.6% by row, and at 9.6% when each enrollment in the same CMS edition is counted once.',
       'The counts use the Revalidation Due Date column only, not the Adjusted Due Date column.',
       `CMS edition ${REVALIDATION_EDITION} is a snapshot. CMS publishes newer editions, so check one provider in the CMS lookup tool.`,
       'CMS may deactivate Medicare billing privileges when a provider does not revalidate (42 CFR 424.540).',

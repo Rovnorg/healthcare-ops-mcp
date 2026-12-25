@@ -188,10 +188,10 @@ const imlcState = obj({
   note: orNull(str()),
 });
 const revalidationCounts = {
-  total_medicare_enrollments: orNull(int()),
-  posted_revalidation_due_dates: orNull(int()),
-  tbd_or_unassigned: orNull(int()),
-  posted_share_pct: orNull(num()),
+  total_medicare_enrollments: orNull(int('Rows in the CMS list. Higher than the number of enrollments.')),
+  posted_revalidation_due_dates: orNull(int('Rows with a posted due date.')),
+  tbd_or_unassigned: orNull(int('Rows with a blank or TBD due date.')),
+  posted_share_pct: orNull(num('Rows with a posted due date as a percentage of rows.')),
 };
 const prestartKind = oneOf(PRESTART_KINDS, 'criminal_background covers fingerprint checks and name based record checks. The summary says which.');
 const prestartConfidence = oneOf(['official_text_seen', 'secondary_source_only']);
@@ -227,7 +227,7 @@ export const TOOL_DEFINITIONS = Object.freeze([
     name: 'lookup_medicare_revalidation',
     title: 'Look up a Medicare revalidation due date by NPI',
     description:
-      'Look up one NPI in the current CMS Medicare Revalidation List: due date, adjusted due date, enrollment ID, specialty and reassignment counts, read live from data.cms.gov. A blank or TBD date, or no row at all, does not show that a provider is exempt, compliant or not due.',
+      'Look up one NPI in the current CMS Medicare Revalidation List: due date, adjusted due date, enrollment ID, specialty and reassignment counts, read live from data.cms.gov. A date that has passed does not show that a provider is late. A blank or TBD date, or no row at all, does not show that a provider is exempt, compliant or not due.',
     annotations: LIVE,
     inputSchema: input({ npi: npiInput }, ['npi']),
     outputSchema: output(
@@ -552,7 +552,7 @@ export const TOOL_DEFINITIONS = Object.freeze([
     name: 'get_medicare_revalidation_exposure',
     title: 'Get Medicare revalidation due date counts by state',
     description:
-      'How many Medicare enrollments in a state have a posted revalidation due date and how many are blank or TBD, from one dated edition of the CMS Revalidation Due Date List. Covers 15 states only and names the states it does not cover. Counts only, no provider names. A posted date does not mean late, and a blank or TBD date does not mean exempt or compliant.',
+      'How many rows for a state in one dated edition of the CMS Revalidation Due Date List have a posted due date and how many are blank or TBD. A row is one NPI on one Medicare enrollment, so these are not counts of enrollments or providers. Covers 15 states only and names the states it does not cover. No provider names. A posted date does not mean late, and a blank or TBD date does not mean exempt or compliant.',
     annotations: LOCAL,
     inputSchema: input({ state: stateOrAll('Jurisdiction to look up.') }, ['state']),
     outputSchema: output(
