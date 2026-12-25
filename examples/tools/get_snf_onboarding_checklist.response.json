@@ -1,0 +1,116 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"role\":\"cna\",\"regulatoryReferences\":[\"42 CFR 483.12 (Freedom from abuse, neglect, and exploitation)\",\"42 CFR 483.35 (Nursing services, including nurse aide registry checks)\",\"42 CFR 483.156 (Registry of nurse aides)\"],\"tracks\":{\"track1_identity_and_licensure\":[\"Before the first shift, check the nurse aide registry of every state likely to hold information on the person. Confirm active certification and no finding of abuse, neglect, exploitation or misappropriation (42 CFR 483.12, 483.35 and 483.156).\",\"Check that BLS, ACLS or another life support certification the role requires has not expired.\"],\"track2_federal_and_state_exclusions\":[\"Screen the HHS OIG LEIE and SAM.gov before the first shift and monthly after that.\",\"Screen the state Medicaid excluded provider list.\"],\"track3_employer_fresh_checks\":[\"Run the state and FBI criminal background check the state requires. A check made for an earlier employer cannot be reused where state law prohibits it.\",\"Run a pre-employment drug screen where facility policy or state rule requires one.\",\"Check references and prior employers.\"],\"track4_occupational_health_and_orientation\":[\"Collect tuberculosis screening and the immunizations or titers the facility requires. Earlier records can count while they are still valid.\",\"Complete facility orientation on abuse prevention, infection control and the health record system.\"]},\"basis\":\"The registry and abuse finding checks come from the federal rules listed. The other items are common practice; state rule and facility policy decide what is required.\",\"statePointers\":{\"code\":\"NC\",\"name\":\"North Carolina\",\"nursingBoardUrl\":\"https://www.ncbon.com/\",\"cnaRegistryUrl\":\"https://ncnarforms.ncdhhs.gov/verify_listings1.jsp\",\"cnaPortalDedicated\":true,\"nurseAideRegistry\":{\"agency\":\"North Carolina Department of Health and Human Services, Division of Health Service Regulation, Health Care Personnel Registry Section\",\"lookup_url\":\"https://ncnar.ncdhhs.gov/verify_listings1.jsp\",\"guidance_urls\":[\"https://ncnar.ncdhhs.gov/employer-requirements.jsp\"],\"related_lookups\":[{\"credential\":\"Nurse Aide I\",\"agency\":\"NCDHHS Health Care Personnel Registry Section\",\"url\":\"https://ncnarforms.ncdhhs.gov/verify_listings1.jsp\",\"note\":\"The Nurse Aide I Registry and the Health Care Personnel Registry share one lookup. Some older state pages still print the former registry address, which is outside ncdhhs.gov. A search index shows gambling pages under that address, so do not follow it.\"},{\"credential\":\"Nurse Aide II\",\"agency\":\"North Carolina Board of Nursing\",\"url\":\"https://www.ncbon.com/verify-nc-license\",\"note\":\"Nurse Aide II is a separate listing held by the Board of Nursing. A Nurse Aide I listing does not prove it.\"},{\"credential\":\"RN and LPN\",\"agency\":\"North Carolina Board of Nursing\",\"url\":\"https://www.ncbon.com/verify-nc-license\",\"note\":\"Nurse licenses are never shown in the Nurse Aide I Registry.\"}]}},\"sources\":[{\"title\":\"42 CFR Part 483, long term care facility requirements\",\"url\":\"https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483\",\"type\":\"federal\",\"link_status\":\"indexed_official\"},{\"title\":\"HHS OIG List of Excluded Individuals and Entities\",\"url\":\"https://oig.hhs.gov/exclusions/\",\"type\":\"federal\",\"link_status\":\"indexed_official\"},{\"title\":\"SAM.gov exclusions\",\"url\":\"https://sam.gov/\",\"type\":\"federal\",\"link_status\":\"unconfirmed\"},{\"title\":\"North Carolina board of nursing\",\"url\":\"https://www.ncbon.com/\",\"type\":\"state\",\"link_status\":\"indexed_official\"},{\"title\":\"North Carolina nurse aide registry\",\"url\":\"https://ncnarforms.ncdhhs.gov/verify_listings1.jsp\",\"type\":\"state\",\"link_status\":\"indexed_official\"}],\"citation\":{\"publisher\":\"Rōvn\",\"title\":\"Skilled nursing facility onboarding checklist\",\"url\":\"https://rovn.to/north-carolina/hiring-and-credentialing\",\"dataset_url\":\"https://github.com/Rovnorg/healthcare-ops-mcp\",\"reviewed_on\":\"2026-12-25\",\"cite_as\":\"Skilled nursing facility onboarding checklist, compiled by Rōvn (https://rovn.to/north-carolina/hiring-and-credentialing), reviewed 2026-12-25; official authority: 42 CFR Part 483, long term care facility requirements (https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483).\"},\"disclaimer\":\"Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.\",\"status_legend\":{}}"
+      }
+    ],
+    "structuredContent": {
+      "role": "cna",
+      "regulatoryReferences": [
+        "42 CFR 483.12 (Freedom from abuse, neglect, and exploitation)",
+        "42 CFR 483.35 (Nursing services, including nurse aide registry checks)",
+        "42 CFR 483.156 (Registry of nurse aides)"
+      ],
+      "tracks": {
+        "track1_identity_and_licensure": [
+          "Before the first shift, check the nurse aide registry of every state likely to hold information on the person. Confirm active certification and no finding of abuse, neglect, exploitation or misappropriation (42 CFR 483.12, 483.35 and 483.156).",
+          "Check that BLS, ACLS or another life support certification the role requires has not expired."
+        ],
+        "track2_federal_and_state_exclusions": [
+          "Screen the HHS OIG LEIE and SAM.gov before the first shift and monthly after that.",
+          "Screen the state Medicaid excluded provider list."
+        ],
+        "track3_employer_fresh_checks": [
+          "Run the state and FBI criminal background check the state requires. A check made for an earlier employer cannot be reused where state law prohibits it.",
+          "Run a pre-employment drug screen where facility policy or state rule requires one.",
+          "Check references and prior employers."
+        ],
+        "track4_occupational_health_and_orientation": [
+          "Collect tuberculosis screening and the immunizations or titers the facility requires. Earlier records can count while they are still valid.",
+          "Complete facility orientation on abuse prevention, infection control and the health record system."
+        ]
+      },
+      "basis": "The registry and abuse finding checks come from the federal rules listed. The other items are common practice; state rule and facility policy decide what is required.",
+      "statePointers": {
+        "code": "NC",
+        "name": "North Carolina",
+        "nursingBoardUrl": "https://www.ncbon.com/",
+        "cnaRegistryUrl": "https://ncnarforms.ncdhhs.gov/verify_listings1.jsp",
+        "cnaPortalDedicated": true,
+        "nurseAideRegistry": {
+          "agency": "North Carolina Department of Health and Human Services, Division of Health Service Regulation, Health Care Personnel Registry Section",
+          "lookup_url": "https://ncnar.ncdhhs.gov/verify_listings1.jsp",
+          "guidance_urls": [
+            "https://ncnar.ncdhhs.gov/employer-requirements.jsp"
+          ],
+          "related_lookups": [
+            {
+              "credential": "Nurse Aide I",
+              "agency": "NCDHHS Health Care Personnel Registry Section",
+              "url": "https://ncnarforms.ncdhhs.gov/verify_listings1.jsp",
+              "note": "The Nurse Aide I Registry and the Health Care Personnel Registry share one lookup. Some older state pages still print the former registry address, which is outside ncdhhs.gov. A search index shows gambling pages under that address, so do not follow it."
+            },
+            {
+              "credential": "Nurse Aide II",
+              "agency": "North Carolina Board of Nursing",
+              "url": "https://www.ncbon.com/verify-nc-license",
+              "note": "Nurse Aide II is a separate listing held by the Board of Nursing. A Nurse Aide I listing does not prove it."
+            },
+            {
+              "credential": "RN and LPN",
+              "agency": "North Carolina Board of Nursing",
+              "url": "https://www.ncbon.com/verify-nc-license",
+              "note": "Nurse licenses are never shown in the Nurse Aide I Registry."
+            }
+          ]
+        }
+      },
+      "sources": [
+        {
+          "title": "42 CFR Part 483, long term care facility requirements",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483",
+          "type": "federal",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "HHS OIG List of Excluded Individuals and Entities",
+          "url": "https://oig.hhs.gov/exclusions/",
+          "type": "federal",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "SAM.gov exclusions",
+          "url": "https://sam.gov/",
+          "type": "federal",
+          "link_status": "unconfirmed"
+        },
+        {
+          "title": "North Carolina board of nursing",
+          "url": "https://www.ncbon.com/",
+          "type": "state",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "North Carolina nurse aide registry",
+          "url": "https://ncnarforms.ncdhhs.gov/verify_listings1.jsp",
+          "type": "state",
+          "link_status": "indexed_official"
+        }
+      ],
+      "citation": {
+        "publisher": "Rōvn",
+        "title": "Skilled nursing facility onboarding checklist",
+        "url": "https://rovn.to/north-carolina/hiring-and-credentialing",
+        "dataset_url": "https://github.com/Rovnorg/healthcare-ops-mcp",
+        "reviewed_on": "2026-12-25",
+        "cite_as": "Skilled nursing facility onboarding checklist, compiled by Rōvn (https://rovn.to/north-carolina/hiring-and-credentialing), reviewed 2026-12-25; official authority: 42 CFR Part 483, long term care facility requirements (https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-483)."
+      },
+      "disclaimer": "Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.",
+      "status_legend": {}
+    }
+  }
+}

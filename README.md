@@ -1,39 +1,56 @@
 # Rōvn Healthcare Operations MCP
 
-[![Rōvn Healthcare Operations MCP connector](https://glama.ai/mcp/connectors/to.rovn/healthcare-ops-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/to.rovn/healthcare-ops-mcp) [![mcptry](https://mcptry.com/badge/to.rovn/healthcare-ops-mcp)](https://mcptry.com/servers/to.rovn/healthcare-ops-mcp)
+Answers questions about US healthcare licensing, licensure compacts, checks for a new hire and Medicare revalidation, inside Claude, ChatGPT, Cursor and other assistants that speak the Model Context Protocol (MCP).
 
-MIT-licensed, zero-authentication, read-only Model Context Protocol (MCP) server for US healthcare licensing, credentialing, and compliance operations, maintained by **Rōvn, Inc.** ([rovn.to](https://rovn.to)).
+Answers about rules link the official pages and mark the values nobody has confirmed. Everything is read only, with no account and no API key. Made by [Rōvn](https://rovn.to) and MIT licensed.
 
-Run it **locally with zero dependencies** (Node.js 20+, stdio or Streamable HTTP) directly from this repository, or connect to the free hosted zero-auth Streamable-HTTP endpoint at `https://rovn.to/api/mcp`.
+## What an answer looks like
 
-- **Hosted MCP Endpoint (Streamable HTTP, 12 tools):** `https://rovn.to/api/mcp`
-- **Discovery Manifest:** `https://rovn.to/.well-known/mcp.json`
-- **Official MCP Registry ID:** `to.rovn/healthcare-ops-mcp`
-- **Agent Card:** `https://rovn.to/.well-known/agent-card.json`
-- **Canonical Entity Info:** `https://rovn.to/ai-info`
-- **Upstream Open Dataset:** [Rovnorg/us-healthcare-licensing-directory](https://github.com/Rovnorg/us-healthcare-licensing-directory) (MIT)
-- **Authentication:** None (public federal APIs and public statutory reference data only)
-- **Privacy Boundary:** Strictly zero patient PHI and zero stored user lookups (see [SECURITY.md](./SECURITY.md)).
+You ask:
 
-## Quick Start
+> A nurse lives in Georgia and has a multistate license. Can she work in Massachusetts?
 
-### Option 1: Run Locally from Source (stdio, zero dependencies)
+The assistant calls `check_nlc_compact_status` with `{"home_state": "GA", "work_state": "MA"}`. This is the real output, cut to the main fields ([full response](examples/tools/check_nlc_compact_status.response.json)):
 
-Requires Node.js `>= 20.0.0`. No `npm install` or API keys needed.
+```json
+{
+  "multistateNlcEligible": false,
+  "compactSituation": "work_state_enacted_not_implemented",
+  "whatTheCompactAllows": "As of the 2026-12-25 review, Massachusetts had enacted the NLC but had not implemented it. Signed November 20, 2024. The state board says the NLC is not in effect until implementation is complete and gives May 2027 as a target. Multistate licensees may not practice there on that license yet. Check whether it has gone live since. Until the NLC is in effect there, a multistate license from Georgia does not reach Massachusetts, and the nurse needs a license issued by Massachusetts.",
+  "sources": [
+    {
+      "title": "Commonwealth of Massachusetts: NLC implementation status",
+      "url": "https://www.mass.gov/info-details/the-nurse-licensure-compact-nlc",
+      "type": "state",
+      "link_status": "indexed_official"
+    }
+  ],
+  "citation": {
+    "cite_as": "Nurse Licensure Compact status, Georgia and Massachusetts, compiled by Rōvn (https://rovn.to/compacts/nlc), reviewed 2026-12-25; official authority: Nurse Licensure Compact (https://www.nursecompact.com/)."
+  }
+}
+```
+
+## Connect
+
+There are two ways, and they are not the same server.
+
+| | Run it yourself | Hosted by Rōvn |
+|---|---|---|
+| Address | `node src/server.mjs` on your computer | `https://rovn.to/api/mcp` |
+| What you get | This repository: version 1.4.0, the 12 tools below | **A separate deployment. Its version and tool set may differ from this repository.** |
+| Needs | Node.js 20 or later. Nothing to install. | A client that accepts a remote server. |
+
+**Run it yourself.** Get the code, then add this to your client with the real path:
 
 ```bash
 git clone https://github.com/Rovnorg/healthcare-ops-mcp.git
-cd healthcare-ops-mcp
-npm test
-node src/server.mjs
 ```
-
-Add to Claude Desktop, Cursor, or Windsurf (`mcpServers`):
 
 ```json
 {
   "mcpServers": {
-    "rovn-healthcare-ops-local": {
+    "rovn-healthcare-ops": {
       "command": "node",
       "args": ["/absolute/path/to/healthcare-ops-mcp/src/server.mjs"]
     }
@@ -41,70 +58,78 @@ Add to Claude Desktop, Cursor, or Windsurf (`mcpServers`):
 }
 ```
 
-Or run as a local Streamable-HTTP server (`127.0.0.1:8787` by default):
+**Use the hosted server.** Give your client the address `https://rovn.to/api/mcp`. We have not tested the hosted steps in this guide. To see which tools it has today:
 
 ```bash
-node src/server.mjs --http 8787
+curl -sS https://rovn.to/api/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-### Option 2: Connect to the Free Hosted Streamable-HTTP Endpoint
+The file name and the keys differ by client. Copy the right one from the [client guide](docs/clients.md): [Claude Desktop](docs/clients.md#claude-desktop), [Claude Code](docs/clients.md#claude-code), [Cursor](docs/clients.md#cursor), [ChatGPT](docs/clients.md#chatgpt), [Antigravity](docs/clients.md#antigravity), [VS Code](docs/clients.md#vs-code).
 
-```json
-{
-  "mcpServers": {
-    "rovn-healthcare-ops": {
-      "url": "https://rovn.to/api/mcp"
-    }
-  }
-}
-```
+## Tools
 
-### Direct JSON-RPC 2.0 Verification (`curl`)
+An argument with `?` is optional. `state` takes a two letter code or a full name.
 
-```bash
-curl -sS -X POST https://rovn.to/api/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
-```
+| Tool | What it answers | Arguments | Example |
+|---|---|---|---|
+| `check_nlc_compact_status` | Does a multistate nursing license reach another state, and what happens when the nurse moves? | `home_state`, `work_state?` | [ask](examples/tools/check_nlc_compact_status.request.json), [answer](examples/tools/check_nlc_compact_status.response.json) |
+| `check_imlc_compact_status` | Can a physician use the medical licensure compact between two states? | `home_state`, `target_state?` | [ask](examples/tools/check_imlc_compact_status.request.json), [answer](examples/tools/check_imlc_compact_status.response.json) |
+| `get_interstate_compact_info` | Where does one of 17 licensure compacts stand, and is it in use yet? | `compact` or `ALL` | [ask](examples/tools/get_interstate_compact_info.request.json), [answer](examples/tools/get_interstate_compact_info.response.json) |
+| `get_state_licensing_board` | Which boards and nurse aide registry cover a state, and what are the renewal rules? | `state` or `ALL` | [ask](examples/tools/get_state_licensing_board.request.json), [answer](examples/tools/get_state_licensing_board.response.json) |
+| `get_np_practice_authority` | Can a nurse practitioner practice on their own in a state? | `state` or `ALL` | [ask](examples/tools/get_np_practice_authority.request.json), [answer](examples/tools/get_np_practice_authority.response.json) |
+| `get_prestart_requirements` | Which registry, criminal background and fair chance rules apply to a new hire? | `state` or `ALL`, `kind?` | [ask](examples/tools/get_prestart_requirements.request.json), [answer](examples/tools/get_prestart_requirements.response.json) |
+| `get_medicare_revalidation_exposure` | How many Medicare enrollments in a state have a posted revalidation date? | `state` or `ALL` | [ask](examples/tools/get_medicare_revalidation_exposure.request.json), [answer](examples/tools/get_medicare_revalidation_exposure.response.json) |
+| `lookup_medicare_revalidation` | When is one provider due? Read live from CMS. | `npi` | [ask](examples/tools/lookup_medicare_revalidation.request.json), [answer](examples/tools/lookup_medicare_revalidation.response.json) |
+| `lookup_nppes_provider` | Who holds this NPI? Read live from CMS. | `npi` | [ask](examples/tools/lookup_nppes_provider.request.json), [answer](examples/tools/lookup_nppes_provider.response.json) |
+| `get_oig_exclusion_checklist` | How do I screen a worker or vendor against the exclusion lists? | `state?` | [ask](examples/tools/get_oig_exclusion_checklist.request.json), [answer](examples/tools/get_oig_exclusion_checklist.response.json) |
+| `get_snf_onboarding_checklist` | What should a skilled nursing facility check when it brings someone on? | `role`, `state?` | [ask](examples/tools/get_snf_onboarding_checklist.request.json), [answer](examples/tools/get_snf_onboarding_checklist.response.json) |
+| `estimate_delayed_start_cost` | What does a late start cost, from my own rates? | `delayed_days`, `open_hires?`, `agency_hourly_rate_usd?`, `employed_loaded_hourly_rate_usd?`, `hours_per_week?`, `daily_unbilled_revenue_usd?` | [ask](examples/tools/estimate_delayed_start_cost.request.json), [answer](examples/tools/estimate_delayed_start_cost.response.json) |
 
-## Tools (`v1.2.0`)
+The two live lookups send the NPI to CMS. Every other tool answers from files in this repository. [How to read a result](docs/reference.md) explains the fields they share.
 
-### 9 Standalone Tools Included in This Repository (Local stdio / Local HTTP + Hosted)
+## How sure is the data
 
-All 9 tools below run 100% locally from `src/` and `data/` (with `lookup_nppes_provider` and `lookup_medicare_revalidation` querying CMS public APIs directly):
+Licensing and compact facts were reviewed on 2026-12-25 against the text of official pages in a search index. The review was automated. The pages were not opened live. Each result says [how sure it is](docs/reference.md#how-sure-is-a-value):
 
-| Tool | Source / Scope | Description |
+| Data | Covers | What is not confirmed |
 |---|---|---|
-| `lookup_medicare_revalidation` | Live `data.cms.gov` + NPPES | Look up CMS Medicare revalidation due dates, enrollment IDs, specialties, and reassignment status by 10-digit NPI. |
-| `lookup_nppes_provider` | Live `npiregistry.cms.hhs.gov` | Look up public CMS NPPES v2.1 legal name, alternate names, primary taxonomy, practice state, and matching state Medicaid exclusion pointers by 10-digit NPI. |
-| `get_state_licensing_board` | Local `data/jurisdictions_51.json` | Official RN/LPN licensing board, medical/osteopathic/PA boards, CNA registry URLs (noting dedicated vs board fallback), NLC status, and renewal cycles across all 51 US jurisdictions (50 states + DC). |
-| `get_np_practice_authority` | Local `data/jurisdictions_51.json` | NP practice authority tier (full / reduced / restricted), transition-to-practice hours, statutory citation, and MD/DO/NP/PA/RN/CRNA renewal snapshots across all 51 US jurisdictions. |
-| `get_interstate_compact_info` | Local `data/compacts_17.json` | Covered clinical roles, license mechanism, status summary, key compliance rules, and official commission verification links across all 17 US healthcare occupational licensure interstate compacts. |
-| `check_nlc_compact_status` | Local `data/jurisdictions_51.json` | Check Nurse Licensure Compact (NLC) multistate eligibility between a nurse's primary state of residence and optional target work state across all 51 US jurisdictions (40 implemented states, 41 enacted). |
-| `get_oig_exclusion_checklist` | Local `src/tools.mjs` | Structured federal HHS OIG LEIE, SAM.gov, and state Medicaid exclusion screening steps and verification boundaries for healthcare employers. |
-| `get_snf_onboarding_checklist` | Local `src/tools.mjs` | 4-track parallel skilled nursing facility (SNF) onboarding checklist separating portable clinician records from employer-fresh checks under 42 CFR 483.12 and 483.156. |
-| `estimate_delayed_start_cost` | Local `src/tools.mjs` | Pure caller-supplied arithmetic for delayed-start agency spread and delayed-billing exposure (zero invented defaults). |
+| Boards, renewal rules and practice authority | 50 states and DC | 368 of 1,224 renewal values: 243 on whether CE Broker is required, 63 fees, 42 hour counts and 20 renewal cycles. Also 2 of 51 nurse practitioner tiers. Each is marked `unverified`. |
+| Licensure compacts | 17 compacts | 5 of 17 rest on secondary or conflicting sources, marked `secondary_or_conflicting`. Some of those counts come from a professional association, and the note says which. |
+| Checks for a new hire | 50 states and DC | 8 of 153 entries rest on a secondary source. The list is not complete: no entry does not mean no requirement. |
+| Medicare revalidation counts | 15 states, CMS edition 2026-11-01 | Nothing is known here about the other 35 states and DC. |
+| Medicaid exclusion lists by state | 15 states | Only the Texas and New York notes were reviewed. |
 
-### 3 Additional Hosted Documentation Tools on `https://rovn.to/api/mcp` (12 Tools Total Hosted)
+The licensing data comes from the open [US healthcare licensing directory](https://github.com/Rovnorg/us-healthcare-licensing-directory). The Medicare counts come from the [CMS revalidation dataset by state](https://github.com/Rovnorg/cms-medicare-revalidation-us), compiled by Rōvn from the public CMS list and licensed CC BY 4.0. [data/SOURCES.json](data/SOURCES.json) records the origin, license and hash of each file.
 
-The hosted Streamable-HTTP endpoint at `https://rovn.to/api/mcp` serves the 9 operational tools above plus 3 read-only Rōvn website index tools:
+## Limits
 
-| Tool | Description |
-|---|---|
-| `ask_rovn_healthcare_ops` | Grounded search across Rōvn's public healthcare credentialing guides, 51-jurisdiction boards, CMS revalidation study, and comparisons. |
-| `compare_credentialing_platforms` | Dated public-documentation comparison of healthcare credentialing platforms across record ownership, SNF/CNA scope, and offer-to-shift workflow. |
-| `get_healthcare_ai_benchmarks` | Dated primary-source healthcare workforce and CMS Medicare revalidation benchmarks. |
+- It does not say whether a person may practice. Check the live license with the board, or in Nursys for nurses.
+- It has no data on hospital staffing levels, vacancy or turnover. For staffing, it covers only checks for a new hire and the cost of a late start.
+- A posted Medicare date does not mean a provider is late. A blank or TBD date does not mean exempt or compliant.
+- Rules, fees and compact dates change after the review date. Confirm before you act. This is not legal advice.
+- Never send patient information or Social Security numbers to any tool.
+- Not affiliated with or endorsed by CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.
 
-## Data Provenance and Limitations
+## Quote it correctly
 
-- Embedded statutory data (`data/jurisdictions_51.json`, `51` jurisdictions, `306` renewal rules; `data/compacts_17.json`, `17` interstate compacts) is licensed MIT and exported from [Rovnorg/us-healthcare-licensing-directory](https://github.com/Rovnorg/us-healthcare-licensing-directory) (last verified `2026-12-08`).
-- All licensing and compact outputs are informational statutory pointers only and are **not legal advice, accreditation, or primary-source verification**. Confirm current board rules and active licensure directly with the official licensing authority.
-- Not affiliated with or endorsed by CMS, HHS, OIG, NCSBN, FSMB, or any state board.
+Cite the official authority for the rule and Rōvn for the data it compiled. A live lookup is a CMS record, so cite CMS. Every result carries a ready sentence in `citation.cite_as`. See [how to cite](docs/citing.md) and [CITATION.cff](CITATION.cff).
+
+## Develop
+
+```bash
+npm test                 # no network needed
+npm run build-examples   # after any change to src/ or data/
+```
+
+Reports of a wrong rule are welcome as a GitHub issue with a link to the official page. For security problems, see [SECURITY.md](SECURITY.md).
 
 ## About Rōvn
 
 [Rōvn](https://rovn.to) is a healthcare intelligence platform giving every clinician a live career home that runs their paperwork, every healthcare organization an operating system run by AI on top of its existing tools, and a shared agent-to-agent rail that moves verified work between them. Rōvn is software (not a staffing agency, employer of record, or payroll provider), and authorized healthcare leaders retain 100% of hiring, credentialing, privileging, and clinical decisions.
 
-## License
+MCP Registry name: `to.rovn/healthcare-ops-mcp`. The registry entry, [server.json](server.json), describes the hosted server only, so its version is not the version of this repository. Also listed on [Glama](https://glama.ai/mcp/connectors/to.rovn/healthcare-ops-mcp) and [mcptry](https://mcptry.com/servers/to.rovn/healthcare-ops-mcp). For machines: [discovery manifest](https://rovn.to/.well-known/mcp.json), [agent card](https://rovn.to/.well-known/agent-card.json), [company facts](https://rovn.to/ai-info).
 
-MIT. See [LICENSE](./LICENSE).
+MIT, see [LICENSE](LICENSE).

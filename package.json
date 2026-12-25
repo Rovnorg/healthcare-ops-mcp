@@ -1,7 +1,7 @@
 {
   "name": "@rovnorg/healthcare-ops-mcp",
-  "version": "1.2.0",
-  "description": "MIT-licensed, zero-auth, zero-PHI Model Context Protocol (MCP) server for US healthcare licensing boards (51 jurisdictions), NP/PA practice authority statutes, 17 interstate compacts, CMS NPPES v2.1 & Medicare revalidation lookups, and OIG/SNF compliance checklists.",
+  "version": "1.4.0",
+  "description": "Read only MCP server for US healthcare licensing and credentialing: licensing boards and renewal rules for 51 jurisdictions, 17 licensure compacts, checks for a new hire, Medicare revalidation, NPPES lookups and exclusion screening. Answers about rules link the official pages.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://rovn.to/ai-info",
@@ -14,11 +14,13 @@
   },
   "files": [
     "data/",
+    "docs/",
+    "examples/",
     "src/",
+    "CITATION.cff",
     "README.md",
     "LICENSE",
-    "SECURITY.md",
-    "server.json"
+    "SECURITY.md"
   ],
   "engines": {
     "node": ">=20.0.0"
@@ -26,7 +28,10 @@
   "scripts": {
     "start": "node src/server.mjs",
     "start:http": "node src/server.mjs --http",
-    "test": "node --test test/server.test.mjs"
+    "test": "node --test test/data.test.mjs test/docs.test.mjs test/server.test.mjs test/tools.test.mjs",
+    "build-examples": "node scripts/build-examples.mjs",
+    "sync-data": "node scripts/sync-data.mjs",
+    "check-data": "node scripts/sync-data.mjs --check"
   },
   "keywords": [
     "mcp",

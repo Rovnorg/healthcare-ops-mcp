@@ -1,0 +1,104 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"code\":\"CO\",\"name\":\"Colorado\",\"kind_filter\":null,\"coverage_status\":\"records_found\",\"count\":4,\"checks\":[{\"kind\":\"abuse_or_misconduct_registry\",\"title\":\"CAPS Check (Colorado Adult Protective Services data system)\",\"citation\":\"C.R.S. 26-3.1-111; 12 CCR 2518-1\",\"agency\":\"Colorado Department of Human Services, CAPS Check Unit\",\"applies_to\":\"Licensed health facilities and other listed employers, and staffing agencies that place workers with them, for people providing direct care to at-risk adults\",\"summary\":\"Listed employers must request a CAPS Check before hiring or contracting with a person who will provide direct care to at-risk adults. It reports substantiated adult protective services findings and does not replace the criminal history check.\",\"official_url\":\"https://ccu.colorado.gov/statute-and-rule-requirements\",\"confidence\":\"official_text_seen\"},{\"kind\":\"criminal_background\",\"title\":\"Home care agency criminal history record check\",\"citation\":\"C.R.S. 25-27.5-107; 6 CCR 1011-1 Chapter 26\",\"agency\":\"Colorado Department of Public Health and Environment\",\"applies_to\":\"Applicants for employment with home care agencies and people referred by placement agencies\",\"summary\":\"The agency must obtain a criminal history record check that covers at least Colorado, done not more than 90 days before employment. Fingerprints are required for owners, managers and administrators rather than for every aide.\",\"official_url\":\"https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12016&fileName=6+CCR+1011-1+Chapter+26\",\"confidence\":\"official_text_seen\"},{\"kind\":\"criminal_background\",\"title\":\"Nursing care facility criminal history check\",\"citation\":\"C.R.S. 25-1-124.5\",\"agency\":\"Colorado Department of Public Health and Environment\",\"applies_to\":\"Applicants for employment in nursing care facilities\",\"summary\":\"Before hiring, the facility or applicant must obtain a criminal history check through the Colorado Bureau of Investigation or an approved private company, not more than 90 days before employment. The same section adds an adult protective services data system check for direct care workers.\",\"official_url\":\"https://content.leg.colorado.gov/sites/default/files/images/olls/crs2017-title-25.pdf\",\"confidence\":\"official_text_seen\"},{\"kind\":\"fair_chance_hiring\",\"title\":\"Colorado Chance to Compete Act\",\"citation\":\"C.R.S. 8-2-130; 7 CCR 1103-9\",\"agency\":\"Colorado Department of Labor and Employment, Division of Labor Standards and Statistics\",\"applies_to\":\"All private employers since September 1, 2021\",\"summary\":\"Employers may not advertise that people with a criminal history cannot apply, or ask about criminal history on an initial application. Background checks remain allowed, and jobs where a law requires a criminal records check are excepted.\",\"official_url\":\"https://cdle.colorado.gov/dlss/labor-laws-by-topic/job-postings-and-hiring\",\"confidence\":\"official_text_seen\"}],\"kinds_without_records\":[],\"coverage_note\":\"This list is not complete. A kind with no entry has not been shown to have no requirement: ask the state agency. criminal_background covers fingerprint checks and name based record checks, and some checks are due within days after hire rather than before: read each summary.\",\"sources\":[{\"title\":\"CAPS Check (Colorado Adult Protective Services data system)\",\"url\":\"https://ccu.colorado.gov/statute-and-rule-requirements\",\"type\":\"state\",\"link_status\":\"indexed_official\"},{\"title\":\"Home care agency criminal history record check\",\"url\":\"https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12016&fileName=6+CCR+1011-1+Chapter+26\",\"type\":\"state\",\"link_status\":\"indexed_official\"},{\"title\":\"Nursing care facility criminal history check\",\"url\":\"https://content.leg.colorado.gov/sites/default/files/images/olls/crs2017-title-25.pdf\",\"type\":\"state\",\"link_status\":\"indexed_official\"},{\"title\":\"Colorado Chance to Compete Act\",\"url\":\"https://cdle.colorado.gov/dlss/labor-laws-by-topic/job-postings-and-hiring\",\"type\":\"state\",\"link_status\":\"indexed_official\"}],\"citation\":{\"publisher\":\"Rōvn\",\"title\":\"Colorado checks for a new healthcare hire\",\"url\":\"https://rovn.to/colorado/hiring-and-credentialing\",\"dataset_url\":\"https://github.com/Rovnorg/us-healthcare-licensing-directory\",\"reviewed_on\":\"2026-12-25\",\"cite_as\":\"Colorado checks for a new healthcare hire, compiled by Rōvn (https://rovn.to/colorado/hiring-and-credentialing), reviewed 2026-12-25, list not complete; official authority: Colorado Department of Human Services, CAPS Check Unit (https://ccu.colorado.gov/statute-and-rule-requirements).\"},\"disclaimer\":\"Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.\",\"null_status\":{\"kind_filter\":\"not_provided\"},\"status_legend\":{\"not_provided\":\"The caller did not supply the input this needs.\"}}"
+      }
+    ],
+    "structuredContent": {
+      "code": "CO",
+      "name": "Colorado",
+      "kind_filter": null,
+      "coverage_status": "records_found",
+      "count": 4,
+      "checks": [
+        {
+          "kind": "abuse_or_misconduct_registry",
+          "title": "CAPS Check (Colorado Adult Protective Services data system)",
+          "citation": "C.R.S. 26-3.1-111; 12 CCR 2518-1",
+          "agency": "Colorado Department of Human Services, CAPS Check Unit",
+          "applies_to": "Licensed health facilities and other listed employers, and staffing agencies that place workers with them, for people providing direct care to at-risk adults",
+          "summary": "Listed employers must request a CAPS Check before hiring or contracting with a person who will provide direct care to at-risk adults. It reports substantiated adult protective services findings and does not replace the criminal history check.",
+          "official_url": "https://ccu.colorado.gov/statute-and-rule-requirements",
+          "confidence": "official_text_seen"
+        },
+        {
+          "kind": "criminal_background",
+          "title": "Home care agency criminal history record check",
+          "citation": "C.R.S. 25-27.5-107; 6 CCR 1011-1 Chapter 26",
+          "agency": "Colorado Department of Public Health and Environment",
+          "applies_to": "Applicants for employment with home care agencies and people referred by placement agencies",
+          "summary": "The agency must obtain a criminal history record check that covers at least Colorado, done not more than 90 days before employment. Fingerprints are required for owners, managers and administrators rather than for every aide.",
+          "official_url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12016&fileName=6+CCR+1011-1+Chapter+26",
+          "confidence": "official_text_seen"
+        },
+        {
+          "kind": "criminal_background",
+          "title": "Nursing care facility criminal history check",
+          "citation": "C.R.S. 25-1-124.5",
+          "agency": "Colorado Department of Public Health and Environment",
+          "applies_to": "Applicants for employment in nursing care facilities",
+          "summary": "Before hiring, the facility or applicant must obtain a criminal history check through the Colorado Bureau of Investigation or an approved private company, not more than 90 days before employment. The same section adds an adult protective services data system check for direct care workers.",
+          "official_url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2017-title-25.pdf",
+          "confidence": "official_text_seen"
+        },
+        {
+          "kind": "fair_chance_hiring",
+          "title": "Colorado Chance to Compete Act",
+          "citation": "C.R.S. 8-2-130; 7 CCR 1103-9",
+          "agency": "Colorado Department of Labor and Employment, Division of Labor Standards and Statistics",
+          "applies_to": "All private employers since September 1, 2021",
+          "summary": "Employers may not advertise that people with a criminal history cannot apply, or ask about criminal history on an initial application. Background checks remain allowed, and jobs where a law requires a criminal records check are excepted.",
+          "official_url": "https://cdle.colorado.gov/dlss/labor-laws-by-topic/job-postings-and-hiring",
+          "confidence": "official_text_seen"
+        }
+      ],
+      "kinds_without_records": [],
+      "coverage_note": "This list is not complete. A kind with no entry has not been shown to have no requirement: ask the state agency. criminal_background covers fingerprint checks and name based record checks, and some checks are due within days after hire rather than before: read each summary.",
+      "sources": [
+        {
+          "title": "CAPS Check (Colorado Adult Protective Services data system)",
+          "url": "https://ccu.colorado.gov/statute-and-rule-requirements",
+          "type": "state",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Home care agency criminal history record check",
+          "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12016&fileName=6+CCR+1011-1+Chapter+26",
+          "type": "state",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Nursing care facility criminal history check",
+          "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2017-title-25.pdf",
+          "type": "state",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Colorado Chance to Compete Act",
+          "url": "https://cdle.colorado.gov/dlss/labor-laws-by-topic/job-postings-and-hiring",
+          "type": "state",
+          "link_status": "indexed_official"
+        }
+      ],
+      "citation": {
+        "publisher": "Rōvn",
+        "title": "Colorado checks for a new healthcare hire",
+        "url": "https://rovn.to/colorado/hiring-and-credentialing",
+        "dataset_url": "https://github.com/Rovnorg/us-healthcare-licensing-directory",
+        "reviewed_on": "2026-12-25",
+        "cite_as": "Colorado checks for a new healthcare hire, compiled by Rōvn (https://rovn.to/colorado/hiring-and-credentialing), reviewed 2026-12-25, list not complete; official authority: Colorado Department of Human Services, CAPS Check Unit (https://ccu.colorado.gov/statute-and-rule-requirements)."
+      },
+      "disclaimer": "Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.",
+      "null_status": {
+        "kind_filter": "not_provided"
+      },
+      "status_legend": {
+        "not_provided": "The caller did not supply the input this needs."
+      }
+    }
+  }
+}

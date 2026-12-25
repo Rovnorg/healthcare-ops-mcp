@@ -1,221 +1,69 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {
+  FEDERAL_EXCLUSION_SOURCES,
+  CHECKLISTS_REVIEWED_ON,
+  GENERAL_STATE_MEDICAID_NOTE,
+  MATCHING_DISCIPLINE,
+  SNF_BASIS,
+  SNF_REFERENCES,
+  SNF_ROLE_CHECKS,
+  SNF_SHARED_TRACKS,
+  STATE_MEDICAID_EXCLUSIONS,
+} from './checklists.mjs';
+import { COMPACTS_17, COMPACTS_REVIEWED_ON, JURISDICTIONS_51, REVALIDATION_EDITION, REVALIDATION_TOTALS, resolveCompact, resolveJurisdiction } from './data.mjs';
+import { PRESTART_KINDS, SNF_ROLES, TOOL_DEFINITIONS } from './definitions.mjs';
+import {
+  DATASETS,
+  FEDERAL_SOURCES,
+  REVALIDATION_PAGE,
+  SERVER_REPO,
+  calculationCitation,
+  compactSource,
+  compactSources,
+  compactsCitation,
+  compiledCitation,
+  explainNulls,
+  legendFor,
+  licensingCitation,
+  liveCitation,
+  nameList,
+  source,
+  uniqueSources,
+} from './provenance.mjs';
+import { VERSION } from './version.mjs';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = join(__dirname, '..', 'data');
+export { COMPACTS_17, JURISDICTIONS_51, TOOL_DEFINITIONS, resolveJurisdiction };
 
-const JURISDICTIONS_DOC = JSON.parse(readFileSync(join(DATA_DIR, 'jurisdictions_51.json'), 'utf8'));
-const COMPACTS_DOC = JSON.parse(readFileSync(join(DATA_DIR, 'compacts_17.json'), 'utf8'));
-
-export const JURISDICTIONS_51 = Object.freeze(JURISDICTIONS_DOC.jurisdictions);
-export const COMPACTS_17 = Object.freeze(COMPACTS_DOC.compacts);
-
-const JURISDICTION_BY_CODE = new Map(JURISDICTIONS_51.map((j) => [j.state_abbr.toUpperCase(), j]));
-const JURISDICTION_BY_NAME = new Map(JURISDICTIONS_51.map((j) => [j.state_name.toUpperCase(), j]));
-const JURISDICTION_BY_SLUG = new Map(JURISDICTIONS_51.map((j) => [j.slug.toLowerCase(), j]));
-
-const COMPACT_BY_SLUG = new Map(COMPACTS_17.map((c) => [c.slug.toLowerCase(), c]));
-const COMPACT_BY_CODE = new Map(COMPACTS_17.map((c) => [c.code.toLowerCase(), c]));
-
-const CMS_REVALIDATION_DATASET_ID = '3746498e-874d-45d8-9c69-68603cafea60';
-const CMS_REVALIDATION_EDITION = '2026-11-01';
-const CMS_REVALIDATION_API = `https://data.cms.gov/data-api/v1/dataset/${CMS_REVALIDATION_DATASET_ID}/data`;
+const CMS_REVALIDATION_API = 'https://data.cms.gov/data-api/v1/dataset/3746498e-874d-45d8-9c69-68603cafea60/data';
+const CMS_ROW_LIMIT = 25;
 const NPPES_API = 'https://npiregistry.cms.hhs.gov/api/?version=2.1';
-const NPI_PATTERN = /^\d{10}$/;
+const UPSTREAM_TIMEOUT_MS = 7000;
+const ENTITY_TYPES = new Map([['NPI-1', 'Individual (NPI-1)'], ['NPI-2', 'Organization (NPI-2)']]);
+const NURSYS_URL = 'https://www.nursys.com/LQC/LQCSearch.aspx';
 
 const DISCLAIMER =
-  'Informational statutory pointer only; confirm current board rules and active licensure directly with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, or any state board.';
-
-const STATE_MEDICAID_EXCLUSION_NOTES = Object.freeze({
-  TX: 'Run monthly Texas HHSC OIG Medicaid exclusion checks alongside federal HHS OIG LEIE and SAM.gov.',
-  NY: 'Run monthly New York OMIG Medicaid exclusion screening alongside HHS OIG LEIE and SAM.gov.',
-  FL: 'Check Florida AHCA Medicaid sanctioned provider lists and Fla. Stat. 435.12 Clearinghouse alongside HHS OIG LEIE.',
-  CA: 'Check California DHCS Medi-Cal Suspended and Ineligible Provider List alongside HHS OIG LEIE and SAM.gov.',
-  PA: 'Check Pennsylvania DHS Medicheck list alongside HHS OIG LEIE and SAM.gov.',
-  GA: 'Check Georgia DCH Medicaid exclusion notices alongside federal HHS OIG LEIE and SAM.gov.',
-  OH: 'Check Ohio Department of Medicaid excluded provider listings alongside HHS OIG LEIE and SAM.gov.',
-  IL: 'Check Illinois HFS OIG Sanctions List alongside HHS OIG LEIE and SAM.gov.',
-  MI: 'Check Michigan MDHHS Sanctioned Provider List alongside HHS OIG LEIE and SAM.gov.',
-  NJ: 'Check New Jersey Office of the State Comptroller Medicaid Fraud Division debarment list alongside HHS OIG LEIE.',
-  MA: 'Check Massachusetts MassHealth suspended and excluded provider listings alongside HHS OIG LEIE.',
-  NC: 'Check North Carolina DHHS Medicaid excluded provider listings alongside HHS OIG LEIE.',
-  VA: 'Check Virginia DMAS excluded provider lists alongside HHS OIG LEIE.',
-  TN: 'Check Tennessee TennCare terminated provider lists alongside HHS OIG LEIE.',
-  AZ: 'Check Arizona AHCCCS excluded provider listings alongside HHS OIG LEIE.',
-});
-
-const STATE_MEDICAID_LINKS = Object.freeze({
-  TX: {
-    label: 'Texas HHSC OIG Exclusion Database',
-    url: 'https://oig.hhs.texas.gov/about-us/news/oig-providers-exclusion-database-vital-tool-protecting-texans',
-  },
-  NY: {
-    label: 'New York OMIG Medicaid Exclusions',
-    url: 'https://omig.ny.gov/medicaid-fraud/medicaid-exclusions',
-  },
-});
-
-export const TOOL_DEFINITIONS = Object.freeze([
-  {
-    name: 'lookup_medicare_revalidation',
-    description:
-      'Look up live CMS Medicare revalidation due dates, enrollment IDs, specialties, and group reassignment status by 10-digit NPI (public federal dataset, zero PHI).',
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
-    inputSchema: {
-      type: 'object',
-      properties: {
-        npi: { type: 'string', description: '10-digit National Provider Identifier (digits only).' },
-      },
-      required: ['npi'],
-    },
-  },
-  {
-    name: 'lookup_nppes_provider',
-    description:
-      'Look up public CMS NPPES v2.1 legal name, alternate names, primary taxonomy, practice state, and matching state Medicaid exclusion links by 10-digit NPI.',
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
-    inputSchema: {
-      type: 'object',
-      properties: {
-        npi: { type: 'string', description: '10-digit National Provider Identifier (digits only).' },
-      },
-      required: ['npi'],
-    },
-  },
-  {
-    name: 'get_state_licensing_board',
-    description:
-      'Return official RN/LPN licensing board, medical/DO/PA boards, CNA nurse aide registry pointer, Nurse Licensure Compact (NLC) status, and verification guides across all 51 US jurisdictions (50 states + DC).',
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-    inputSchema: {
-      type: 'object',
-      properties: {
-        state: {
-          type: 'string',
-          description: 'Two-letter US state code (e.g. TX, GA, CA, DC), full state name, or "ALL".',
-        },
-      },
-      required: ['state'],
-    },
-  },
-  {
-    name: 'get_np_practice_authority',
-    description:
-      'Return Nurse Practitioner (NP) practice authority tier, transition-to-practice hours, statutory citation, and MD/DO/NP/PA/RN/CRNA renewal rules across all 51 US jurisdictions (or "ALL").',
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-    inputSchema: {
-      type: 'object',
-      properties: {
-        state: {
-          type: 'string',
-          description: 'Two-letter US code (e.g. GA, CA, TX, DC), full name, or "ALL".',
-        },
-      },
-      required: ['state'],
-    },
-  },
-  {
-    name: 'get_interstate_compact_info',
-    description:
-      'Return covered roles, license mechanism, status summary, key compliance rule, and official commission verification links across all 17 US healthcare occupational licensure interstate compacts (e.g. nlc, imlc, psypact, pt-compact, or "ALL").',
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-    inputSchema: {
-      type: 'object',
-      properties: {
-        compact: {
-          type: 'string',
-          description: 'Compact slug or code (e.g. nlc, imlc, aprn-compact, psypact) or "ALL".',
-        },
-      },
-      required: ['compact'],
-    },
-  },
-  {
-    name: 'check_nlc_compact_status',
-    description:
-      'Check Nurse Licensure Compact (NLC) multistate eligibility between a nurse primary state of residence and optional target work state across all 51 US jurisdictions.',
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-    inputSchema: {
-      type: 'object',
-      properties: {
-        home_state: { type: 'string', description: 'Two-letter US state code for primary state of residence (e.g. TX, GA, CA).' },
-        work_state: { type: 'string', description: 'Optional target two-letter US work state code (e.g. FL, NY).' },
-      },
-      required: ['home_state'],
-    },
-  },
-  {
-    name: 'get_oig_exclusion_checklist',
-    description:
-      'Return structured federal HHS OIG LEIE, SAM.gov, and state Medicaid exclusion screening steps and verification boundaries for healthcare employers.',
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-    inputSchema: {
-      type: 'object',
-      properties: {
-        state: { type: 'string', description: 'Optional two-letter US state code (e.g. TX, NY, FL) for state Medicaid exclusion notes.' },
-      },
-    },
-  },
-  {
-    name: 'get_snf_onboarding_checklist',
-    description:
-      'Return the 4-track parallel skilled nursing facility (SNF) onboarding checklist separating portable clinician-owned items from employer-fresh checks under 42 CFR 483.12 and 483.156.',
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-    inputSchema: {
-      type: 'object',
-      properties: {
-        role: { type: 'string', description: 'Role track: cna, lpn, rn, or md_app.' },
-        state: { type: 'string', description: 'Optional two-letter US state code for state board and CNA registry links.' },
-      },
-      required: ['role'],
-    },
-  },
-  {
-    name: 'estimate_delayed_start_cost',
-    description:
-      'Calculate delayed-start agency premium and delayed-billing exposure strictly from caller-supplied hiring counts, delayed days, and rate inputs (pure transparent math, zero invented defaults).',
-    annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-    inputSchema: {
-      type: 'object',
-      properties: {
-        delayed_days: { type: 'number', description: 'Delayed days between signed offer and first shift (1 to 365).' },
-        open_hires: { type: 'number', description: 'Number of hires affected (1 to 500, default 1).' },
-        agency_hourly_rate_usd: { type: 'number', description: 'Optional temporary agency hourly bill rate in USD.' },
-        employed_loaded_hourly_rate_usd: { type: 'number', description: 'Optional fully loaded direct-hire hourly rate in USD.' },
-        hours_per_week: { type: 'number', description: 'Optional clinical hours per week (1 to 80, default 36).' },
-        daily_unbilled_revenue_usd: { type: 'number', description: 'Optional delayed daily net clinical revenue per delayed hire in USD.' },
-      },
-      required: ['delayed_days'],
-    },
-  },
-]);
+  'Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.';
 
 export function normalizeNpi(raw) {
   if (typeof raw !== 'string' && typeof raw !== 'number') return null;
   const digits = String(raw).replace(/\D/g, '');
-  return NPI_PATTERN.test(digits) ? digits : null;
+  return /^\d{10}$/.test(digits) ? digits : null;
 }
 
-export function resolveJurisdiction(query) {
-  if (typeof query !== 'string') return null;
-  const trimmed = query.trim();
-  if (!trimmed) return null;
-  const upper = trimmed.toUpperCase();
-  return (
-    JURISDICTION_BY_CODE.get(upper) ??
-    JURISDICTION_BY_NAME.get(upper) ??
-    JURISDICTION_BY_SLUG.get(trimmed.toLowerCase()) ??
-    null
-  );
+/** The last digit of an NPI is a Luhn check digit, worked out with 80840 in front of the number. */
+export function hasValidCheckDigit(npi) {
+  const sum = [...`80840${npi}`].reverse().reduce((total, char, i) => {
+    const value = Number(char) * (i % 2 ? 2 : 1);
+    return total + (value > 9 ? value - 9 : value);
+  }, 0);
+  return sum % 10 === 0;
 }
 
-async function fetchJsonWithTimeout(url, fetchImpl = globalThis.fetch, timeoutMs = 7000) {
+async function fetchJson(url, fetchImpl) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
   try {
     const res = await fetchImpl(url, {
-      headers: { Accept: 'application/json', 'User-Agent': 'rovn-healthcare-ops-mcp/1.2.0 (+https://rovn.to)' },
+      headers: { Accept: 'application/json', 'User-Agent': `rovn-healthcare-ops-mcp/${VERSION} (+https://rovn.to)` },
       signal: controller.signal,
     });
     if (!res.ok) return { ok: false, status: res.status, data: null };
@@ -227,381 +75,908 @@ async function fetchJsonWithTimeout(url, fetchImpl = globalThis.fetch, timeoutMs
   }
 }
 
-function toolOk(payload) {
+/** A bad input the caller can correct. Reported as a tool result with isError, not as a protocol error. */
+class InputError extends Error {}
+
+function ok(payload) {
+  const explained = explainNulls(payload);
+  const structuredContent = { ...explained, status_legend: legendFor(explained) };
+  return { content: [{ type: 'text', text: JSON.stringify(structuredContent) }], structuredContent };
+}
+
+function fail(message) {
+  const structuredContent = { error: message };
+  return { isError: true, content: [{ type: 'text', text: JSON.stringify(structuredContent) }], structuredContent };
+}
+
+// Input helpers. Null and empty string mean the argument was left out.
+const text = (value) => String(value ?? '').trim();
+const isAll = (value) => value.toUpperCase() === 'ALL';
+
+function requireState(value, argument, { allowAll = false } = {}) {
+  const options = `a two letter code (50 states or DC) or a full state name${allowAll ? ', or ALL' : ''}`;
+  const raw = text(value);
+  if (!raw) throw new InputError(`${argument} is required. Give ${options}.`);
+  const hit = resolveJurisdiction(raw);
+  if (!hit) throw new InputError(`${argument} "${raw.slice(0, 64)}" is not one of the 50 states or DC. Give ${options}.`);
+  return hit;
+}
+
+/** For checklists that still help without a state: an unknown state is reported, not refused. */
+function optionalState(value) {
+  const raw = text(value);
+  const hit = raw ? resolveJurisdiction(raw) : null;
+  return { hit, missing: hit ? undefined : raw ? 'not_recognized' : 'not_provided' };
+}
+
+function requireNpi(value) {
+  const npi = normalizeNpi(value);
+  if (!npi) throw new InputError('npi must be a 10 digit National Provider Identifier.');
+  if (!hasValidCheckDigit(npi)) throw new InputError('npi has a wrong check digit, so at least one of its 10 digits is mistyped. Check the number.');
+  return npi;
+}
+
+function numberBetween(args, key, { min = 0, max = Infinity, fallback = null, required = false } = {}) {
+  const value = args[key];
+  if (value === undefined || value === null) {
+    if (required) throw new InputError(`${key} is required.`);
+    return fallback;
+  }
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) {
+    throw new InputError(max === Infinity ? `${key} must be a number of ${min} or more.` : `${key} must be a number from ${min} to ${max}.`);
+  }
+  return value;
+}
+
+const roundTo = (value, places) => (value === null ? null : Number(value.toFixed(places)));
+const stateName = (abbr) => resolveJurisdiction(abbr).state_name;
+/** The state name as it reads inside a sentence. */
+const placeName = (j) => (j.state_abbr === 'DC' ? 'the District of Columbia' : j.state_name);
+const capitalize = (sentence) => sentence[0].toUpperCase() + sentence.slice(1);
+const uncapitalize = (sentence) => sentence[0].toLowerCase() + sentence.slice(1);
+
+// Shared pieces of licensing results.
+const reviewedOn = (j) => j.last_reviewed_utc.slice(0, 10);
+const boardSource = (j, key, label) => source(`${j.state_name} ${label}`, j.boards[key], 'state', j.boards.link_review[key]?.status ?? 'unconfirmed');
+const nursingBoard = (j) => boardSource(j, 'nursing_bon_url', 'board of nursing');
+const medicalBoard = (j) => boardSource(j, 'medical_md_url', 'medical board');
+
+/** Board links and renewal references, one entry per page. Each renewal page names every license it covers. */
+function boardAndRenewalSources(j, boards) {
+  const licensesByUrl = new Map();
+  for (const [license, { source_url: url }] of Object.entries(j.renewal_rules)) {
+    if (url) licensesByUrl.set(url, [...(licensesByUrl.get(url) ?? []), license]);
+  }
+  const pages = uniqueSources(boards);
+  const renewal = ([url, licenses]) => source(`${j.state_name} ${nameList(licenses)} renewal reference`, url, 'state');
+  return [
+    ...pages.map((page) => (licensesByUrl.has(page.url) ? { ...page, title: `${page.title}, with the ${nameList(licensesByUrl.get(page.url))} renewal reference` } : page)),
+    ...[...licensesByUrl].filter(([url]) => !pages.some((page) => page.url === url)).map(renewal),
+  ];
+}
+
+/** The boards that set the renewal rules, each with the licenses it covers. */
+function licensingAuthorities(j) {
+  const groups = [];
+  for (const [body, people] of [
+    [nursingBoard(j), 'nurses and nurse practitioners'],
+    [medicalBoard(j), 'MDs'],
+    [boardSource(j, 'osteopathic_do_url', 'osteopathic board'), 'DOs'],
+    [boardSource(j, 'pa_board_url', 'PA board'), 'PAs'],
+  ]) {
+    const known = groups.find((group) => group.source.url === body.url);
+    if (known) known.people.push(people);
+    else groups.push({ source: body, people: [people] });
+  }
+  return groups.map(({ source: body, people }) => ({ source: body, scope: nameList(people) }));
+}
+
+function renewalReview(j) {
+  const statuses = Object.values(j.renewal_rules).flatMap((rule) => Object.values(rule.field_status));
+  const counts = Object.fromEntries(['two_readers', 'one_reader', 'unverified'].map((s) => [s, statuses.filter((x) => x === s).length]));
   return {
-    content: [{ type: 'text', text: JSON.stringify(payload, null, 2) }],
-    structuredContent: payload,
+    ...counts,
+    note:
+      counts.unverified === 0
+        ? 'Every renewal value here was matched to official text in the last review.'
+        : `${counts.unverified} of ${statuses.length} renewal values here are unverified: no official text was matched to them in the last review. Confirm those with the board before relying on them.`,
   };
 }
 
-function toolErr(message) {
+const npAuthoritySource = (j) =>
+  j.np_source_url ? source(`${j.state_name} nurse practitioner practice rule`, j.np_source_url, 'state') : nursingBoard(j);
+
+const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const recordsIn = (value) => (Array.isArray(value) ? value.filter(isRecord) : []);
+/** A value from an upstream reply as text. Anything that is not text or a number counts as blank. */
+const cell = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '');
+const upstreamName = (n) => cell(n?.organization_name) || [n?.first_name, n?.last_name].map(cell).filter(Boolean).join(' ');
+
+/** Asks NPPES for one NPI. Only a record that carries that NPI counts as found. */
+async function fetchNppes(npi, fetchImpl) {
+  const res = await fetchJson(`${NPPES_API}&number=${npi}`, fetchImpl);
+  const answer = (status, record) => ({ status, record, httpStatus: res.status });
+  if (!res.ok) return answer('upstream_unavailable');
+  if (recordsIn(res.data?.Errors).length) return answer('rejected_by_source');
+  if (!Array.isArray(res.data?.results)) return answer('unexpected_response');
+  if (res.data.results.length === 0) return answer('no_match');
+  const record = recordsIn(res.data.results).find((entry) => cell(entry.number) === npi);
+  return record ? answer('found', record) : answer('unexpected_response');
+}
+
+/** Asks CMS for the revalidation rows of one NPI. Rows that carry another NPI are dropped. */
+async function fetchRevalidationRows(npi, fetchImpl) {
+  const res = await fetchJson(`${CMS_REVALIDATION_API}?filter[National%20Provider%20Identifier]=${npi}&size=${CMS_ROW_LIMIT}`, fetchImpl);
+  if (!res.ok) return { status: 'upstream_unavailable', rows: [], full: false };
+  const rows = recordsIn(res.data).filter((row) => cell(row['National Provider Identifier']) === npi);
+  const empty = Array.isArray(res.data) && res.data.length === 0;
   return {
-    isError: true,
-    content: [{ type: 'text', text: JSON.stringify({ error: message }) }],
+    status: rows.length ? 'enrollments_returned' : empty ? 'no_rows_returned' : 'unexpected_response',
+    rows,
+    full: rows.length > 0 && res.data.length >= CMS_ROW_LIMIT,
   };
 }
 
-function asFiniteNumber(value) {
-  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+async function lookupMedicareRevalidation({ npi: rawNpi }, fetchImpl) {
+  const npi = requireNpi(rawNpi);
+  const [{ status, rows, full }, nppes] = await Promise.all([fetchRevalidationRows(npi, fetchImpl), fetchNppes(npi, fetchImpl)]);
+  const noAnswer = {
+    upstream_unavailable: 'CMS did not answer, so this result says nothing about the provider. Try again or use the CMS lookup tool.',
+    unexpected_response: 'CMS answered, but not with rows for this NPI, so nothing from the answer is shown and this result says nothing about the provider. Use the CMS lookup tool.',
+  }[status];
+  const providerName =
+    upstreamName(nppes.record?.basic) || cell(rows[0]?.['Organization Name']) || [rows[0]?.['First Name'], rows[0]?.['Last Name']].map(cell).filter(Boolean).join(' ') || null;
+  const entityType = ENTITY_TYPES.get(nppes.record?.enumeration_type) ?? null;
+  const nppesNull = ['found', 'no_match'].includes(nppes.status) ? 'not_stated_by_source' : 'upstream_unavailable';
+  const dateStatus = (value) => (value === '' ? 'blank' : /^tbd$/i.test(value) ? 'tbd' : 'posted');
+  const checkedAt = new Date().toISOString();
+
+  return ok({
+    npi,
+    lookupStatus: status,
+    providerName,
+    entityType,
+    datasetEdition: null,
+    null_status: {
+      datasetEdition: noAnswer ? 'upstream_unavailable' : 'not_stated_by_source',
+      ...(providerName ? {} : { providerName: nppesNull }),
+      ...(entityType ? {} : { entityType: nppesNull }),
+    },
+    checkedAt,
+    sourceUrl: FEDERAL_SOURCES.revalidationList.url,
+    enrollments: rows.map((row) => {
+      const dueDate = cell(row['Revalidation Due Date']);
+      const adjustedDueDate = cell(row['Adjusted Due Date']);
+      return {
+        enrollmentId: cell(row['Enrollment ID']),
+        state: cell(row['Enrollment State Code']),
+        providerType: cell(row['Provider Type Text']),
+        specialty: cell(row['Enrollment Specialty']),
+        dueDate,
+        dueDateStatus: dateStatus(dueDate),
+        adjustedDueDate,
+        adjustedDueDateStatus: dateStatus(adjustedDueDate),
+        receivingReassignments: cell(row['Receiving Benefits Reassignment']),
+        reassignedToCount: cell(row['Individual Total Reassign To']),
+      };
+    }),
+    enrollmentsMayBeIncomplete: full,
+    upstreamUnavailable: Boolean(noAnswer),
+    howToRead: [
+      'A blank or TBD date does not show that a provider is exempt, compliant or not due. CMS says TBD means it has not set the date yet.',
+      noAnswer ?? 'No row for an NPI does not show that the provider has no Medicare enrollment or nothing to do.',
+      'This reads the edition CMS serves at the time of the lookup. The response does not state which edition that is.',
+      'The notice from the Medicare contractor governs one enrollment. Check it and the CMS lookup tool before acting.',
+    ],
+    sources: [FEDERAL_SOURCES.revalidationList, FEDERAL_SOURCES.deactivation, FEDERAL_SOURCES.nppes],
+    citation: liveCitation({
+      title: 'Medicare revalidation record by NPI',
+      page: FEDERAL_SOURCES.revalidationList,
+      retrievedAt: checkedAt,
+      caveat: noAnswer && 'no usable answer received',
+    }),
+    disclaimer: DISCLAIMER,
+  });
 }
+
+const NPPES_FAILURES = {
+  upstream_unavailable: 'NPPES did not answer, so this result says nothing about the NPI. Try again or search npiregistry.cms.hhs.gov.',
+  rejected_by_source: 'NPPES refused this number as invalid, so this result says nothing about the NPI. Check the number. The same number will be refused again.',
+  unexpected_response: 'NPPES answered, but not with a record for this NPI, so nothing from the answer is shown and this result says nothing about the NPI. Search npiregistry.cms.hhs.gov.',
+};
+
+async function lookupNppesProvider({ npi: rawNpi }, fetchImpl) {
+  const npi = requireNpi(rawNpi);
+  const { status: lookupStatus, record, httpStatus } = await fetchNppes(npi, fetchImpl);
+  const upstreamError = NPPES_FAILURES[lookupStatus];
+  const checkedAt = new Date().toISOString();
+  const provenance = {
+    sources: [FEDERAL_SOURCES.nppes],
+    citation: liveCitation({
+      title: 'NPPES provider record by NPI',
+      page: FEDERAL_SOURCES.nppes,
+      retrievedAt: checkedAt,
+      caveat: upstreamError && 'no usable answer received',
+    }),
+    disclaimer: DISCLAIMER,
+  };
+  if (!record) {
+    return ok({ found: false, lookupStatus, npi, checkedAt, ...(upstreamError ? { upstreamError, upstreamStatus: httpStatus } : {}), ...provenance });
+  }
+
+  const addresses = recordsIn(record.addresses);
+  const taxonomies = recordsIn(record.taxonomies);
+  const state = cell((addresses.find((a) => a.address_purpose === 'LOCATION') ?? addresses[0])?.state);
+  const stateList = STATE_MEDICAID_EXCLUSIONS[state]?.source;
+  return ok({
+    found: true,
+    lookupStatus,
+    npi,
+    entityType: ENTITY_TYPES.get(record.enumeration_type) ?? 'Not stated',
+    legalName: upstreamName(record.basic),
+    otherNames: recordsIn(record.other_names).map(upstreamName).filter(Boolean),
+    specialty: cell((taxonomies.find((t) => t.primary) ?? taxonomies[0])?.desc),
+    state,
+    status: cell(record.basic?.status),
+    checkedAt,
+    stateMedicaidNote: stateList ? { label: stateList.title, url: stateList.url } : null,
+    ...provenance,
+  });
+}
+
+/** Where no separate lookup address is recorded and the board link is the registry page, says to use that link. */
+const nurseAideRegistry = (j) =>
+  j.nurse_aide_registry.lookup_url === null && j.boards.cna_portal_dedicated
+    ? { ...j.nurse_aide_registry, null_status: { lookup_url: 'see_registry_link' } }
+    : j.nurse_aide_registry;
+
+function getStateLicensingBoard({ state }) {
+  if (isAll(text(state))) {
+    return ok({
+      count: JURISDICTIONS_51.length,
+      dedicatedCnaPortalsCount: JURISDICTIONS_51.filter((j) => j.boards.cna_portal_dedicated).length,
+      jurisdictions: JURISDICTIONS_51.map((j) => ({
+        code: j.state_abbr,
+        name: j.state_name,
+        nlcStatus: j.compacts.nlc_status,
+        imlcStatus: j.compacts.imlc_status,
+        nursingBoardUrl: j.boards.nursing_bon_url,
+        medicalBoardUrl: j.boards.medical_md_url,
+        cnaRegistryUrl: j.boards.cna_registry_url,
+        cnaPortalDedicated: j.boards.cna_portal_dedicated,
+        nursysParticipating: j.boards.nursys_participating,
+      })),
+      sources: uniqueSources(JURISDICTIONS_51.map(nursingBoard)),
+      citation: licensingCitation('US healthcare licensing boards, 50 states and DC', { authority: 'the state boards listed for each entry' }),
+      disclaimer: DISCLAIMER,
+    });
+  }
+  const j = requireState(state, 'state', { allowAll: true });
+  const review = renewalReview(j);
+  return ok({
+    code: j.state_abbr,
+    name: j.state_name,
+    lastReviewedUtc: j.last_reviewed_utc,
+    boards: j.boards,
+    cnaRegistryNote: j.boards.cna_portal_dedicated
+      ? 'cna_registry_url goes to the state page for nurse aides: the registry, its lookup or the program page that leads to it.'
+      : 'cna_registry_url goes to a general state page, not to a registry lookup. Find the nurse aide registry from there.',
+    nurseAideRegistry: nurseAideRegistry(j),
+    compacts: j.compacts,
+    renewalRules: j.renewal_rules,
+    renewalReview: review,
+    guideUrls: j.rovn_guide_urls,
+    sources: boardAndRenewalSources(j, [
+      nursingBoard(j),
+      medicalBoard(j),
+      boardSource(j, 'osteopathic_do_url', 'osteopathic board'),
+      boardSource(j, 'pa_board_url', 'PA board'),
+      boardSource(j, 'cna_registry_url', 'nurse aide registry'),
+    ]),
+    citation: licensingCitation(`${j.state_name} healthcare licensing boards and renewal rules`, {
+      url: j.rovn_guide_urls.buyer_hub,
+      reviewedOn: reviewedOn(j),
+      authority: licensingAuthorities(j),
+      caveat: review.unverified ? `${review.unverified} of ${review.two_readers + review.one_reader + review.unverified} renewal values unverified` : undefined,
+    }),
+    disclaimer: DISCLAIMER,
+  });
+}
+
+/** AANP's three categories. The dataset uses the same names and assigns them from the rule it cites. */
+const TIER_DEFINITIONS = {
+  full: 'The rule lets nurse practitioners evaluate, diagnose, order and interpret tests, and start and manage treatment, including prescribing, under the board of nursing alone. Some of these states ask for a transition period first.',
+  reduced: 'The rule limits at least one part of practice, for example through a career long collaborative agreement with another provider.',
+  restricted: 'The rule restricts at least one part of practice and calls for career long supervision, delegation or team management by another provider.',
+  basis:
+    'These names and categories come from the American Association of Nurse Practitioners (AANP). They are not terms of state law. Rōvn assigned each label from the state rule it cites, so a label here can differ from the AANP label for the same state.',
+  aanp_url: 'https://www.aanp.org/advocacy/state/state-practice-environment',
+};
+
+const READERS = { two_readers: 'two separate readings', one_reader: 'one reading only' };
+
+/** What a citation must say about the tier, so that it is not quoted as settled law. */
+const tierCaveat = (j) =>
+  j.np_review_status === 'unverified'
+    ? 'tier unverified'
+    : [j.np_review_status === 'one_reader' && 'tier rests on one reading', !j.np_source_url && 'no link to the rule text recorded'].filter(Boolean).join(', ');
+
+function tierReviewNote(j) {
+  if (j.np_review_status === 'unverified') {
+    return 'The practice authority tier is not settled. npTransitionNote says what was and was not found. Confirm it with the board of nursing.';
+  }
+  const link = j.np_source_url ? '' : ' No link to that text is recorded, so the source given is the board of nursing.';
+  return `The rule behind this tier was found in official text, in ${READERS[j.np_review_status]}.${link} Read npTransitionNote for any open point.`;
+}
+
+function getNpPracticeAuthority({ state }) {
+  const npStatus = (j) => (j.np_transition_to_practice_hours === null && j.np_review_status === 'unverified' ? { npTransitionToPracticeHours: 'unverified' } : {});
+  if (isAll(text(state))) {
+    const count = (tier) => JURISDICTIONS_51.filter((j) => j.np_practice_authority === tier).length;
+    const reviewed = (status) => JURISDICTIONS_51.filter((j) => j.np_review_status === status).length;
+    const share = (status) => `${reviewed(status)} of ${JURISDICTIONS_51.length}`;
+    return ok({
+      count: JURISDICTIONS_51.length,
+      summary: { full: count('full'), reduced: count('reduced'), restricted: count('restricted') },
+      tierDefinitions: TIER_DEFINITIONS,
+      reviewNote: `${share('unverified')} tiers are unverified and ${share('one_reader')} rest on one reading of official text. Ask for one state to see what is still open, and confirm those with the board of nursing.`,
+      jurisdictions: JURISDICTIONS_51.map((j) => ({
+        code: j.state_abbr,
+        name: j.state_name,
+        npPracticeAuthority: j.np_practice_authority,
+        npTransitionToPracticeHours: j.np_transition_to_practice_hours,
+        npCpaStatute: j.np_cpa_statute,
+        npReviewStatus: j.np_review_status,
+        null_status: npStatus(j),
+      })),
+      sources: uniqueSources(JURISDICTIONS_51.map(npAuthoritySource)),
+      citation: licensingCitation('Nurse practitioner practice authority, 50 states and DC', {
+        caveat: `${share('unverified')} tiers unverified and ${share('one_reader')} resting on one reading`,
+        authority: 'the state rule or board of nursing listed for each entry',
+      }),
+      disclaimer: DISCLAIMER,
+    });
+  }
+  const j = requireState(state, 'state', { allowAll: true });
+  return ok({
+    code: j.state_abbr,
+    name: j.state_name,
+    nlcStatus: j.compacts.nlc_status,
+    imlcMember: j.compacts.imlc_status !== 'not_member',
+    imlcStatus: j.compacts.imlc_status,
+    npPracticeAuthority: j.np_practice_authority,
+    tierDefinitions: TIER_DEFINITIONS,
+    npTransitionToPracticeHours: j.np_transition_to_practice_hours,
+    npTransitionNote: j.np_transition_note,
+    npCpaStatute: j.np_cpa_statute,
+    npSourceUrl: j.np_source_url,
+    npReviewStatus: j.np_review_status,
+    reviewNote: tierReviewNote(j),
+    null_status: npStatus(j),
+    renewalSnapshot: j.renewal_rules,
+    renewalReview: renewalReview(j),
+    guideUrls: j.rovn_guide_urls,
+    sources: boardAndRenewalSources(j, [npAuthoritySource(j), nursingBoard(j)]),
+    citation: licensingCitation(`${j.state_name} nurse practitioner practice authority`, {
+      url: j.rovn_guide_urls.physician_and_app,
+      reviewedOn: reviewedOn(j),
+      authority: npAuthoritySource(j),
+      caveat: tierCaveat(j),
+    }),
+    disclaimer: DISCLAIMER,
+  });
+}
+
+const isSecondary = (c) => c.status_detail.confidence === 'secondary_or_conflicting';
+
+function getInterstateCompactInfo({ compact }) {
+  const raw = text(compact);
+  const slugs = COMPACTS_17.map((c) => c.slug).join(', ');
+  if (!raw) throw new InputError(`compact is required. Give ALL or one of: ${slugs}.`);
+  if (isAll(raw)) {
+    return ok({
+      count: COMPACTS_17.length,
+      compacts: COMPACTS_17.map((c) => ({
+        slug: c.slug,
+        code: c.code,
+        name: c.name,
+        roles: c.roles,
+        statusSummary: c.status_summary,
+        stage: c.status_detail.stage,
+        confidence: c.status_detail.confidence,
+        officialUrl: c.official_url,
+        verifyUrl: c.verify_url,
+      })),
+      sources: uniqueSources(COMPACTS_17.map((c) => compactSource(c.source_urls[0]))),
+      citation: compactsCitation(`Status of ${COMPACTS_17.length} US healthcare licensure compacts`, {
+        caveat: `${COMPACTS_17.filter(isSecondary).length} of ${COMPACTS_17.length} from secondary or conflicting sources`,
+        authority: 'the commission or official page listed for each entry',
+      }),
+      disclaimer: DISCLAIMER,
+    });
+  }
+  const c = resolveCompact(raw);
+  if (!c) throw new InputError(`compact "${raw.slice(0, 64)}" does not match exactly one compact. Give ALL or one of: ${slugs}.`);
+  return ok({
+    ...c,
+    sources: compactSources(c.slug),
+    citation: compactsCitation(`${c.name} status`, {
+      url: c.rovn_guide_url,
+      caveat: isSecondary(c) && 'counts from secondary or conflicting sources',
+      authority: { title: c.official_label, url: c.official_url },
+    }),
+    disclaimer: DISCLAIMER,
+  });
+}
+
+/** live: a multistate license works there. enacted: law passed, not in effect. outside: no law. */
+const nlcStanding = (j) => (j.compacts.nlc ? 'live' : /^enacted/i.test(j.compacts.nlc_status) ? 'enacted' : 'outside');
+
+const implementation = (slug, j) =>
+  COMPACTS_17.find((c) => c.slug === slug).status_detail.in_implementation.find((entry) => entry.jurisdiction === j.state_abbr);
+const implementationNote = (slug, j) => implementation(slug, j)?.note ?? '';
+/** True when the live or target date recorded for a state has come since the review, so its status needs a fresh check. */
+function liveDatePassed(slug, j) {
+  const expected = implementation(slug, j)?.expected_live; // A day, or a month such as 2027-05.
+  return Boolean(expected) && new Date().toISOString().slice(0, expected.length) >= expected;
+}
+const DATE_PASSED_CAVEAT = 'an announced live or target date has passed since the review';
+const AS_OF_REVIEW = `As of the ${COMPACTS_REVIEWED_ON} review,`;
+
+/** The commission pages for a compact, plus pages about the implementation in the states asked about. */
+const compactAnswerSources = (slug, states) => [
+  ...compactSources(slug).filter((entry) => entry.type !== 'state'),
+  ...states.map((j) => implementation(slug, j)).filter(Boolean).map((entry) => compactSource(entry.source_url)),
+];
+
+function nlcSituation(home, work) {
+  const homeStanding = nlcStanding(home);
+  if (home === work) return 'same_state';
+  if (homeStanding === 'enacted') return liveDatePassed('nlc', home) ? 'home_state_live_date_passed' : 'home_state_enacted_not_implemented';
+  if (homeStanding === 'outside') return 'home_state_outside_compact';
+  if (!work) return 'home_state_live';
+  if (liveDatePassed('nlc', work)) return 'work_state_live_date_passed';
+  return { live: 'both_states_live', enacted: 'work_state_enacted_not_implemented', outside: 'work_state_outside_compact' }[nlcStanding(work)];
+}
+
+function nlcExplanation(situation, home, work, liveCount) {
+  const h = placeName(home);
+  const w = work && placeName(work);
+  const residence = 'A multistate license comes from the primary state of residence';
+  const enacted = (j) => `${AS_OF_REVIEW} ${placeName(j)} had enacted the NLC but had not implemented it.`;
+  const recheck = (j) =>
+    liveDatePassed('nlc', j)
+      ? `The date given has now come, so ask the ${j.state_name} board of nursing whether the NLC is in effect there before choosing a route.`
+      : 'Check whether it has gone live since.';
+  const standing = {
+    live: `${AS_OF_REVIEW} ${h} has implemented the NLC, so it can also issue a multistate license to a resident who qualifies.`,
+    enacted: `${enacted(home)} ${implementationNote('nlc', home)} ${recheck(home)}`,
+    outside: `${AS_OF_REVIEW} ${h} is outside the NLC.`,
+  }[nlcStanding(home)];
+  const fromEnactedHome = `${standing} ${residence}, so until the NLC is in effect there a nurse who lives in ${h} cannot get one on that basis and needs a license issued by ${w ?? 'each state of work'}.`;
+  const toEnactedWork = work && `${enacted(work)} ${implementationNote('nlc', work)} ${recheck(work)} Until the NLC is in effect there, a multistate license from ${h} does not reach ${w}, and the nurse needs a license issued by ${w}.`;
+  return {
+    home_state_live: `${AS_OF_REVIEW} ${h} has implemented the NLC. The compact lets a nurse who lives in ${h} and holds an active multistate license issued by ${h} practice in the other ${liveCount - 1} states where the NLC is live. A single state license from ${h} does not reach another state.`,
+    both_states_live: `${AS_OF_REVIEW} the NLC is live in both states. The compact lets a nurse who lives in ${h} and holds an active multistate license issued by ${h} practice in ${w} on that license, under the nursing practice laws of ${w}. A single state license from ${h} does not reach ${w}.`,
+    same_state: `The home state and the work state are both ${h}, so the compact is not needed: what counts is a license issued by ${h}. ${standing}`,
+    work_state_enacted_not_implemented: toEnactedWork,
+    work_state_live_date_passed: toEnactedWork,
+    work_state_outside_compact: `${AS_OF_REVIEW} ${w} is outside the NLC, so a multistate license from ${h} does not reach ${w}. The nurse needs a license issued by ${w}.`,
+    home_state_enacted_not_implemented: fromEnactedHome,
+    home_state_live_date_passed: fromEnactedHome,
+    home_state_outside_compact: `${standing} ${residence}, so a nurse who lives in ${h} cannot get one on that basis and needs a license issued by ${w ?? 'each state of work'}.${work && nlcStanding(work) === 'live' ? ` That ${w} is in the NLC does not change this.` : ''}`,
+  }[situation];
+}
+
+function changeOfResidenceText(home, work) {
+  const h = placeName(home);
+  const homeLive = nlcStanding(home) === 'live';
+  if (!work) {
+    return homeLive
+      ? `If the nurse moves from ${h} to another state where the NLC is live, the 60 day rule applies. If the nurse moves to any other state, the conversion rule applies.`
+      : `The 60 day rule covers nurses who already hold a multistate license. A nurse who moves from ${h} to a state where the NLC is live should ask that board how to apply as a resident.`;
+  }
+  const w = placeName(work);
+  if (home === work) return 'The two states are the same, so no change of residence is involved.';
+  const workLive = nlcStanding(work) === 'live';
+  if (homeLive && workLive) return `If ${w} becomes the primary state of residence, the nurse applies there for a multistate license within 60 days. Working in ${w} while still living in ${h} does not start the clock.`;
+  if (homeLive) return `If the nurse moves to ${w}, the conversion rule applies, because the NLC was not live there at the review. The nurse then needs a license issued by ${w}.`;
+  if (workLive) return `The 60 day rule covers nurses who already hold a multistate license. A nurse who moves from ${h} to ${w} should ask the ${work.state_name} board how to apply for a multistate license as a resident.`;
+  return `The NLC was live in neither ${h} nor ${w} at the review, so the 60 day rule does not apply to a move between them.`;
+}
+
+function checkNlcCompactStatus({ home_state: homeState, work_state: workState }) {
+  const home = requireState(homeState, 'home_state');
+  const work = text(workState) ? requireState(workState, 'work_state') : null;
+  const states = work ? [home, work] : [home];
+  const place = work ?? home;
+  const live = JURISDICTIONS_51.filter((j) => nlcStanding(j) === 'live').length;
+  const enacted = JURISDICTIONS_51.filter((j) => nlcStanding(j) !== 'outside').length;
+  const situation = nlcSituation(home, work);
+  const eligible = nlcStanding(home) === 'live' && (!work || nlcStanding(work) === 'live');
+  const view = (j) => ({ code: j.state_abbr, name: j.state_name, nlcMember: j.compacts.nlc, nlcStatus: j.compacts.nlc_status });
+
+  return ok({
+    homeState: view(home),
+    workState: work ? view(work) : null,
+    ...(work ? {} : { null_status: { workState: 'not_provided' } }),
+    multistateNlcEligible: eligible,
+    compactSituation: situation,
+    whatTheCompactAllows: nlcExplanation(situation, home, work, live),
+    implementedStatesCount: live,
+    enactedStatesCount: enacted,
+    verificationSteps: [
+      eligible && situation !== 'same_state'
+        ? `Confirm in Nursys QuickConfirm (${NURSYS_URL}) that the license is active and reads Multistate, not Single State.`
+        : `Confirm with the ${place.state_name} board of nursing that the nurse holds an active license issued by ${placeName(place)} before any shift there.`,
+      `Confirm that ${placeName(home)} is the legal primary state of residence of the nurse, and that no move is under way.`,
+      'Confirm current NLC status with the state board. Implementation dates move, and a target date is not a start date.',
+      'Check APRN and nurse aide credentials separately. The NLC covers RN and LPN or LVN licenses only.',
+    ],
+    changeOfResidence: {
+      rule: 'A nurse with a multistate license who changes primary state of residence to another state where the NLC is live must apply for a multistate license there within 60 days. The deadline is for applying, not for the new license being issued.',
+      clock: 'The 60 days start when the nurse arrives in the new state intending it to be the new primary state of residence. A temporary travel assignment does not start the clock unless the nurse changes legal residence.',
+      while_pending: 'The rules let the nurse keep using the existing multistate license while the new application is processed.',
+      missed_deadline: 'A nurse who does not apply within 60 days is in violation of the rule and may face action by the board of nursing.',
+      move_to_state_outside_compact: 'When a nurse moves to a state where the NLC is not live, the former state converts the multistate license to a single state license within 15 calendar days after it verifies the move.',
+      citation: 'NLC Commission Final Rules, Sections 402(2), 403(1) and 403(3), in the text effective January 2, 2024.',
+      for_these_states: changeOfResidenceText(home, work),
+    },
+    sources: uniqueSources([...compactAnswerSources('nlc', states), ...states.map(nursingBoard)]),
+    citation: compactsCitation(
+      `Nurse Licensure Compact status, ${work && work !== home ? `${home.state_name} and ${work.state_name}` : home.state_name}`,
+      {
+        url: 'https://rovn.to/compacts/nlc',
+        caveat: states.some((j) => liveDatePassed('nlc', j)) && DATE_PASSED_CAVEAT,
+        authority: { title: 'Nurse Licensure Compact', url: 'https://www.nursecompact.com/' },
+      },
+    ),
+    disclaimer: DISCLAIMER,
+  });
+}
+
+function checkImlcCompactStatus({ home_state: homeState, target_state: targetState }) {
+  const home = requireState(homeState, 'home_state');
+  const target = text(targetState) ? requireState(targetState, 'target_state') : null;
+  const states = target ? [home, target] : [home];
+  const h = placeName(home);
+  const t = target && placeName(target);
+  const withStatus = (status) => JURISDICTIONS_51.filter((j) => j.compacts.imlc_status === status);
+  const view = (j) => ({
+    code: j.state_abbr,
+    name: j.state_name,
+    imlc_status: j.compacts.imlc_status,
+    can_be_state_of_principal_license: j.compacts.imlc_status === 'member_spl_and_issuing',
+    issues_compact_licenses: j.compacts.imlc,
+    note: j.compacts.imlc_note,
+  });
+  const noteOf = (j) => (j.compacts.imlc_note ? ` ${j.compacts.imlc_note}` : '');
+  const otherSpl = `The route is open only if another full member state qualifies as the State of Principal License, for example because at least 25 percent of practice occurs there or the employer is located there.`;
+
+  const implementing = (j) => `${j === home ? AS_OF_REVIEW : 'At the review,'} ${placeName(j)} had joined the compact but was still implementing it.${noteOf(j)}`;
+  // A state whose announced live date has come since the review is neither clearly live nor clearly not.
+  const standing = (j) => (liveDatePassed('imlc', j) ? 'live_date_passed' : j.compacts.imlc_status);
+
+  const homePart = {
+    member_spl_and_issuing: ['home_state_can_be_spl', `${AS_OF_REVIEW} ${h} can serve as the State of Principal License if the physician holds a full, unrestricted license from ${h} and meets one of the tests listed.`],
+    member_issuing_not_spl: ['home_state_cannot_be_spl', `${AS_OF_REVIEW} ${h} issues compact licenses to physicians from other states but cannot serve as the State of Principal License. ${otherSpl}`],
+    enacted_implementation_in_process: ['home_state_not_live', `${implementing(home)} It could not serve as the State of Principal License then. Check whether it has gone live since. ${otherSpl}`],
+    live_date_passed: ['home_state_live_date_passed', `${implementing(home)} The date given has now come, so confirm with the commission whether it can serve as the State of Principal License. Until then, ${uncapitalize(otherSpl)}`],
+    not_member: ['home_state_not_member', `${AS_OF_REVIEW} ${h} is not a member, so it cannot serve as the State of Principal License. ${otherSpl}`],
+  }[standing(home)];
+  const standardRoute = target && `a standard application to the ${target.state_name} medical board`;
+  const targetPart = target && {
+    member_spl_and_issuing: ['expedited_route_open', `${t} issues licenses through the compact, so a physician with a Letter of Qualification can request a separate license from ${t} by the expedited route.`],
+    member_issuing_not_spl: ['expedited_route_open', `${t} issues licenses through the compact, so a physician with a Letter of Qualification can request a separate license from ${t} by the expedited route. ${t} cannot itself be the State of Principal License.`],
+    enacted_implementation_in_process: ['target_state_not_live', `${implementing(target)} It did not issue licenses through the compact then. Check whether it has gone live since. Until it has, the route to a license from ${t} is ${standardRoute}.`],
+    live_date_passed: ['target_state_live_date_passed', `${implementing(target)} The date given has now come, so confirm with the commission whether it issues licenses through the compact before choosing a route. Until that is confirmed, the route to a license from ${t} is ${standardRoute}.`],
+    not_member: ['target_state_not_member', `${t} is not a member. The route to a license from ${t} is ${standardRoute}.`],
+  }[standing(target)];
+  const same = home === target;
+  const homeOpen = homePart[0] === 'home_state_can_be_spl';
+  const pathway = same ? 'same_state' : homeOpen && targetPart ? targetPart[0] : homePart[0];
+  const allows = same
+    ? `The two states are the same. The compact adds licenses in other states; a license from ${h} comes from the ${home.state_name} medical board. ${homePart[1]}`
+    : [homePart[1], targetPart && capitalize(targetPart[1])].filter(Boolean).join(' ');
+
+  return ok({
+    home_state: view(home),
+    target_state: target ? view(target) : null,
+    ...(target ? {} : { null_status: { target_state: 'not_provided' } }),
+    pathway,
+    what_the_compact_allows: allows,
+    what_to_confirm: [
+      'Confirm the current status of each state with the commission (https://imlcc.com/). Go live dates move.',
+      `Confirm that the physician holds a full, unrestricted license in the State of Principal License, and which test makes it the principal state.`,
+      'Confirm eligibility with the commission or the medical board. The compact has eligibility rules this tool does not cover.',
+      `Before any patient care in ${t ?? 'another state'}, confirm the license number and status with the medical board there.`,
+      'Handle controlled substance registration, DEA registration, payer enrollment and privileging separately.',
+    ],
+    how_the_compact_works: [
+      'There is no multistate medical license. Each state the physician selects issues its own separate, full and unrestricted license, and the commission issues none.',
+      'The State of Principal License issues a Letter of Qualification. It can be used for 365 days to request licenses in member states.',
+      'Each license runs on the term, renewal and continuing education rules of the state that issued it.',
+      'A license in one state gives no right to practice in another.',
+      'The commission tells physicians to keep State of Principal License status at all times to stay active in the compact. It can be moved to another state.',
+    ],
+    state_of_principal_license_tests: [
+      'Required: a full, unrestricted medical license in that state.',
+      'And one of these: it is the primary residence, at least 25 percent of practice occurs there, or the employer is located there.',
+      'If none of the three applies: the state of residence for federal income tax.',
+    ],
+    issue_only_states: withStatus('member_issuing_not_spl').map((j) => j.state_abbr),
+    states_still_implementing: withStatus('enacted_implementation_in_process').map((j) => ({ code: j.state_abbr, name: j.state_name, note: j.compacts.imlc_note })),
+    states_not_members: withStatus('not_member').map((j) => j.state_abbr),
+    jurisdictions_issuing: JURISDICTIONS_51.filter((j) => j.compacts.imlc).length,
+    sources: uniqueSources([...compactAnswerSources('imlc', states), ...states.map(medicalBoard)]),
+    citation: compactsCitation(
+      `Interstate Medical Licensure Compact status, ${target && !same ? `${home.state_name} and ${target.state_name}` : home.state_name}`,
+      {
+        url: 'https://rovn.to/compacts/imlc',
+        caveat: states.some((j) => liveDatePassed('imlc', j)) && DATE_PASSED_CAVEAT,
+        authority: { title: 'Interstate Medical Licensure Compact Commission', url: 'https://imlcc.com/' },
+      },
+    ),
+    disclaimer: DISCLAIMER,
+  });
+}
+
+function getPrestartRequirements({ state, kind }) {
+  const filter = text(kind).toLowerCase() || null;
+  if (filter && !PRESTART_KINDS.includes(filter)) throw new InputError(`kind must be one of: ${PRESTART_KINDS.join(', ')}.`);
+  const matching = (j) => j.prestart_checks.filter((check) => !filter || check.kind === filter);
+  const checkSource = (check) => source(check.title, check.official_url, 'state', check.confidence === 'official_text_seen' ? 'indexed_official' : 'unconfirmed');
+  const noFilter = filter ? {} : { null_status: { kind_filter: 'not_provided' } };
+  const incomplete =
+    'This list is not complete. A kind with no entry has not been shown to have no requirement: ask the state agency. criminal_background covers fingerprint checks and name based record checks, and some checks are due within days after hire rather than before: read each summary.';
+  // The weakest entries set how sure a citation may sound.
+  const caveatFor = (list) => {
+    if (list.length === 0) return 'no entry recorded, list not complete';
+    const secondary = list.filter((check) => check.confidence === 'secondary_source_only').length;
+    return `list not complete${secondary ? `, ${secondary} of ${list.length} ${list.length === 1 ? 'entry' : 'entries'} from a secondary source` : ''}`;
+  };
+
+  if (isAll(text(state))) {
+    const all = JURISDICTIONS_51.flatMap(matching);
+    return ok({
+      kind_filter: filter,
+      ...noFilter,
+      coverage_status: all.length ? 'records_found' : 'no_records',
+      count: all.length,
+      jurisdictions: JURISDICTIONS_51.map((j) => ({
+        code: j.state_abbr,
+        name: j.state_name,
+        // Every summary at once is more text than some clients accept, so they come with a kind.
+        checks: matching(j).map(({ kind: k, title, summary, confidence }) => ({ kind: k, title, confidence, ...(filter ? { summary } : {}) })),
+      })),
+      coverage_note: `${incomplete} Ask for ALL with a kind to get summaries, or for one state to get the statute, the agency and who is covered.`,
+      sources: uniqueSources(all.filter((check) => check.official_url).map(checkSource)),
+      citation: licensingCitation('State checks for a new healthcare hire, 50 states and DC', { caveat: caveatFor(all), authority: 'the state agency listed for each entry' }),
+      disclaimer: DISCLAIMER,
+    });
+  }
+
+  const j = requireState(state, 'state', { allowAll: true });
+  const checks = matching(j);
+  const secondary = checks.filter((check) => check.confidence === 'secondary_source_only').length;
+  const official = (list) => uniqueSources(list.filter((check) => check.official_url).map(checkSource));
+  const linkedChecks = checks.filter((check) => check.official_url);
+  const lead = linkedChecks.find((check) => check.confidence === 'official_text_seen') ?? linkedChecks[0];
+  return ok({
+    code: j.state_abbr,
+    name: j.state_name,
+    kind_filter: filter,
+    ...noFilter,
+    coverage_status: checks.length ? 'records_found' : 'no_records',
+    count: checks.length,
+    checks,
+    kinds_without_records: PRESTART_KINDS.filter((k) => (!filter || k === filter) && !checks.some((check) => check.kind === k)),
+    coverage_note: `${incomplete}${secondary ? ` ${secondary} of ${checks.length} entries here rest on a secondary source only.` : ''}`,
+    // With no entry of the kind asked for, the agencies behind the other entries are the ones to ask.
+    sources: [official(checks), official(j.prestart_checks), [nursingBoard(j)]].find((list) => list.length > 0),
+    citation: licensingCitation(`${j.state_name} checks for a new healthcare hire`, {
+      url: j.rovn_guide_urls.buyer_hub,
+      reviewedOn: reviewedOn(j),
+      authority: lead && { title: lead.agency, url: lead.official_url },
+      caveat: caveatFor(checks),
+    }),
+    disclaimer: DISCLAIMER,
+  });
+}
+
+function sumRevalidation(rows) {
+  const total = (key) => rows.reduce((sum, row) => sum + row[key], 0);
+  const enrollments = total('total_medicare_enrollments');
+  const posted = total('posted_revalidation_due_dates');
+  return {
+    total_medicare_enrollments: enrollments,
+    posted_revalidation_due_dates: posted,
+    tbd_or_unassigned: total('tbd_or_unassigned'),
+    posted_share_pct: roundTo((posted / enrollments) * 100, 1),
+  };
+}
+
+function getMedicareRevalidationExposure({ state }) {
+  const all = isAll(text(state));
+  const j = all ? null : requireState(state, 'state', { allowAll: true });
+  const covered = REVALIDATION_TOTALS.map((row) => row.state).sort();
+  const notCovered = JURISDICTIONS_51.map((x) => x.state_abbr).filter((abbr) => !covered.includes(abbr)).sort();
+  const counts = ({ total_medicare_enrollments, posted_revalidation_due_dates, tbd_or_unassigned, posted_share_pct }) => ({
+    total_medicare_enrollments,
+    posted_revalidation_due_dates,
+    tbd_or_unassigned,
+    posted_share_pct,
+  });
+  const row = REVALIDATION_TOTALS.find((r) => r.state === j?.state_abbr);
+  const none = { total_medicare_enrollments: null, posted_revalidation_due_dates: null, tbd_or_unassigned: null, posted_share_pct: null };
+  const scope = `The file covers ${covered.length} states: ${nameList(covered.map(stateName))}.`;
+  const single = j && {
+    code: j.state_abbr,
+    name: j.state_name,
+    coverage_status: row ? 'covered' : 'not_covered',
+    coverage_note: row ? scope : `There are no figures for ${placeName(j)} in this file. That says nothing about enrollments or due dates there. ${scope}`,
+    ...(row ? counts(row) : { ...none, null_status: Object.fromEntries(Object.keys(none).map((key) => [key, 'not_covered'])) }),
+  };
+  return ok({
+    ...(single ?? {
+      coverage_status: 'all_covered_states',
+      coverage_note: `${scope} It has no figures for the other ${notCovered.length} jurisdictions (states and DC), so its totals are not national totals.`,
+      states: REVALIDATION_TOTALS.map((r) => ({ code: r.state, name: stateName(r.state), ...counts(r) })),
+    }),
+    cms_dataset_edition: REVALIDATION_EDITION,
+    covered_states_total: sumRevalidation(REVALIDATION_TOTALS),
+    states_covered: covered,
+    states_not_covered: notCovered,
+    how_to_read: [
+      'A posted date does not mean a provider is late. CMS posts dates months ahead, and the list can also show dates that have passed.',
+      'A blank or TBD date does not show that a provider is exempt, compliant or not due. CMS says TBD means it has not set the date yet. This file counts blank and TBD together.',
+      'Counts are enrollments, not providers. One provider can hold several.',
+      'The counts use the Revalidation Due Date column only, not the Adjusted Due Date column.',
+      `CMS edition ${REVALIDATION_EDITION} is a snapshot. CMS publishes newer editions, so check one provider in the CMS lookup tool.`,
+      'CMS may deactivate Medicare billing privileges when a provider does not revalidate (42 CFR 424.540).',
+    ],
+    sources: [FEDERAL_SOURCES.revalidationList, FEDERAL_SOURCES.deactivation],
+    citation: compiledCitation({
+      title: 'Medicare revalidation due dates by state',
+      datasetUrl: DATASETS.revalidation,
+      url: REVALIDATION_PAGE,
+      edition: REVALIDATION_EDITION,
+      authority: FEDERAL_SOURCES.revalidationList,
+    }),
+    disclaimer: DISCLAIMER,
+  });
+}
+
+function getOigExclusionChecklist({ state }) {
+  const { hit, missing } = optionalState(state);
+  const entry = hit && STATE_MEDICAID_EXCLUSIONS[hit.state_abbr];
+  return ok({
+    federalSources: FEDERAL_EXCLUSION_SOURCES,
+    matchingDiscipline: MATCHING_DISCIPLINE,
+    state: hit ? { code: hit.state_abbr, name: hit.state_name } : null,
+    ...(hit ? {} : { null_status: { state: missing } }),
+    stateMedicaidNote: entry?.note ?? GENERAL_STATE_MEDICAID_NOTE,
+    stateMedicaidNoteStatus: entry?.status ?? 'general_guidance',
+    sources: [FEDERAL_SOURCES.leie, FEDERAL_SOURCES.leieTips, FEDERAL_SOURCES.leieBulletin, FEDERAL_SOURCES.sam, ...(entry?.source ? [entry.source] : [])],
+    citation: compiledCitation({
+      title: 'Healthcare exclusion screening checklist',
+      datasetUrl: SERVER_REPO,
+      url: hit?.rovn_guide_urls.buyer_hub,
+      reviewedOn: CHECKLISTS_REVIEWED_ON,
+      authority: FEDERAL_SOURCES.leie,
+    }),
+    disclaimer: DISCLAIMER,
+  });
+}
+
+function getSnfOnboardingChecklist({ role: rawRole, state }) {
+  const role = text(rawRole).toLowerCase();
+  if (!SNF_ROLES.includes(role)) throw new InputError(`role must be one of: ${SNF_ROLES.join(', ')}.`);
+  const { hit, missing } = optionalState(state);
+  return ok({
+    role,
+    regulatoryReferences: SNF_REFERENCES,
+    tracks: {
+      track1_identity_and_licensure: [SNF_ROLE_CHECKS[role], 'Check that BLS, ACLS or another life support certification the role requires has not expired.'],
+      ...SNF_SHARED_TRACKS,
+    },
+    basis: SNF_BASIS,
+    statePointers: hit
+      ? {
+          code: hit.state_abbr,
+          name: hit.state_name,
+          nursingBoardUrl: hit.boards.nursing_bon_url,
+          cnaRegistryUrl: hit.boards.cna_registry_url,
+          cnaPortalDedicated: hit.boards.cna_portal_dedicated,
+          nurseAideRegistry: nurseAideRegistry(hit),
+        }
+      : null,
+    ...(hit ? {} : { null_status: { statePointers: missing } }),
+    sources: uniqueSources([
+      FEDERAL_SOURCES.part483,
+      FEDERAL_SOURCES.leie,
+      FEDERAL_SOURCES.sam,
+      ...(hit ? [nursingBoard(hit), boardSource(hit, 'cna_registry_url', 'nurse aide registry')] : []),
+    ]),
+    citation: compiledCitation({
+      title: 'Skilled nursing facility onboarding checklist',
+      datasetUrl: SERVER_REPO,
+      url: hit?.rovn_guide_urls.buyer_hub,
+      reviewedOn: CHECKLISTS_REVIEWED_ON,
+      authority: FEDERAL_SOURCES.part483,
+    }),
+    disclaimer: DISCLAIMER,
+  });
+}
+
+function estimateDelayedStartCost(args) {
+  const defaults = { open_hires: 1, hours_per_week: 36 };
+  const days = numberBetween(args, 'delayed_days', { min: 1, max: 365, required: true });
+  const hires = numberBetween(args, 'open_hires', { min: 1, max: 500, fallback: defaults.open_hires });
+  const hoursPerWeek = numberBetween(args, 'hours_per_week', { min: 1, max: 80, fallback: defaults.hours_per_week });
+  const defaulted = Object.keys(defaults).filter((key) => (args[key] ?? null) === null);
+  const agencyRate = numberBetween(args, 'agency_hourly_rate_usd');
+  const employedRate = numberBetween(args, 'employed_loaded_hourly_rate_usd');
+  const dailyRevenue = numberBetween(args, 'daily_unbilled_revenue_usd');
+
+  const hoursPerHire = (days / 7) * hoursPerWeek;
+  const spread = agencyRate === null || employedRate === null ? null : Math.max(0, agencyRate - employedRate);
+  const premium = spread === null ? null : roundTo(spread * hoursPerHire * hires, 2);
+  const billing = dailyRevenue === null ? null : roundTo(dailyRevenue * days * hires, 2);
+  const total = premium === null && billing === null ? null : roundTo((premium ?? 0) + (billing ?? 0), 2);
+  const notProvided = (entries) => Object.fromEntries(Object.entries(entries).filter(([, value]) => value === null).map(([key]) => [key, 'not_provided']));
+  const inputs = {
+    delayed_days: days,
+    open_hires: hires,
+    hours_per_week: hoursPerWeek,
+    agency_hourly_rate_usd: agencyRate,
+    employed_loaded_hourly_rate_usd: employedRate,
+    daily_unbilled_revenue_usd: dailyRevenue,
+  };
+  const derived = {
+    delayed_hours_per_hire: roundTo(hoursPerHire, 2),
+    agency_spread_per_hour_usd: roundTo(spread, 2),
+    agency_premium_usd: premium,
+    delayed_billing_exposure_usd: billing,
+    total_estimated_impact_usd: total,
+  };
+  return ok({
+    inputs: { ...inputs, null_status: notProvided(inputs) },
+    derived: { ...derived, null_status: notProvided(derived) },
+    defaulted_inputs: defaulted,
+    note: `Arithmetic on the figures supplied; no rates are assumed.${defaulted.length ? ` Not supplied, so a default was used: ${nameList(defaulted.map((key) => `${key} ${defaults[key]}`))}.` : ''} An agency rate below the employed rate counts as zero premium. The total adds agency premium and delayed billing. If agency cover lets you keep billing, use the premium alone.`,
+    sources: [],
+    citation: calculationCitation({ title: 'Delayed start cost estimate', calculatedAt: new Date().toISOString() }),
+  });
+}
+
+const HANDLERS = {
+  lookup_medicare_revalidation: lookupMedicareRevalidation,
+  lookup_nppes_provider: lookupNppesProvider,
+  get_state_licensing_board: getStateLicensingBoard,
+  get_np_practice_authority: getNpPracticeAuthority,
+  get_interstate_compact_info: getInterstateCompactInfo,
+  check_nlc_compact_status: checkNlcCompactStatus,
+  check_imlc_compact_status: checkImlcCompactStatus,
+  get_prestart_requirements: getPrestartRequirements,
+  get_medicare_revalidation_exposure: getMedicareRevalidationExposure,
+  get_oig_exclusion_checklist: getOigExclusionChecklist,
+  get_snf_onboarding_checklist: getSnfOnboardingChecklist,
+  estimate_delayed_start_cost: estimateDelayedStartCost,
+};
+
+export const isKnownTool = (name) => Object.hasOwn(HANDLERS, name);
 
 export async function callTool(name, args = {}, { fetchImpl = globalThis.fetch } = {}) {
-  const safeArgs = args && typeof args === 'object' ? args : {};
-
-  switch (name) {
-    case 'lookup_medicare_revalidation': {
-      const npi = normalizeNpi(safeArgs.npi);
-      if (!npi) return toolErr('Invalid NPI. Provide a 10-digit National Provider Identifier.');
-      const [cmsRes, nppesRes] = await Promise.all([
-        fetchJsonWithTimeout(`${CMS_REVALIDATION_API}?filter[National%20Provider%20Identifier]=${npi}&size=25`, fetchImpl),
-        fetchJsonWithTimeout(`${NPPES_API}&number=${npi}`, fetchImpl),
-      ]);
-      const cmsRows = cmsRes.ok && Array.isArray(cmsRes.data) ? cmsRes.data : [];
-      const nppesHit = nppesRes.ok && Array.isArray(nppesRes.data?.results) ? nppesRes.data.results[0] : null;
-      const basic = nppesHit?.basic ?? {};
-      const providerName =
-        basic.organization_name ||
-        [basic.first_name, basic.last_name].filter(Boolean).join(' ') ||
-        cmsRows[0]?.['Organization Name'] ||
-        [cmsRows[0]?.['First Name'], cmsRows[0]?.['Last Name']].filter(Boolean).join(' ') ||
-        null;
-
-      return toolOk({
-        npi,
-        providerName,
-        entityType:
-          nppesHit?.enumeration_type === 'NPI-2'
-            ? 'Organization (NPI-2)'
-            : nppesHit?.enumeration_type === 'NPI-1'
-              ? 'Individual (NPI-1)'
-              : null,
-        datasetEdition: CMS_REVALIDATION_EDITION,
-        checkedAt: new Date().toISOString(),
-        sourceUrl: 'https://data.cms.gov/tools/medicare-revalidation-list',
-        enrollments: cmsRows.map((row) => ({
-          enrollmentId: row['Enrollment ID'] ?? '',
-          state: row['Enrollment State Code'] ?? '',
-          providerType: row['Provider Type Text'] ?? '',
-          specialty: row['Enrollment Specialty'] ?? '',
-          dueDate: String(row['Revalidation Due Date'] ?? '').trim() || 'TBD',
-          adjustedDueDate: String(row['Adjusted Due Date'] ?? '').trim(),
-          receivingReassignments: String(row['Receiving Benefits Reassignment'] ?? '').trim(),
-          reassignedToCount: String(row['Individual Total Reassign To'] ?? '').trim(),
-        })),
-        upstreamUnavailable: !cmsRes.ok || !Array.isArray(cmsRes.data),
-        disclaimer: DISCLAIMER,
-      });
-    }
-
-    case 'lookup_nppes_provider': {
-      const npi = normalizeNpi(safeArgs.npi);
-      if (!npi) return toolErr('Invalid NPI. Provide a 10-digit National Provider Identifier.');
-      const res = await fetchJsonWithTimeout(`${NPPES_API}&number=${npi}`, fetchImpl);
-      if (!res.ok) {
-        return toolOk({
-          found: false,
-          npi,
-          checkedAt: new Date().toISOString(),
-          upstreamError: 'CMS NPPES registry is temporarily unreachable. Try again or query npiregistry.cms.hhs.gov directly.',
-          upstreamStatus: res.status,
-        });
-      }
-      const hit = Array.isArray(res.data?.results) ? res.data.results[0] : null;
-      if (!hit) {
-        return toolOk({ found: false, npi, checkedAt: new Date().toISOString(), disclaimer: DISCLAIMER });
-      }
-      const basic = hit.basic ?? {};
-      const addresses = Array.isArray(hit.addresses) ? hit.addresses : [];
-      const practiceAddr = addresses.find((a) => a.address_purpose === 'LOCATION') ?? addresses[0] ?? {};
-      const taxonomies = Array.isArray(hit.taxonomies) ? hit.taxonomies : [];
-      const primaryTax = taxonomies.find((t) => t.primary) ?? taxonomies[0] ?? {};
-      const otherNames = (Array.isArray(hit.other_names) ? hit.other_names : [])
-        .map((n) => n.organization_name || [n.first_name, n.last_name].filter(Boolean).join(' '))
-        .filter(Boolean);
-      const state = practiceAddr.state ?? '';
-      return toolOk({
-        found: true,
-        npi,
-        entityType: hit.enumeration_type === 'NPI-2' ? 'Organization (NPI-2)' : 'Individual (NPI-1)',
-        legalName: basic.organization_name || [basic.first_name, basic.last_name].filter(Boolean).join(' ') || '',
-        otherNames,
-        specialty: primaryTax.desc ?? '',
-        state,
-        status: basic.status ?? '',
-        checkedAt: new Date().toISOString(),
-        stateMedicaidNote: STATE_MEDICAID_LINKS[state] ?? null,
-        disclaimer: DISCLAIMER,
-      });
-    }
-
-    case 'get_state_licensing_board': {
-      const raw = String(safeArgs.state ?? '').trim();
-      if (!raw) return toolErr('Provide a two-letter US state code (e.g. GA, TX, CA, DC), full name, or "ALL".');
-      if (raw.toUpperCase() === 'ALL') {
-        return toolOk({
-          count: JURISDICTIONS_51.length,
-          dedicatedCnaPortalsCount: JURISDICTIONS_51.filter((j) => j.boards.cna_portal_dedicated).length,
-          jurisdictions: JURISDICTIONS_51.map((j) => ({
-            code: j.state_abbr,
-            name: j.state_name,
-            nlcStatus: j.compacts.nlc_status,
-            nursingBoardUrl: j.boards.nursing_bon_url,
-            medicalBoardUrl: j.boards.medical_md_url,
-            cnaRegistryUrl: j.boards.cna_registry_url,
-            cnaPortalDedicated: j.boards.cna_portal_dedicated,
-            nursysParticipating: j.boards.nursys_participating,
-          })),
-          disclaimer: DISCLAIMER,
-        });
-      }
-      const hit = resolveJurisdiction(raw);
-      if (!hit) return toolErr(`Unknown US jurisdiction: "${raw.slice(0, 64)}". Use a 2-letter US code (50 states + DC) or "ALL".`);
-      return toolOk({
-        code: hit.state_abbr,
-        name: hit.state_name,
-        lastVerifiedUtc: hit.last_verified_utc,
-        boards: hit.boards,
-        cnaRegistryNote: hit.boards.cna_portal_dedicated
-          ? 'Dedicated state nurse aide registry URL.'
-          : 'Fallback state nursing board or health-department portal; verify the direct nurse aide registry lookup link on the state portal.',
-        compacts: hit.compacts,
-        renewalRules: hit.renewal_rules,
-        guideUrls: hit.rovn_guide_urls,
-        disclaimer: DISCLAIMER,
-      });
-    }
-
-    case 'get_np_practice_authority': {
-      const raw = String(safeArgs.state ?? '').trim();
-      if (!raw) return toolErr('Provide a two-letter US state code (e.g. GA, CA, TX, DC), full name, or "ALL".');
-      if (raw.toUpperCase() === 'ALL') {
-        return toolOk({
-          count: JURISDICTIONS_51.length,
-          summary: {
-            full: JURISDICTIONS_51.filter((j) => j.np_practice_authority === 'full').length,
-            reduced: JURISDICTIONS_51.filter((j) => j.np_practice_authority === 'reduced').length,
-            restricted: JURISDICTIONS_51.filter((j) => j.np_practice_authority === 'restricted').length,
-          },
-          jurisdictions: JURISDICTIONS_51.map((j) => ({
-            code: j.state_abbr,
-            name: j.state_name,
-            npPracticeAuthority: j.np_practice_authority,
-            npTransitionToPracticeHours: j.np_transition_to_practice_hours,
-            npCpaStatute: j.np_cpa_statute,
-          })),
-          disclaimer: DISCLAIMER,
-        });
-      }
-      const hit = resolveJurisdiction(raw);
-      if (!hit) return toolErr(`Unknown US jurisdiction: "${raw.slice(0, 64)}". Use a 2-letter US code (50 states + DC) or "ALL".`);
-      return toolOk({
-        code: hit.state_abbr,
-        name: hit.state_name,
-        nlcStatus: hit.compacts.nlc_status,
-        imlcMember: hit.compacts.imlc,
-        npPracticeAuthority: hit.np_practice_authority,
-        npTransitionToPracticeHours: hit.np_transition_to_practice_hours,
-        npCpaStatute: hit.np_cpa_statute,
-        renewalSnapshot: hit.renewal_rules,
-        guideUrls: hit.rovn_guide_urls,
-        disclaimer: DISCLAIMER,
-      });
-    }
-
-    case 'get_interstate_compact_info': {
-      const raw = String(safeArgs.compact ?? '').trim();
-      if (!raw) return toolErr('Provide a compact slug/code (e.g. nlc, imlc, psypact) or "ALL".');
-      if (raw.toUpperCase() === 'ALL') {
-        return toolOk({
-          count: COMPACTS_17.length,
-          compacts: COMPACTS_17.map((c) => ({
-            slug: c.slug,
-            code: c.code,
-            name: c.name,
-            roles: c.roles,
-            statusSummary: c.status_summary,
-            officialUrl: c.official_url,
-            verifyUrl: c.verify_url,
-          })),
-          disclaimer: DISCLAIMER,
-        });
-      }
-      const key = raw.toLowerCase();
-      const hit =
-        COMPACT_BY_SLUG.get(key) ??
-        COMPACT_BY_CODE.get(key) ??
-        COMPACTS_17.find((c) => c.short_name.toLowerCase() === key || c.name.toLowerCase().includes(key));
-      if (!hit) {
-        return toolErr(
-          `Unknown interstate compact: "${raw.slice(0, 64)}". Valid slugs: ${COMPACTS_17.map((c) => c.slug).join(', ')}.`,
-        );
-      }
-      return toolOk({ ...hit, disclaimer: DISCLAIMER });
-    }
-
-    case 'check_nlc_compact_status': {
-      const home = resolveJurisdiction(String(safeArgs.home_state ?? ''));
-      if (!home) return toolErr('Provide a valid two-letter US state code for home_state (50 states + DC).');
-      const workRaw = safeArgs.work_state ? String(safeArgs.work_state).trim() : '';
-      const work = workRaw ? resolveJurisdiction(workRaw) : null;
-      if (workRaw && !work) return toolErr(`Unknown work_state: "${workRaw.slice(0, 64)}".`);
-
-      const implementedCount = JURISDICTIONS_51.filter((j) => j.compacts.nlc).length;
-      const homeCompact = Boolean(home.compacts.nlc);
-      const workCompact = work ? Boolean(work.compacts.nlc) : null;
-      const eligible = work ? homeCompact && workCompact : homeCompact;
-
-      return toolOk({
-        homeState: { code: home.state_abbr, name: home.state_name, nlcMember: homeCompact, nlcStatus: home.compacts.nlc_status },
-        workState: work
-          ? { code: work.state_abbr, name: work.state_name, nlcMember: workCompact, nlcStatus: work.compacts.nlc_status }
-          : null,
-        multistateNlcEligible: eligible,
-        implementedStatesCount: implementedCount,
-        enactedStatesCount: 41,
-        verificationSteps: [
-          'Confirm the license reads Multistate (not Single State) in Nursys QuickConfirm (https://www.nursys.com/LQC/LQCSearch.aspx).',
-          'Confirm the nurse primary state of residence matches the issuing compact state.',
-          eligible
-            ? 'Active multistate NLC license can be used across participating states; single-state licenses and APRN/CNA credentials still require state-specific authorization.'
-            : 'Non-compact jurisdiction involved: obtain direct licensure by endorsement in the target state before scheduling clinical shifts.',
-        ],
-        disclaimer: DISCLAIMER,
-      });
-    }
-
-    case 'get_oig_exclusion_checklist': {
-      const stateRaw = safeArgs.state ? String(safeArgs.state).trim() : '';
-      const stateHit = stateRaw ? resolveJurisdiction(stateRaw) : null;
-      const stateNote = stateHit ? STATE_MEDICAID_EXCLUSION_NOTES[stateHit.state_abbr] ?? null : null;
-      return toolOk({
-        federalSources: [
-          {
-            source: 'HHS OIG LEIE',
-            url: 'https://exclusions.oig.hhs.gov/',
-            cadence: 'Pre-hire and monthly ongoing monitoring (all employees, contractors, ordering/referring clinicians, and vendors).',
-          },
-          {
-            source: 'SAM.gov Exclusions',
-            url: 'https://sam.gov/',
-            cadence: 'Pre-hire and monthly check for federal procurement and non-procurement debarments.',
-          },
-        ],
-        matchingDiscipline: [
-          'Screen exact legal name AND every prior/maiden/alternate name (including NPPES other_names).',
-          'Confirm any potential name match using date of birth, NPI, or last four SSN digits directly inside the official OIG verification workflow.',
-          'Retain dated timestamped verification receipts for audit and Medicare/Medicaid cost-report defense.',
-        ],
-        state: stateHit ? { code: stateHit.state_abbr, name: stateHit.state_name } : null,
-        stateMedicaidNote:
-          stateNote ??
-          'Also screen the state Medicaid agency excluded-provider list in every state where the organization bills Medicaid.',
-        disclaimer: DISCLAIMER,
-      });
-    }
-
-    case 'get_snf_onboarding_checklist': {
-      const role = String(safeArgs.role ?? '').trim().toLowerCase();
-      if (!['cna', 'lpn', 'rn', 'md_app'].includes(role)) {
-        return toolErr('Invalid role. Expected one of: cna, lpn, rn, md_app.');
-      }
-      const stateHit = safeArgs.state ? resolveJurisdiction(String(safeArgs.state)) : null;
-      const roleVerification = {
-        cna: 'Verify active certification and zero substantiated findings of abuse, neglect, or misappropriation on the state Nurse Aide Registry under 42 CFR 483.12 and 483.156.',
-        lpn: 'Verify active LPN/VN license (and Multistate indicator if NLC) in Nursys or the state Board of Nursing.',
-        rn: 'Verify active RN license (and Multistate indicator if NLC) in Nursys or the state Board of Nursing.',
-        md_app: 'Verify state medical/APRN/PA license, DEA registration, board certification, NPDB query, collaborative/supervision agreement, and Medicare/Medicaid payer enrollment.',
-      }[role];
-
-      return toolOk({
-        role,
-        regulatoryReferences: ['42 CFR 483.12 (Freedom from abuse, neglect, and exploitation)', '42 CFR 483.156 (Registry of nurse aides)'],
-        tracks: {
-          track1_identity_and_licensure: [roleVerification, 'Verify unexpired BLS/ACLS or role-required life-support certification.'],
-          track2_federal_and_state_exclusions: [
-            'Screen HHS OIG LEIE and SAM.gov exclusions prior to first shift and monthly thereafter.',
-            'Screen state Medicaid excluded provider list.',
-          ],
-          track3_employer_fresh_checks: [
-            'Entity-specific state/FBI criminal background check (cannot be reused across employers where prohibited by state law).',
-            'Pre-employment drug screen where required by facility policy or state rule.',
-            'Reference and prior-employer verification.',
-          ],
-          track4_occupational_health_and_orientation: [
-            'Two-step TB / IGRA clearance and required immunizations/titers (portable while inside validity window).',
-            'Facility-specific abuse-prevention, infection-control, and EHR orientation sign-off.',
-          ],
-        },
-        statePointers: stateHit
-          ? {
-              code: stateHit.state_abbr,
-              name: stateHit.state_name,
-              nursingBoardUrl: stateHit.boards.nursing_bon_url,
-              cnaRegistryUrl: stateHit.boards.cna_registry_url,
-              cnaPortalDedicated: stateHit.boards.cna_portal_dedicated,
-            }
-          : null,
-        disclaimer: DISCLAIMER,
-      });
-    }
-
-    case 'estimate_delayed_start_cost': {
-      const delayedDays = asFiniteNumber(safeArgs.delayed_days);
-      if (delayedDays === null || delayedDays < 1 || delayedDays > 365) {
-        return toolErr('delayed_days must be a finite number between 1 and 365.');
-      }
-      const openHires = safeArgs.open_hires === undefined ? 1 : asFiniteNumber(safeArgs.open_hires);
-      if (openHires === null || openHires < 1 || openHires > 500) {
-        return toolErr('open_hires must be a finite number between 1 and 500.');
-      }
-      const hoursPerWeek = safeArgs.hours_per_week === undefined ? 36 : asFiniteNumber(safeArgs.hours_per_week);
-      if (hoursPerWeek === null || hoursPerWeek < 1 || hoursPerWeek > 80) {
-        return toolErr('hours_per_week must be a finite number between 1 and 80.');
-      }
-
-      const agencyRate = safeArgs.agency_hourly_rate_usd === undefined ? null : asFiniteNumber(safeArgs.agency_hourly_rate_usd);
-      const employedRate =
-        safeArgs.employed_loaded_hourly_rate_usd === undefined ? null : asFiniteNumber(safeArgs.employed_loaded_hourly_rate_usd);
-      const dailyRevenue =
-        safeArgs.daily_unbilled_revenue_usd === undefined ? null : asFiniteNumber(safeArgs.daily_unbilled_revenue_usd);
-
-      if ((agencyRate !== null && agencyRate < 0) || (employedRate !== null && employedRate < 0) || (dailyRevenue !== null && dailyRevenue < 0)) {
-        return toolErr('Rate and revenue inputs must be non-negative numbers.');
-      }
-
-      const delayedWeeks = delayedDays / 7;
-      const delayedHoursPerHire = delayedWeeks * hoursPerWeek;
-      const agencySpreadPerHour = agencyRate !== null && employedRate !== null ? Math.max(0, agencyRate - employedRate) : null;
-      const agencyPremiumUsd =
-        agencySpreadPerHour !== null ? Number((agencySpreadPerHour * delayedHoursPerHire * openHires).toFixed(2)) : null;
-      const delayedBillingExposureUsd =
-        dailyRevenue !== null ? Number((dailyRevenue * delayedDays * openHires).toFixed(2)) : null;
-      const totalEstimatedImpactUsd =
-        agencyPremiumUsd !== null || delayedBillingExposureUsd !== null
-          ? Number(((agencyPremiumUsd ?? 0) + (delayedBillingExposureUsd ?? 0)).toFixed(2))
-          : null;
-
-      return toolOk({
-        inputs: {
-          delayed_days: delayedDays,
-          open_hires: openHires,
-          hours_per_week: hoursPerWeek,
-          agency_hourly_rate_usd: agencyRate,
-          employed_loaded_hourly_rate_usd: employedRate,
-          daily_unbilled_revenue_usd: dailyRevenue,
-        },
-        derived: {
-          delayed_hours_per_hire: Number(delayedHoursPerHire.toFixed(2)),
-          agency_spread_per_hour_usd: agencySpreadPerHour !== null ? Number(agencySpreadPerHour.toFixed(2)) : null,
-          agency_premium_usd: agencyPremiumUsd,
-          delayed_billing_exposure_usd: delayedBillingExposureUsd,
-          total_estimated_impact_usd: totalEstimatedImpactUsd,
-        },
-        note: 'Pure caller-supplied arithmetic with zero invented rate defaults. Provide agency_hourly_rate_usd + employed_loaded_hourly_rate_usd and/or daily_unbilled_revenue_usd to compute dollar totals.',
-      });
-    }
-
-    default:
-      return toolErr(`Unknown tool: "${String(name).slice(0, 64)}".`);
+  if (!isKnownTool(name)) return fail(`Unknown tool: "${String(name).slice(0, 64)}".`);
+  try {
+    if (args === null || typeof args !== 'object' || Array.isArray(args)) throw new InputError('arguments must be an object.');
+    const allowed = Object.keys(TOOL_DEFINITIONS.find((tool) => tool.name === name).inputSchema.properties);
+    const unknown = Object.keys(args).filter((key) => !allowed.includes(key));
+    if (unknown.length) throw new InputError(`Unknown argument: ${unknown.join(', ').slice(0, 128)}. ${name} takes: ${allowed.join(', ')}.`);
+    return await HANDLERS[name](args, fetchImpl);
+  } catch (error) {
+    if (error instanceof InputError) return fail(error.message);
+    throw error;
   }
 }

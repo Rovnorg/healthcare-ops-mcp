@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "note": "Each sha256 is the hash of the copy embedded here. Run node scripts/sync-data.mjs --check to compare.",
+  "files": [
+    {
+      "file": "jurisdictions_51.json",
+      "sha256": "4bc74752ed4c31ee66d44b14f71e576f0a6320560112a34aabd5dd2ac8fb7504",
+      "bytes": 546152,
+      "schema_version": "2.0.0",
+      "synced_on": "2026-12-25",
+      "source_repo": "https://github.com/Rovnorg/us-healthcare-licensing-directory",
+      "source_path": "data/jurisdictions_51.json",
+      "license": "MIT"
+    },
+    {
+      "file": "medicare-revalidation-state-totals-2026-11.csv",
+      "sha256": "830f0f4401d855e3e90c2907c867b2f2fb1bb73ce6bdc37e85e3ccf25e9ad3a5",
+      "bytes": 669,
+      "synced_on": "2026-12-25",
+      "source_repo": "https://github.com/Rovnorg/cms-medicare-revalidation-us",
+      "source_path": "medicare-revalidation-state-totals-2026-11.csv",
+      "license": "CC-BY-4.0",
+      "compiled_from": "https://data.cms.gov/tools/medicare-revalidation-list",
+      "cms_dataset_edition": "2026-11-01"
+    },
+    {
+      "file": "compacts_17.json",
+      "sha256": "eb975835fe449ddaa5cea4a2f71243f8029f63657873a3685ce3fb2e7ee6545d",
+      "bytes": 42184,
+      "schema_version": "2.0.0",
+      "synced_on": "2026-12-25",
+      "source_repo": "https://github.com/Rovnorg/healthcare-ops-mcp",
+      "source_path": "data/compacts_17.json",
+      "license": "MIT",
+      "maintained_here": true
+    }
+  ]
+}
