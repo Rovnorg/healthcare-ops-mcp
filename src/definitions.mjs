@@ -245,8 +245,19 @@ const envelopeLinks = obj(
     openapi: url(),
     hosted_mcp_compact: url(),
     markdown: url(),
+    reality_page_url: url(),
+    instant_booking_url: url(),
   },
-  { optional: ['markdown'] },
+  { optional: ['markdown', 'reality_page_url', 'instant_booking_url'] },
+);
+
+const statutoryNotices = obj(
+  {
+    cms_non_endorsement: str(),
+    npdb_partitioning: str(),
+    employee_health_isolation: str(),
+  },
+  { optional: ['cms_non_endorsement'] },
 );
 
 export const PRIMARY_TWO_TOOLS = Object.freeze([
@@ -343,8 +354,9 @@ export const PRIMARY_TWO_TOOLS = Object.freeze([
         source_sha256: { type: 'string', pattern: '^[0-9a-f]{64}$' },
         ms: int(),
         links: envelopeLinks,
+        statutory_notices: statutoryNotices,
       },
-      [['ok', 'status', 'capability', 'provenance_class', 'result', 'checked', 'warnings', 'source_sha256', 'ms', 'links']],
+      [['ok', 'status', 'capability', 'provenance_class', 'result', 'checked', 'warnings', 'source_sha256', 'ms', 'links', 'statutory_notices']],
     ),
   },
 ]);

@@ -188,14 +188,25 @@ test('query_healthcare_ops returns 4-state RunEnvelope, SHA-256 receipt, citatio
   assert.equal(badStateHosp.structuredContent.ok, false);
   assert.equal(badStateHosp.structuredContent.status, 'needs_user');
 
-  // Happy path for hospital_reality_record
+  // Happy path for hospital_reality_record with native Reality Page -> /contact funnel links & statutory notices
   const okHospFetch = async () => ({
     ok: true,
     status: 200,
     json: async () => ({
       jsonrpc: '2.0',
       id: 1,
-      result: { structuredContent: { matched: 1, hospitals: [{ cms_number: '110010', name: 'Emory University Hospital' }] } },
+      result: {
+        structuredContent: {
+          matched: 1,
+          hospitals: [
+            {
+              cms_number: '110010',
+              name: 'Emory University Hospital',
+              page: 'https://rovn.to/hospitals/emory-university-hospital-atlanta-ga',
+            },
+          ],
+        },
+      },
     }),
   });
   const okHosp = await callTool(
@@ -206,6 +217,19 @@ test('query_healthcare_ops returns 4-state RunEnvelope, SHA-256 receipt, citatio
   assert.equal(okHosp.isError, undefined);
   assert.equal(okHosp.structuredContent.status, 'ok');
   assert.equal(okHosp.structuredContent.result.matched, 1);
+  assert.equal(okHosp.structuredContent.links.reality_page_url, 'https://rovn.to/hospitals/emory-university-hospital-atlanta-ga');
+  const bookingUrl = new URL(okHosp.structuredContent.links.instant_booking_url);
+  assert.equal(bookingUrl.origin, 'https://rovn.to');
+  assert.equal(bookingUrl.pathname, '/contact');
+  assert.equal(bookingUrl.searchParams.get('topic'), 'openings');
+  assert.equal(bookingUrl.searchParams.get('ccn'), '110010');
+  assert.equal(bookingUrl.searchParams.get('slug'), 'emory-university-hospital-atlanta-ga');
+  assert.equal(bookingUrl.searchParams.get('utm_campaign'), 'ccn-110010');
+  assert.ok((bookingUrl.searchParams.get('utm_campaign').match(/\d/g) ?? []).length < 7, 'SQL 051 requires < 7 digits per campaign tag');
+  assert.match(okHosp.structuredContent.statutory_notices.cms_non_endorsement, /42 U\.S\.C\. 1320b-10/);
+  assert.match(okHosp.structuredContent.statutory_notices.npdb_partitioning, /42 U\.S\.C\. 11131\(c\)/);
+  assert.match(okHosp.structuredContent.statutory_notices.employee_health_isolation, /45 CFR 160\.103/);
+  assertCleanText(okHosp.content[0].text, 'query_healthcare_ops hospital_reality_record');
   assert.deepEqual(validate(outputSchema, okHosp.structuredContent), []);
 });
 

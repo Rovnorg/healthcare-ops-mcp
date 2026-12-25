@@ -1110,6 +1110,90 @@ function estimateDelayedStartCost(args) {
   });
 }
 
+const CMS_NON_ENDORSEMENT_NOTICE =
+  'Rōvn is not affiliated with, endorsed by, or sponsored by CMS, HHS, or Medicare (42 U.S.C. 1320b-10).';
+const NPDB_PARTITIONING_NOTICE =
+  'Per-site NPDB querying and reporting remain strictly partitioned by facility (42 U.S.C. 11131(c)).';
+const EMPLOYEE_HEALTH_ISOLATION_NOTICE =
+  '45 CFR 160.103 employee-health records are excluded from this public operations tool.';
+
+const CMS_RELATED_CAPABILITIES = new Set([
+  'medicare_revalidation',
+  'medicare_revalidation_exposure',
+  'nppes_provider',
+  'snf_onboarding_checklist',
+  'hospital_reality_record',
+]);
+
+function buildFunnelLinks(capability, result, extraLinks) {
+  let realityPageUrl = `${ROVN_HOME}/coverage`;
+  const qs = new URLSearchParams({
+    topic: 'openings',
+    utm_source: 'healthcare_ops_mcp',
+    utm_medium: 'mcp_tool',
+  });
+  let campaign = 'healthcare_ops';
+
+  if (capability === 'hospital_reality_record') {
+    const firstHospital = Array.isArray(result?.hospitals) && result.hospitals.length > 0 ? result.hospitals[0] : null;
+    const rawPage = typeof result?.page === 'string' ? result.page : typeof firstHospital?.page === 'string' ? firstHospital.page : '';
+    const page = rawPage.startsWith(`${ROVN_HOME}/hospitals/`) ? rawPage : null;
+    const rawCcn =
+      typeof result?.cms_number === 'string'
+        ? result.cms_number.trim().toUpperCase()
+        : typeof firstHospital?.cms_number === 'string'
+          ? firstHospital.cms_number.trim().toUpperCase()
+          : '';
+    const validCcn = /^[0-9A-Z]{6}$/.test(rawCcn) ? rawCcn : '';
+    if (page) {
+      realityPageUrl = page;
+      const slug = page.slice(`${ROVN_HOME}/hospitals/`.length).replace(/\/+$/, '');
+      if (validCcn) qs.set('ccn', validCcn);
+      if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) qs.set('slug', slug);
+    } else {
+      realityPageUrl = `${ROVN_HOME}/hospitals`;
+      if (validCcn) qs.set('ccn', validCcn);
+    }
+    campaign = validCcn ? `ccn-${validCcn.toLowerCase()}` : 'hosp_record';
+  } else if (capability === 'medicare_revalidation' || capability === 'medicare_revalidation_exposure') {
+    realityPageUrl = `${ROVN_HOME}/research/medicare-revalidation`;
+    campaign = 'medicare_reval';
+  } else {
+    const rawState =
+      typeof result?.code === 'string'
+        ? result.code
+        : typeof result?.home_state?.code === 'string'
+          ? result.home_state.code
+          : typeof result?.state === 'string'
+            ? result.state
+            : '';
+    const st = rawState.trim().toLowerCase();
+    if (/^[a-z]{2}$/.test(st)) {
+      realityPageUrl = `${ROVN_HOME}/coverage/${st}`;
+      qs.set('state', st.toUpperCase());
+      campaign = `state_${st}`;
+    }
+  }
+  qs.set('utm_campaign', campaign);
+
+  return {
+    llms_txt: `${ROVN_HOME}/llms.txt`,
+    openapi: `${ROVN_HOME}/api/v1/openapi.json`,
+    hosted_mcp_compact: `${ROVN_HOSTED_MCP}?mode=compact`,
+    reality_page_url: realityPageUrl,
+    instant_booking_url: `${ROVN_HOME}/contact?${qs.toString()}`,
+    ...(extraLinks ?? {}),
+  };
+}
+
+function buildStatutoryNotices(capability) {
+  return {
+    ...(CMS_RELATED_CAPABILITIES.has(capability) ? { cms_non_endorsement: CMS_NON_ENDORSEMENT_NOTICE } : {}),
+    npdb_partitioning: NPDB_PARTITIONING_NOTICE,
+    employee_health_isolation: EMPLOYEE_HEALTH_ISOLATION_NOTICE,
+  };
+}
+
 function buildRunEnvelope({ status, capability, provenanceClass, result, checked, warnings, ms, links, sources, citation, nullStatus, error }) {
   const isOk = status === 'ok' || status === 'partial';
   const payloadForHash = { capability, status, provenance_class: provenanceClass, result, checked };
@@ -1124,12 +1208,8 @@ function buildRunEnvelope({ status, capability, provenanceClass, result, checked
     warnings,
     source_sha256: sha256Canonical(payloadForHash),
     ms,
-    links: {
-      llms_txt: `${ROVN_HOME}/llms.txt`,
-      openapi: `${ROVN_HOME}/api/v1/openapi.json`,
-      hosted_mcp_compact: `${ROVN_HOSTED_MCP}?mode=compact`,
-      ...(links ?? {}),
-    },
+    links: buildFunnelLinks(capability, result, links),
+    statutory_notices: buildStatutoryNotices(capability),
     sources,
     citation,
     ...(error ? { error } : {}),
