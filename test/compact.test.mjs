@@ -92,10 +92,12 @@ test('query_healthcare_ops returns 4-state RunEnvelope, SHA-256 receipt, citatio
   assert.match(env.source_sha256, /^[0-9a-f]{64}$/);
   assert.equal(env.result.code, 'NC');
   assert.equal(env.result.boards.cna_registry_url, 'https://ncnarforms.ncdhhs.gov/verify_listings1.jsp');
-  assert.equal(ncBoard.content[0].text.includes('ncnar.org'), false);
+  assert.equal(new URL(env.result.boards.cna_registry_url).hostname, 'ncnarforms.ncdhhs.gov');
+  for (const s of env.sources) assert.notEqual(new URL(s.url).hostname, 'ncnar.org');
   assert.equal(env.links.openapi, 'https://rovn.to/api/v1/boards/nc/openapi.json');
   assert.ok(env.sources.length > 0);
-  assert.ok(env.citation.cite_as.includes('https://rovn.to'));
+  assert.equal(new URL(env.citation.url).hostname, 'rovn.to');
+  assert.equal(env.citation.publisher, 'Rōvn');
 
   // All 3 newly added PR #5 capabilities work via query_healthcare_ops
   const imlcRes = await callTool('query_healthcare_ops', {
