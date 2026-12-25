@@ -2,11 +2,26 @@
 
 [![Rōvn Healthcare Operations MCP connector](https://glama.ai/mcp/connectors/to.rovn/healthcare-ops-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/to.rovn/healthcare-ops-mcp) [![mcptry](https://mcptry.com/badge/to.rovn/healthcare-ops-mcp)](https://mcptry.com/servers/to.rovn/healthcare-ops-mcp)
 
-MIT-licensed, zero-authentication, read-only Model Context Protocol (MCP) server for US healthcare licensing, credentialing, and compliance operations, maintained by **Rōvn, Inc.** ([rovn.to](https://rovn.to)).
+MIT-licensed, zero-authentication, read-only Model Context Protocol (MCP) server for US healthcare licensing, credentialing, hospital federal pay/PSLF data, and compliance operations, maintained by **Rōvn, Inc.** ([rovn.to](https://rovn.to)).
 
-Run it **locally with zero dependencies** (Node.js 20+, stdio or Streamable HTTP) directly from this repository, or connect to the free hosted zero-auth Streamable-HTTP endpoint at `https://rovn.to/api/mcp`.
+Run it **locally with zero dependencies** (Node.js 20+, stdio or Streamable HTTP) directly from this repository, or connect to the zero-auth hosted Streamable-HTTP endpoint at `https://rovn.to/api/mcp` (or `https://rovn.to/api/mcp?mode=compact` for the 2-tool zero-bloat surface).
 
-- **Hosted MCP Endpoint (Streamable HTTP, 12 tools):** `https://rovn.to/api/mcp`
+## 1-Click Install
+
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=rovn-healthcare-ops&config=eyJ1cmwiOiJodHRwczovL3Jvdm4udG8vYXBpL21jcD9tb2RlPWNvbXBhY3QifQ%3D%3D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Rovn_MCP-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=rovn-healthcare-ops&config=%7B%22name%22%3A%22rovn-healthcare-ops%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Frovn.to%2Fapi%2Fmcp%3Fmode%3Dcompact%22%7D)
+
+- **Claude Code / Claude Desktop:** `claude mcp add --transport http rovn-healthcare-ops https://rovn.to/api/mcp?mode=compact`
+- **Codex CLI:** `codex mcp add rovn-healthcare-ops --url https://rovn.to/api/mcp?mode=compact`
+
+## Machine-Readable Endpoints on `rovn.to`
+
+- **Hosted MCP (2-tool compact mode):** `https://rovn.to/api/mcp?mode=compact`
+- **Hosted MCP (full backwards-compatible surface):** `https://rovn.to/api/mcp`
+- **Master `llms.txt` Index:** `https://rovn.to/llms.txt`
+- **Master OpenAPI 3.1 Spec:** `https://rovn.to/api/v1/openapi.json`
+- **Per-Hospital OpenAPI 3.1 + Markdown:** `https://rovn.to/api/v1/hospitals/{slug}/openapi.json` and `https://rovn.to/md/hospitals/{slug}`
+- **Per-State Board OpenAPI 3.1 + Markdown:** `https://rovn.to/api/v1/boards/{state}/openapi.json` and `https://rovn.to/md/coverage/{state}`
 - **Discovery Manifest:** `https://rovn.to/.well-known/mcp.json`
 - **Official MCP Registry ID:** `to.rovn/healthcare-ops-mcp`
 - **Agent Card:** `https://rovn.to/.well-known/agent-card.json`
@@ -25,7 +40,7 @@ Requires Node.js `>= 20.0.0`. No `npm install` or API keys needed.
 git clone https://github.com/Rovnorg/healthcare-ops-mcp.git
 cd healthcare-ops-mcp
 npm test
-node src/server.mjs
+node src/server.mjs --compact
 ```
 
 Add to Claude Desktop, Cursor, or Windsurf (`mcpServers`):
@@ -35,7 +50,7 @@ Add to Claude Desktop, Cursor, or Windsurf (`mcpServers`):
   "mcpServers": {
     "rovn-healthcare-ops-local": {
       "command": "node",
-      "args": ["/absolute/path/to/healthcare-ops-mcp/src/server.mjs"]
+      "args": ["/absolute/path/to/healthcare-ops-mcp/src/server.mjs", "--compact"]
     }
   }
 }
@@ -47,53 +62,33 @@ Or run as a local Streamable-HTTP server (`127.0.0.1:8787` by default):
 node src/server.mjs --http 8787
 ```
 
-### Option 2: Connect to the Free Hosted Streamable-HTTP Endpoint
+### Option 2: Connect to the Hosted Streamable-HTTP Endpoint
 
 ```json
 {
   "mcpServers": {
     "rovn-healthcare-ops": {
-      "url": "https://rovn.to/api/mcp"
+      "url": "https://rovn.to/api/mcp?mode=compact"
     }
   }
 }
 ```
 
-### Direct JSON-RPC 2.0 Verification (`curl`)
+## Tools (`v1.3.0`)
 
-```bash
-curl -sS -X POST https://rovn.to/api/mcp \
-  -H "Content-Type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
-```
+### 2-Tool Zero-Bloat Primary Surface (`--compact` or `?mode=compact`)
 
-## Tools (`v1.2.0`)
+Instead of loading dozens of tool schemas on every turn, agents can load just 2 primary tools:
 
-### 9 Standalone Tools Included in This Repository (Local stdio / Local HTTP + Hosted)
-
-All 9 tools below run 100% locally from `src/` and `data/` (with `lookup_nppes_provider` and `lookup_medicare_revalidation` querying CMS public APIs directly):
-
-| Tool | Source / Scope | Description |
-|---|---|---|
-| `lookup_medicare_revalidation` | Live `data.cms.gov` + NPPES | Look up CMS Medicare revalidation due dates, enrollment IDs, specialties, and reassignment status by 10-digit NPI. |
-| `lookup_nppes_provider` | Live `npiregistry.cms.hhs.gov` | Look up public CMS NPPES v2.1 legal name, alternate names, primary taxonomy, practice state, and matching state Medicaid exclusion pointers by 10-digit NPI. |
-| `get_state_licensing_board` | Local `data/jurisdictions_51.json` | Official RN/LPN licensing board, medical/osteopathic/PA boards, CNA registry URLs (noting dedicated vs board fallback), NLC status, and renewal cycles across all 51 US jurisdictions (50 states + DC). |
-| `get_np_practice_authority` | Local `data/jurisdictions_51.json` | NP practice authority tier (full / reduced / restricted), transition-to-practice hours, statutory citation, and MD/DO/NP/PA/RN/CRNA renewal snapshots across all 51 US jurisdictions. |
-| `get_interstate_compact_info` | Local `data/compacts_17.json` | Covered clinical roles, license mechanism, status summary, key compliance rules, and official commission verification links across all 17 US healthcare occupational licensure interstate compacts. |
-| `check_nlc_compact_status` | Local `data/jurisdictions_51.json` | Check Nurse Licensure Compact (NLC) multistate eligibility between a nurse's primary state of residence and optional target work state across all 51 US jurisdictions (40 implemented states, 41 enacted). |
-| `get_oig_exclusion_checklist` | Local `src/tools.mjs` | Structured federal HHS OIG LEIE, SAM.gov, and state Medicaid exclusion screening steps and verification boundaries for healthcare employers. |
-| `get_snf_onboarding_checklist` | Local `src/tools.mjs` | 4-track parallel skilled nursing facility (SNF) onboarding checklist separating portable clinician records from employer-fresh checks under 42 CFR 483.12 and 483.156. |
-| `estimate_delayed_start_cost` | Local `src/tools.mjs` | Pure caller-supplied arithmetic for delayed-start agency spread and delayed-billing exposure (zero invented defaults). |
-
-### 3 Additional Hosted Documentation Tools on `https://rovn.to/api/mcp` (12 Tools Total Hosted)
-
-The hosted Streamable-HTTP endpoint at `https://rovn.to/api/mcp` serves the 9 operational tools above plus 3 read-only Rōvn website index tools:
-
-| Tool | Description |
+| Tool | Purpose |
 |---|---|
-| `ask_rovn_healthcare_ops` | Grounded search across Rōvn's public healthcare credentialing guides, 51-jurisdiction boards, CMS revalidation study, and comparisons. |
-| `compare_credentialing_platforms` | Dated public-documentation comparison of healthcare credentialing platforms across record ownership, SNF/CNA scope, and offer-to-shift workflow. |
-| `get_healthcare_ai_benchmarks` | Dated primary-source healthcare workforce and CMS Medicare revalidation benchmarks. |
+| `discover_healthcare_capabilities` | Pass any plain-language query (e.g. `"Texas nursing board"`, `"IMLC"`, `"hospital pay PSLF"`, `"Medicare revalidation"`) to get only the matching capability IDs, input schemas, `provenance_class`, and Rovn Markdown/OpenAPI links. |
+| `query_healthcare_ops` | Execute any capability (`state_licensing_board`, `np_practice_authority`, `interstate_compact`, `nlc_compact_status`, `medicare_revalidation`, `nppes_provider`, `oig_exclusion_checklist`, `snf_onboarding_checklist`, `delayed_start_cost`, `hospital_reality_record`) and receive a 4-state `RunEnvelope` (`ok \| partial \| error \| needs_user`) with `provenance_class` (`CheckedAtSource` vs `public_analytics_enrichment`), `checked[]`, `warnings[]`, and `source_sha256`. |
+
+### 9 Backwards-Compatible Standalone Tools (`v1.2.0` preserved)
+
+All 9 original tools remain directly callable with identical schemas and response structures:
+`lookup_medicare_revalidation`, `lookup_nppes_provider`, `get_state_licensing_board`, `get_np_practice_authority`, `get_interstate_compact_info`, `check_nlc_compact_status`, `get_oig_exclusion_checklist`, `get_snf_onboarding_checklist`, and `estimate_delayed_start_cost`.
 
 ## Data Provenance and Limitations
 
@@ -103,7 +98,7 @@ The hosted Streamable-HTTP endpoint at `https://rovn.to/api/mcp` serves the 9 op
 
 ## About Rōvn
 
-[Rōvn](https://rovn.to) is a healthcare intelligence platform giving every clinician a live career home that runs their paperwork, every healthcare organization an operating system run by AI on top of its existing tools, and a shared agent-to-agent rail that moves verified work between them. Rōvn is software (not a staffing agency, employer of record, or payroll provider), and authorized healthcare leaders retain 100% of hiring, credentialing, privileging, and clinical decisions.
+[Rōvn](https://rovn.to) is a healthcare intelligence platform giving clinicians a `$0` core career record, healthcare organizations role-based AI employees that track evidence and deadlines, and a shared verification rail between them. Rōvn is software (not a staffing agency, employer of record, or payroll provider), and authorized healthcare leaders retain 100% of hiring, credentialing, privileging, and clinical decisions.
 
 ## License
 

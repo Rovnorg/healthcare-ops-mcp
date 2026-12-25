@@ -2,12 +2,12 @@
 import http from 'node:http';
 import readline from 'node:readline';
 import { pathToFileURL } from 'node:url';
-import { TOOL_DEFINITIONS, callTool } from './tools.mjs';
+import { PRIMARY_TWO_TOOLS, TOOL_DEFINITIONS, callTool } from './tools.mjs';
 
 export const MCP_PROTOCOL_VERSION = '2025-03-26';
 export const SERVER_INFO = Object.freeze({
   name: 'to.rovn/healthcare-ops-mcp',
-  version: '1.2.0',
+  version: '1.3.0',
 });
 const MAX_HTTP_BODY_BYTES = 16_384;
 
@@ -33,19 +33,23 @@ export async function handleJsonRpc(message, options = {}) {
     return null;
   }
 
+  const compact = Boolean(options.compact);
+
   switch (method) {
     case 'initialize':
       return jsonRpcResult(id, {
         protocolVersion: MCP_PROTOCOL_VERSION,
         capabilities: { tools: {} },
         serverInfo: SERVER_INFO,
+        instructions:
+          'Rovn Healthcare Ops MCP (v1.3.0, zero-auth, zero-PHI). Use discover_healthcare_capabilities + query_healthcare_ops for compact 2-tool routing with RunEnvelope provenance receipts, or call any of the 9 legacy tools directly.',
       });
 
     case 'ping':
       return jsonRpcResult(id, {});
 
     case 'tools/list':
-      return jsonRpcResult(id, { tools: TOOL_DEFINITIONS });
+      return jsonRpcResult(id, { tools: compact ? PRIMARY_TWO_TOOLS : TOOL_DEFINITIONS });
 
     case 'tools/call': {
       const toolName = params?.name;
@@ -83,14 +87,32 @@ export function startStdioServer(options = {}) {
 
 export function createHttpServer(options = {}) {
   return http.createServer(async (req, res) => {
-    if (req.method === 'GET' && req.url === '/healthz') {
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ ok: true, server: SERVER_INFO, tools: TOOL_DEFINITIONS.length }));
+    let reqUrl;
+    try {
+      reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(jsonRpcError(null, -32600, 'Invalid Request URL')));
       return;
     }
-    if (req.method !== 'POST' || (req.url !== '/mcp' && req.url !== '/')) {
+    const compact = Boolean(options.compact) || reqUrl.searchParams.get('mode') === 'compact';
+
+    if (req.method === 'GET' && reqUrl.pathname === '/healthz') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          ok: true,
+          server: SERVER_INFO,
+          tools: compact ? PRIMARY_TWO_TOOLS.length : TOOL_DEFINITIONS.length,
+          compactTools: PRIMARY_TWO_TOOLS.length,
+          totalTools: TOOL_DEFINITIONS.length,
+        }),
+      );
+      return;
+    }
+    if (req.method !== 'POST' || (reqUrl.pathname !== '/mcp' && reqUrl.pathname !== '/')) {
       res.writeHead(404, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'Not found. Use POST /mcp or GET /healthz.' }));
+      res.end(JSON.stringify({ error: 'Not found. Use POST /mcp (or POST /mcp?mode=compact) or GET /healthz.' }));
       return;
     }
 
@@ -121,7 +143,7 @@ export function createHttpServer(options = {}) {
       return;
     }
 
-    const response = await handleJsonRpc(parsed, options);
+    const response = await handleJsonRpc(parsed, { ...options, compact });
     if (response === null) {
       res.writeHead(202);
       res.end();
@@ -133,16 +155,17 @@ export function createHttpServer(options = {}) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const compact = process.argv.includes('--compact');
   const httpIdx = process.argv.indexOf('--http');
   if (httpIdx !== -1) {
     const portArg = Number(process.argv[httpIdx + 1] ?? process.env.PORT ?? 8787);
     const port = Number.isInteger(portArg) && portArg >= 0 && portArg <= 65535 ? portArg : 8787;
     const host = process.env.HOST || '127.0.0.1';
-    const server = createHttpServer();
+    const server = createHttpServer({ compact });
     server.listen(port, host, () => {
-      process.stderr.write(`Rōvn Healthcare Ops MCP HTTP server listening on http://${host}:${port}/mcp\n`);
+      process.stderr.write(`Rōvn Healthcare Ops MCP HTTP server listening on http://${host}:${port}/mcp${compact ? '?mode=compact' : ''}\n`);
     });
   } else {
-    startStdioServer();
+    startStdioServer({ compact });
   }
 }

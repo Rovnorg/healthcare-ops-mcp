@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "to.rovn/healthcare-ops-mcp",
   "title": "Rōvn Healthcare Operations MCP",
-  "description": "Zero-auth, zero-PHI MCP server for CMS Medicare revalidation, NPPES v2.1, 51-jurisdiction licensing boards, NP/PA CPA statutes, 17 interstate compacts, OIG, and SNF compliance checklists.",
-  "version": "1.2.0",
+  "description": "Zero-auth, zero-PHI MCP server with a 2-tool compact mode (discover_healthcare_capabilities + query_healthcare_ops) and backwards-compatible tools for CMS Medicare revalidation, NPPES v2.1, 51-jurisdiction licensing boards, NP/PA statutes, 17 interstate compacts, hospital federal reality records, OIG, and SNF compliance.",
+  "version": "1.3.0",
   "websiteUrl": "https://rovn.to",
   "repository": {
     "url": "https://github.com/Rovnorg/healthcare-ops-mcp",
@@ -22,6 +22,10 @@
     {
       "type": "streamable-http",
       "url": "https://rovn.to/api/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://rovn.to/api/mcp?mode=compact"
     }
   ]
 }

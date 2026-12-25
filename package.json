@@ -1,7 +1,7 @@
 {
   "name": "@rovnorg/healthcare-ops-mcp",
-  "version": "1.2.0",
-  "description": "MIT-licensed, zero-auth, zero-PHI Model Context Protocol (MCP) server for US healthcare licensing boards (51 jurisdictions), NP/PA practice authority statutes, 17 interstate compacts, CMS NPPES v2.1 & Medicare revalidation lookups, and OIG/SNF compliance checklists.",
+  "version": "1.3.0",
+  "description": "MIT-licensed, zero-auth, zero-PHI Model Context Protocol (MCP) server with a 2-tool zero-bloat surface (discover_healthcare_capabilities + query_healthcare_ops) and RunEnvelope provenance receipts for US healthcare licensing boards (51 jurisdictions), NP/PA practice statutes, 17 interstate compacts, hospital federal records, CMS NPPES v2.1 & Medicare revalidation, and OIG/SNF compliance.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://rovn.to/ai-info",
@@ -25,6 +25,7 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
+    "start:compact": "node src/server.mjs --compact",
     "start:http": "node src/server.mjs --http",
     "test": "node --test test/server.test.mjs"
   },
