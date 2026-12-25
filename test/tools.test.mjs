@@ -468,7 +468,10 @@ test('revalidation counts cover 15 states and say which ones are missing', async
     assert.match(notes, /blank or TBD date does not show that a provider is exempt, compliant or not due/);
     assert.match(notes, /Counts are rows of the CMS list, not enrollments or providers/);
     assert.match(notes, /Do not rank states by posted_share_pct/);
+    assert.match(notes, /none says TBD/);
   }
+  for (const result of [all, texas]) assert.match(result.citation.cite_as, /15 states only, counts are rows of the CMS list and not enrollments/);
+  assert.match(colorado.citation.cite_as, /no figures for Colorado/);
 });
 
 test('revalidation lookup reports what CMS returned and claims no edition', async () => {
@@ -487,6 +490,9 @@ test('revalidation lookup reports what CMS returned and claims no edition', asyn
 
   assert.equal(found.citation.publisher, 'Centers for Medicare & Medicaid Services (CMS)');
   assert.match(found.howToRead.join(' '), /posted date that has passed does not show that a provider is late/);
+  assert.match(found.howToRead.join(' '), /blank there says nothing about this provider/);
+  // CMS fills the first column for a person and the second for an organization.
+  assert.deepEqual([found.enrollments[0].receivingReassignments, found.enrollments[0].reassignedToCount], ['1', '']);
 
   const full = await resultOf('lookup_medicare_revalidation', { npi: NPI }, mockUpstream({ cms: Array(25).fill(SYNTHETIC_ROW) }));
   assert.equal(full.enrollmentsMayBeIncomplete, true);

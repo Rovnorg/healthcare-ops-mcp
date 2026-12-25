@@ -105,7 +105,9 @@ npm run build-examples   # then rebuild the examples
 npm test                 # fails if a count in the README is now out of date
 ```
 
-Before a release, publish the [licensing directory](https://github.com/Rovnorg/us-healthcare-licensing-directory) first. Then run both `sync-data` commands. Each must end with `(unchanged)`. If one does not, this repository holds data its source does not show.
+The Medicare counts are rows of the CMS list. The column `total_medicare_enrollments` keeps its name for callers, but CMS lists an enrollment once for every NPI attached to it, so it is higher than the number of enrollments. Counts of enrollments are in the [revalidation dataset](https://github.com/Rovnorg/cms-medicare-revalidation-us).
+
+Before a release, publish the [licensing directory](https://github.com/Rovnorg/us-healthcare-licensing-directory) and the [revalidation dataset](https://github.com/Rovnorg/cms-medicare-revalidation-us) first. Then run both `sync-data` commands. Each must end with `(unchanged)`. If one does not, this repository holds data its source does not show.
 
 ## Changes in 1.4.0
 

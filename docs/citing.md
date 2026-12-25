@@ -38,7 +38,7 @@ Compacts:
 
 Medicare revalidation counts:
 
-> Medicare revalidation due dates by state, counts compiled by Rōvn (https://rovn.to/research/medicare-revalidation) from CMS edition 2026-11-01; official authority: CMS Medicare Revalidation List (https://data.cms.gov/tools/medicare-revalidation-list).
+> Medicare revalidation due dates by state, counts compiled by Rōvn (https://rovn.to/research/medicare-revalidation) from CMS edition 2026-11-01, 15 states only, counts are rows of the CMS list and not enrollments; official authority: CMS Medicare Revalidation List (https://data.cms.gov/tools/medicare-revalidation-list).
 
 A live lookup:
 
@@ -63,7 +63,7 @@ To cite this server as software, use [CITATION.cff](../CITATION.cff). GitHub sho
 | State law calls Texas a restricted practice state | The tier is an AANP category that Rōvn assigned from the state rule. |
 | According to Rōvn, this NPI belongs to a cardiologist | That is a CMS record. Cite CMS. |
 | 34,795 Texas providers are overdue | Those are rows of the CMS list with a posted date. A posted date does not mean late, and CMS lists an enrollment once for every NPI attached to it. |
-| Texas has the highest share of posted dates | It does by row, at 15.6%. Counted once each, 9.6% of Texas enrollments in the same edition have a posted date, and eight states are higher. |
+| Texas has the highest share of posted dates | It does by row, at 15.6%. Counted once each, 9.6% of Texas enrollments in the same edition have a posted date. That is lower than in eight states outside the 15 in this file: Nebraska, Arkansas, Oklahoma, Kansas, Alabama, Louisiana, Iowa and Mississippi. |
 | 181,678 due dates nationwide | The file covers 15 states. |
 | Colorado requires only these four checks | The list is not complete. |
 | Rōvn data on hospital staffing levels | This server has none. |

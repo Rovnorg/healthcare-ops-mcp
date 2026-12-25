@@ -73,6 +73,6 @@ function readRevalidationTotals(name) {
   });
 }
 
-/** Medicare enrollment counts by state, from one dated CMS edition. */
+/** Rows of the CMS revalidation list by state, from one dated edition. CMS lists an enrollment once for every NPI attached to it. */
 export const REVALIDATION_TOTALS = Object.freeze(readRevalidationTotals('medicare-revalidation-state-totals-2026-11.csv'));
 export const REVALIDATION_EDITION = REVALIDATION_TOTALS[0].cms_dataset_edition;

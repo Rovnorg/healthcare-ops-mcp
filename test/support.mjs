@@ -29,8 +29,8 @@ export const SYNTHETIC_ROW = {
   'Enrollment Specialty': 'Family Practice',
   'Revalidation Due Date': '2027-03-31',
   'Adjusted Due Date': '',
-  'Individual Total Reassign To': '1',
-  'Receiving Benefits Reassignment': '0',
+  'Individual Total Reassign To': '',
+  'Receiving Benefits Reassignment': '1',
 };
 export const SYNTHETIC_NPPES = {
   results: [
