@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "discover_healthcare_capabilities",
+    "arguments": {
+      "query": "Texas nursing board license",
+      "limit": 3
+    }
+  }
+}

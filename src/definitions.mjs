@@ -6,6 +6,23 @@ const REVIEW_STATUSES = ['two_readers', 'one_reader', 'unverified'];
 const CE_BASES = ['fixed_hours', 'one_of_several_options', 'national_certification', 'no_general_requirement', 'unverified'];
 export const PRESTART_KINDS = ['abuse_or_misconduct_registry', 'criminal_background', 'fair_chance_hiring'];
 export const SNF_ROLES = ['cna', 'lpn', 'rn', 'md_app'];
+export const RUN_ENVELOPE_STATUSES = ['ok', 'partial', 'error', 'needs_user'];
+export const PROVENANCE_CLASSES = ['CheckedAtSource', 'public_analytics_enrichment'];
+export const CAPABILITY_IDS = [
+  'state_licensing_board',
+  'np_practice_authority',
+  'interstate_compact',
+  'nlc_compact_status',
+  'imlc_compact_status',
+  'prestart_requirements',
+  'medicare_revalidation_exposure',
+  'medicare_revalidation',
+  'nppes_provider',
+  'oig_exclusion_checklist',
+  'snf_onboarding_checklist',
+  'delayed_start_cost',
+  'hospital_reality_record',
+];
 export const IMLC_STATUSES = ['member_spl_and_issuing', 'member_issuing_not_spl', 'enacted_implementation_in_process', 'not_member'];
 export const NLC_SITUATIONS = [
   'home_state_live',
@@ -222,7 +239,117 @@ const input = (properties, required) => ({ type: 'object', properties, required,
 const LOCAL = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const LIVE = { ...LOCAL, openWorldHint: true };
 
-export const TOOL_DEFINITIONS = Object.freeze([
+const envelopeLinks = obj(
+  {
+    llms_txt: url(),
+    openapi: url(),
+    hosted_mcp_compact: url(),
+    markdown: url(),
+  },
+  { optional: ['markdown'] },
+);
+
+export const PRIMARY_TWO_TOOLS = Object.freeze([
+  {
+    name: 'discover_healthcare_capabilities',
+    title: 'Discover healthcare operations capabilities',
+    description:
+      'Zero-bloat capability router: pass a plain-language healthcare operations, state licensing board, compact, NPI, prestart check, Medicare revalidation, compliance or hospital record query to discover matching capability IDs, parameter schemas, provenance classes and links.',
+    annotations: LOCAL,
+    inputSchema: input(
+      {
+        query: {
+          type: 'string',
+          pattern: '^.{0,240}$',
+          description: 'Plain-language topic or keyword, or ALL to list every capability.',
+          examples: ['Texas nursing board', 'ALL'],
+        },
+        limit: {
+          type: 'integer',
+          minimum: 1,
+          maximum: 20,
+          default: 6,
+          description: 'Maximum number of matching capabilities to return.',
+          examples: [6],
+        },
+      },
+      [],
+    ),
+    outputSchema: output(
+      {
+        query: str(),
+        totalCapabilities: int(),
+        matchedCount: int(),
+        fallbackApplied: bool(),
+        capabilities: list(
+          obj({
+            id: oneOf(CAPABILITY_IDS),
+            provenance_class: oneOf(PROVENANCE_CLASSES),
+            summary: str(),
+            params_schema: map(str()),
+            markdown_pattern: url(),
+            openapi_pattern: url(),
+            call_example: obj({
+              tool: oneOf(['query_healthcare_ops']),
+              arguments: obj({
+                capability: oneOf(CAPABILITY_IDS),
+                params: { type: 'object', additionalProperties: true },
+              }),
+            }),
+          }),
+        ),
+        discovery: obj({
+          llms_txt: url(),
+          openapi: url(),
+          hosted_mcp: url(),
+          hosted_mcp_compact: url(),
+        }),
+      },
+      [['query', 'totalCapabilities', 'matchedCount', 'fallbackApplied', 'capabilities', 'discovery']],
+    ),
+  },
+  {
+    name: 'query_healthcare_ops',
+    title: 'Run a discovered healthcare operations capability',
+    description:
+      'Execute any capability from discover_healthcare_capabilities and return a 4-state RunEnvelope (ok, partial, error or needs_user) with provenance_class (CheckedAtSource or public_analytics_enrichment), checked sources, warnings, citations and a SHA-256 receipt hash.',
+    annotations: LIVE,
+    inputSchema: input(
+      {
+        capability: {
+          type: 'string',
+          enum: CAPABILITY_IDS,
+          description: 'Capability ID from discover_healthcare_capabilities.',
+          examples: ['state_licensing_board', 'nlc_compact_status'],
+        },
+        params: {
+          type: 'object',
+          additionalProperties: true,
+          description: 'Typed parameter object matching the capability schema.',
+          examples: [{ state: 'NC' }],
+        },
+      },
+      ['capability'],
+    ),
+    outputSchema: output(
+      {
+        ok: bool(),
+        status: oneOf(RUN_ENVELOPE_STATUSES),
+        capability: str(),
+        provenance_class: oneOf(PROVENANCE_CLASSES),
+        result: { type: ['object', 'null'], additionalProperties: true },
+        checked: list(str()),
+        warnings: list(str()),
+        source_sha256: { type: 'string', pattern: '^[0-9a-f]{64}$' },
+        ms: int(),
+        links: envelopeLinks,
+      },
+      [['ok', 'status', 'capability', 'provenance_class', 'result', 'checked', 'warnings', 'source_sha256', 'ms', 'links']],
+    ),
+  },
+]);
+
+export const DIRECT_TOOL_DEFINITIONS = Object.freeze([
   {
     name: 'lookup_medicare_revalidation',
     title: 'Look up a Medicare revalidation due date by NPI',
@@ -666,3 +793,5 @@ export const TOOL_DEFINITIONS = Object.freeze([
     ),
   },
 ]);
+
+export const TOOL_DEFINITIONS = Object.freeze([...PRIMARY_TWO_TOOLS, ...DIRECT_TOOL_DEFINITIONS]);

@@ -38,7 +38,7 @@ There are two ways, and they are not the same server.
 | | Run it yourself | Hosted by Rōvn |
 |---|---|---|
 | Address | `node src/server.mjs` on your computer | `https://rovn.to/api/mcp` |
-| What you get | This repository: version 1.4.0, the 12 tools below | **A separate deployment. Its version and tool set may differ from this repository.** |
+| What you get | This repository: version 1.4.0, the 14 tools below (or 2 tools with `--compact`) | **A separate deployment. Its version and tool set may differ from this repository.** |
 | Needs | Node.js 20 or later. Nothing to install. | A client that accepts a remote server. |
 
 **Run it yourself.** Get the code, then add this to your client with the real path:
@@ -75,6 +75,8 @@ An argument with `?` is optional. `state` takes a two letter code or a full name
 
 | Tool | What it answers | Arguments | Example |
 |---|---|---|---|
+| `discover_healthcare_capabilities` | Which capability IDs and schemas match a plain-language healthcare operations query? | `query?`, `limit?` | [ask](examples/tools/discover_healthcare_capabilities.request.json), [answer](examples/tools/discover_healthcare_capabilities.response.json) |
+| `query_healthcare_ops` | Run any discovered capability and wrap the result in a 4-state `RunEnvelope` with `source_sha256`? | `capability`, `params?` | [ask](examples/tools/query_healthcare_ops.request.json), [answer](examples/tools/query_healthcare_ops.response.json) |
 | `check_nlc_compact_status` | Does a multistate nursing license reach another state, and what happens when the nurse moves? | `home_state`, `work_state?` | [ask](examples/tools/check_nlc_compact_status.request.json), [answer](examples/tools/check_nlc_compact_status.response.json) |
 | `check_imlc_compact_status` | Can a physician use the medical licensure compact between two states? | `home_state`, `target_state?` | [ask](examples/tools/check_imlc_compact_status.request.json), [answer](examples/tools/check_imlc_compact_status.response.json) |
 | `get_interstate_compact_info` | Where does one of 17 licensure compacts stand, and is it in use yet? | `compact` or `ALL` | [ask](examples/tools/get_interstate_compact_info.request.json), [answer](examples/tools/get_interstate_compact_info.response.json) |
@@ -88,7 +90,7 @@ An argument with `?` is optional. `state` takes a two letter code or a full name
 | `get_snf_onboarding_checklist` | What should a skilled nursing facility check when it brings someone on? | `role`, `state?` | [ask](examples/tools/get_snf_onboarding_checklist.request.json), [answer](examples/tools/get_snf_onboarding_checklist.response.json) |
 | `estimate_delayed_start_cost` | What does a late start cost, from my own rates? | `delayed_days`, `open_hires?`, `agency_hourly_rate_usd?`, `employed_loaded_hourly_rate_usd?`, `hours_per_week?`, `daily_unbilled_revenue_usd?` | [ask](examples/tools/estimate_delayed_start_cost.request.json), [answer](examples/tools/estimate_delayed_start_cost.response.json) |
 
-The two live lookups send the NPI to CMS. Every other tool answers from files in this repository. [How to read a result](docs/reference.md) explains the fields they share.
+The two live lookups send the NPI to CMS. Pass `--compact` on stdio (or `?mode=compact` over local HTTP) to expose only `discover_healthcare_capabilities` and `query_healthcare_ops` in `tools/list` while keeping all direct tools callable. Every other tool answers from files in this repository. [How to read a result](docs/reference.md) explains the fields they share.
 
 ## How sure is the data
 

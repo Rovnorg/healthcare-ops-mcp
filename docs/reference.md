@@ -66,6 +66,21 @@ Rōvn assigned each label from the state rule in `npCpaStatute`, so a label can 
 
 `open_hires` is 1 and `hours_per_week` is 36 when you leave them out. `defaulted_inputs` and `note` name each default that was used. No rate has a default.
 
+### Compact mode and RunEnvelope
+
+Start the server with `node src/server.mjs --compact` (or call `POST /mcp?mode=compact` over local HTTP) to expose a 2-tool surface in `tools/list`: `discover_healthcare_capabilities` and `query_healthcare_ops`. All 12 direct tools remain callable for backwards compatibility.
+
+`query_healthcare_ops` wraps every answer in a 4-state `RunEnvelope` with `provenance_class`, `checked`, `warnings`, `source_sha256` (a SHA-256 hex digest of the canonical payload), `sources`, `citation` and `status_legend`:
+
+| Field | Value | Meaning |
+|---|---|---|
+| `status` | `ok` | Capability completed with a usable answer. |
+| | `partial` | Capability returned degraded or fallback output; check `warnings`. |
+| | `error` | Capability failed or could not validate the request. |
+| | `needs_user` | Caller must supply or correct a required input before retrying. |
+| `provenance_class` | `CheckedAtSource` | Live lookup queried directly from a federal CMS endpoint. |
+| | `public_analytics_enrichment` | Reference dataset, checklist, calculation or public federal hospital record. |
+
 ## Run it over HTTP
 
 ```bash
@@ -124,7 +139,7 @@ These can break a caller of 1.2.0:
 
 New or corrected:
 
-- Three new tools: `check_imlc_compact_status`, `get_prestart_requirements` and `get_medicare_revalidation_exposure`.
+- Three new direct tools (`check_imlc_compact_status`, `get_prestart_requirements` and `get_medicare_revalidation_exposure`) plus two compact router tools (`discover_healthcare_capabilities` and `query_healthcare_ops`) for `--compact` and `?mode=compact` 2-tool mode with 4-state `RunEnvelope` provenance receipts.
 - Every tool has a title and an output schema. Every result has `sources`, `citation` and `status_legend`.
 - `get_np_practice_authority`: `imlcStatus` separates states that issue licenses through the medical compact from states that joined and are still implementing. `imlcMember` is true for both.
 - `get_interstate_compact_info`: a credential such as RN, MD or EMT finds its compact. RN used to return the APRN Compact.

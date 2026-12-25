@@ -20,7 +20,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOSTED_URL = 'https://rovn.to/api/mcp';
 const givesHostedUrl = (text) => (text.match(/https:\/\/[^\s"'`<>()[\]]+/g) ?? []).some((url) => url === HOSTED_URL);
 const LOCAL_PATH = '/absolute/path/to/healthcare-ops-mcp/src/server.mjs';
-const read = (path) => readFileSync(join(ROOT, path), 'utf8');
+const read = (path) => readFileSync(join(ROOT, path), 'utf8').replaceAll('\r\n', '\n');
 const filesIn = (dir) => readdirSync(join(ROOT, dir)).map((name) => `${dir}/${name}`);
 const PAGES = ['README.md', 'SECURITY.md', 'examples/README.md', 'examples/clients/chatgpt.md', ...filesIn('docs')];
 const EXAMPLE_FILES = [...filesIn('examples/clients'), ...filesIn('examples/tools')].filter((path) => path.endsWith('.json'));
@@ -86,7 +86,7 @@ test('the README example is real output', () => {
 
 test('the docs name only tools that exist, and the README lists every tool with its arguments', () => {
   for (const path of PAGES) {
-    for (const [name] of read(path).matchAll(/\b(lookup|get|check|estimate|ask|compare)_[a-z_]+[a-z]\b/g)) assert.ok(TOOL_NAMES.includes(name), `${path} names ${name}`);
+    for (const [name] of read(path).matchAll(/\b(lookup|get|check|estimate|ask|compare|discover|query)_[a-z_]+[a-z]\b/g)) assert.ok(TOOL_NAMES.includes(name), `${path} names ${name}`);
   }
   const rows = section('README.md', 'Tools').split('\n').filter((line) => line.startsWith('| `'));
   assert.deepEqual(rows.map((row) => row.match(/^\| `(\w+)`/)[1]).sort(), TOOL_NAMES);
@@ -153,7 +153,7 @@ test('every page that gives the hosted address says it is a separate deployment'
 const ROVN_PAGES = ['https://rovn.to', HOSTED_URL, 'https://rovn.to/.well-known/mcp.json', 'https://rovn.to/.well-known/agent-card.json', 'https://rovn.to/ai-info'];
 
 test('relative links and their anchors resolve, and web links are https', () => {
-  const anchorsOf = (path) => [...readFileSync(path, 'utf8').matchAll(/^#+ (.+)$/gm)].map(([, title]) => title.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/ /g, '-'));
+  const anchorsOf = (path) => [...readFileSync(path, 'utf8').replaceAll('\r\n', '\n').matchAll(/^#+ (.+)$/gm)].map(([, title]) => title.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/ /g, '-'));
   for (const page of PAGES) {
     for (const [, target] of read(page).matchAll(/\]\(([^)\s]+)\)/g)) {
       if (/^\w+:/.test(target)) {

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import {
   FEDERAL_EXCLUSION_SOURCES,
   CHECKLISTS_REVIEWED_ON,
@@ -10,11 +11,12 @@ import {
   STATE_MEDICAID_EXCLUSIONS,
 } from './checklists.mjs';
 import { COMPACTS_17, COMPACTS_REVIEWED_ON, JURISDICTIONS_51, REVALIDATION_EDITION, REVALIDATION_TOTALS, resolveCompact, resolveJurisdiction } from './data.mjs';
-import { PRESTART_KINDS, SNF_ROLES, TOOL_DEFINITIONS } from './definitions.mjs';
+import { PRESTART_KINDS, PRIMARY_TWO_TOOLS, SNF_ROLES, TOOL_DEFINITIONS } from './definitions.mjs';
 import {
   DATASETS,
   FEDERAL_SOURCES,
   REVALIDATION_PAGE,
+  ROVN_HOME,
   SERVER_REPO,
   calculationCitation,
   compactSource,
@@ -31,7 +33,155 @@ import {
 } from './provenance.mjs';
 import { VERSION } from './version.mjs';
 
-export { COMPACTS_17, JURISDICTIONS_51, TOOL_DEFINITIONS, resolveJurisdiction };
+export { COMPACTS_17, JURISDICTIONS_51, PRIMARY_TWO_TOOLS, TOOL_DEFINITIONS, resolveJurisdiction };
+
+const ROVN_HOSTED_MCP = `${ROVN_HOME}/api/mcp`;
+
+export const CAPABILITY_CATALOG = Object.freeze([
+  {
+    id: 'state_licensing_board',
+    directTool: 'get_state_licensing_board',
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['state', 'board', 'bon', 'rn', 'lpn', 'cna', 'license', 'nursing', 'medical', 'jurisdiction', '51', 'registry'],
+    summary: 'Official RN, LPN, MD, DO and PA licensing boards, CNA registries, NLC status and renewal rules across all 51 US jurisdictions.',
+    paramsSchema: { state: 'Two letter US code (GA, TX, CA, DC), full state name, or ALL' },
+    markdownPattern: `${ROVN_HOME}/md/coverage/{state_lower}`,
+    openapiPattern: `${ROVN_HOME}/api/v1/boards/{state_lower}/openapi.json`,
+  },
+  {
+    id: 'np_practice_authority',
+    directTool: 'get_np_practice_authority',
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['np', 'nurse practitioner', 'pa', 'cpa', 'collaborative', 'practice', 'authority', 'transition', 'statute', 'full', 'reduced', 'restricted'],
+    summary: 'Nurse practitioner practice authority tier (full, reduced or restricted), transition hours and statutory citations across 51 jurisdictions.',
+    paramsSchema: { state: 'Two letter US code, full state name, or ALL' },
+    markdownPattern: `${ROVN_HOME}/md/tools/np-cpa-matrix`,
+    openapiPattern: `${ROVN_HOME}/api/v1/boards/{state_lower}/openapi.json`,
+  },
+  {
+    id: 'interstate_compact',
+    directTool: 'get_interstate_compact_info',
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['compact', 'interstate', 'nlc', 'imlc', 'psypact', 'aprn', 'pt', 'ot', 'ems', 'counseling', '17', 'multistate'],
+    summary: 'Covered roles, license mechanism, status, compliance rule and official verification links across all 17 US healthcare compacts.',
+    paramsSchema: { compact: 'Compact slug, code or credential (nlc, imlc, psypact, RN) or ALL' },
+    markdownPattern: `${ROVN_HOME}/md/compacts`,
+    openapiPattern: `${ROVN_HOME}/api/v1/openapi.json`,
+  },
+  {
+    id: 'nlc_compact_status',
+    directTool: 'check_nlc_compact_status',
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['nlc', 'enlc', 'multistate', 'endorsement', 'travel', 'home', 'work', 'nurse', 'compact', 'eligibility'],
+    summary: 'Evaluate Nurse Licensure Compact (NLC) multistate eligibility between a home state and an optional work state.',
+    paramsSchema: { home_state: 'Two letter US code or state name (required)', work_state: 'Optional target state' },
+    markdownPattern: `${ROVN_HOME}/md/tools/compact-nursing-states`,
+    openapiPattern: `${ROVN_HOME}/api/v1/openapi.json`,
+  },
+  {
+    id: 'imlc_compact_status',
+    directTool: 'check_imlc_compact_status',
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['imlc', 'imlcc', 'physician', 'md', 'do', 'medical', 'spl', 'principal', 'compact', 'expedited'],
+    summary: 'Check whether a physician can use the Interstate Medical Licensure Compact from a home state to a target state.',
+    paramsSchema: { home_state: 'Two letter US code or state name (required)', target_state: 'Optional target state' },
+    markdownPattern: `${ROVN_HOME}/md/compacts/imlc`,
+    openapiPattern: `${ROVN_HOME}/api/v1/openapi.json`,
+  },
+  {
+    id: 'prestart_requirements',
+    directTool: 'get_prestart_requirements',
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['prestart', 'background', 'fingerprint', 'abuse', 'registry', 'fair chance', 'ban the box', 'onboarding', 'hire'],
+    summary: 'State abuse registries, criminal background and fingerprint rules, and fair chance hiring limits for healthcare hires.',
+    paramsSchema: { state: 'Two letter US code, state name, or ALL', kind: 'Optional: abuse_or_misconduct_registry | criminal_background | fair_chance_hiring' },
+    markdownPattern: `${ROVN_HOME}/md/coverage/{state_lower}`,
+    openapiPattern: `${ROVN_HOME}/api/v1/openapi.json`,
+  },
+  {
+    id: 'medicare_revalidation_exposure',
+    directTool: 'get_medicare_revalidation_exposure',
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['revalidation', 'exposure', 'rows', 'counts', 'medicare', 'state', 'totals', 'cms'],
+    summary: 'Posted and blank Medicare revalidation row counts by state from the published CMS revalidation dataset (15 states covered).',
+    paramsSchema: { state: 'Two letter US code, state name, or ALL' },
+    markdownPattern: `${ROVN_HOME}/research/medicare-revalidation`,
+    openapiPattern: `${ROVN_HOME}/api/v1/openapi.json`,
+  },
+  {
+    id: 'medicare_revalidation',
+    directTool: 'lookup_medicare_revalidation',
+    provenanceClass: 'CheckedAtSource',
+    keywords: ['medicare', 'revalidation', 'cms', 'pecos', 'npi', 'enrollment', 'due', 'billing', 'reassignment'],
+    summary: 'Live CMS Medicare revalidation due dates, enrollment IDs, specialties and group reassignments queried directly from data.cms.gov by 10 digit NPI.',
+    paramsSchema: { npi: '10 digit National Provider Identifier with valid check digit (required)' },
+    markdownPattern: `${ROVN_HOME}/md/medicare-revalidation-lookup`,
+    openapiPattern: `${ROVN_HOME}/api/v1/openapi.json`,
+  },
+  {
+    id: 'nppes_provider',
+    directTool: 'lookup_nppes_provider',
+    provenanceClass: 'CheckedAtSource',
+    keywords: ['nppes', 'npi', 'provider', 'taxonomy', 'legal name', 'identity', 'medicaid', 'cms'],
+    summary: 'Live CMS NPPES v2.1 legal name, alternate names, primary taxonomy, practice state and Medicaid exclusion pointers by 10 digit NPI.',
+    paramsSchema: { npi: '10 digit National Provider Identifier with valid check digit (required)' },
+    markdownPattern: `${ROVN_HOME}/md/medicare-revalidation-lookup`,
+    openapiPattern: `${ROVN_HOME}/api/v1/openapi.json`,
+  },
+  {
+    id: 'oig_exclusion_checklist',
+    directTool: 'get_oig_exclusion_checklist',
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['oig', 'leie', 'sam', 'exclusion', 'sanction', 'medicaid', 'debarment', 'compliance', 'screening'],
+    summary: 'Federal HHS OIG LEIE, SAM.gov and state Medicaid exclusion screening steps and verification boundaries.',
+    paramsSchema: { state: 'Optional two letter US code or state name' },
+    markdownPattern: `${ROVN_HOME}/md/oig-exclusion-check`,
+    openapiPattern: `${ROVN_HOME}/api/v1/openapi.json`,
+  },
+  {
+    id: 'snf_onboarding_checklist',
+    directTool: 'get_snf_onboarding_checklist',
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['snf', 'nursing home', 'skilled nursing', 'cna', '42 cfr', '483.12', '483.156', 'onboarding', 'abuse'],
+    summary: 'Four track parallel SNF onboarding checklist separating portable clinician records from employer fresh checks under 42 CFR 483.12 and 483.156.',
+    paramsSchema: { role: 'cna | lpn | rn | md_app (required)', state: 'Optional two letter US code or state name' },
+    markdownPattern: `${ROVN_HOME}/md/credentialing-for-nursing-homes`,
+    openapiPattern: `${ROVN_HOME}/api/v1/openapi.json`,
+  },
+  {
+    id: 'delayed_start_cost',
+    directTool: 'estimate_delayed_start_cost',
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['cost', 'roi', 'delay', 'delayed', 'agency', 'billing', 'unbilled', 'revenue', 'calculator', 'start'],
+    summary: 'Deterministic delayed start agency spread and delayed billing exposure arithmetic strictly from caller supplied inputs.',
+    paramsSchema: {
+      delayed_days: 'Number 1 to 365 (required)',
+      open_hires: 'Optional 1 to 500',
+      agency_hourly_rate_usd: 'Optional USD per hour',
+      employed_loaded_hourly_rate_usd: 'Optional USD per hour',
+      hours_per_week: 'Optional 1 to 80',
+      daily_unbilled_revenue_usd: 'Optional USD per day',
+    },
+    markdownPattern: `${ROVN_HOME}/md/tools/delayed-start-calculator`,
+    openapiPattern: `${ROVN_HOME}/api/v1/openapi.json`,
+  },
+  {
+    id: 'hospital_reality_record',
+    directTool: null,
+    provenanceClass: 'public_analytics_enrichment',
+    keywords: ['hospital', 'health system', 'pay', 'wage', 'pslf', '501c3', 'hrsa', 'hpsa', 'shortage', 'beds', 'hcris', 'agency', 'reality'],
+    summary: 'Look up a US hospital or health system through the Rōvn hosted public federal record endpoint (CMS HCRIS, IRS 501(c)(3) PSLF, HRSA HPSA and open jobs).',
+    paramsSchema: { name: 'Hospital or health system name (required)', state: 'Optional two letter US code', city: 'Optional city' },
+    markdownPattern: `${ROVN_HOME}/md/hospitals/{slug}`,
+    openapiPattern: `${ROVN_HOME}/api/v1/hospitals/{slug}/openapi.json`,
+  },
+]);
+
+const CAPABILITY_BY_ID = new Map(CAPABILITY_CATALOG.map((cap) => [cap.id, cap]));
+
+export function sha256Canonical(value) {
+  return createHash('sha256').update(JSON.stringify(value)).digest('hex');
+}
 
 const CMS_REVALIDATION_API = 'https://data.cms.gov/data-api/v1/dataset/3746498e-874d-45d8-9c69-68603cafea60/data';
 const CMS_ROW_LIMIT = 25;
@@ -58,12 +208,17 @@ export function hasValidCheckDigit(npi) {
   return sum % 10 === 0;
 }
 
-async function fetchJson(url, fetchImpl) {
+async function fetchJson(url, fetchImpl, init = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
   try {
     const res = await fetchImpl(url, {
-      headers: { Accept: 'application/json', 'User-Agent': `rovn-healthcare-ops-mcp/${VERSION} (+https://rovn.to)` },
+      ...init,
+      headers: {
+        Accept: 'application/json',
+        'User-Agent': `rovn-healthcare-ops-mcp/${VERSION} (+https://rovn.to)`,
+        ...(init.headers ?? {}),
+      },
       signal: controller.signal,
     });
     if (!res.ok) return { ok: false, status: res.status, data: null };
@@ -955,7 +1110,290 @@ function estimateDelayedStartCost(args) {
   });
 }
 
+function buildRunEnvelope({ status, capability, provenanceClass, result, checked, warnings, ms, links, sources, citation, nullStatus, error }) {
+  const isOk = status === 'ok' || status === 'partial';
+  const payloadForHash = { capability, status, provenance_class: provenanceClass, result, checked };
+  const envelope = {
+    ok: isOk,
+    status,
+    capability,
+    provenance_class: provenanceClass,
+    result,
+    ...(nullStatus ? { null_status: nullStatus } : {}),
+    checked,
+    warnings,
+    source_sha256: sha256Canonical(payloadForHash),
+    ms,
+    links: {
+      llms_txt: `${ROVN_HOME}/llms.txt`,
+      openapi: `${ROVN_HOME}/api/v1/openapi.json`,
+      hosted_mcp_compact: `${ROVN_HOSTED_MCP}?mode=compact`,
+      ...(links ?? {}),
+    },
+    sources,
+    citation,
+    ...(error ? { error } : {}),
+  };
+  const explained = explainNulls(envelope);
+  const structuredContent = { ...explained, status_legend: legendFor(explained) };
+  return {
+    ...(isOk ? {} : { isError: true }),
+    content: [{ type: 'text', text: JSON.stringify(structuredContent) }],
+    structuredContent,
+  };
+}
+
+function catalogCitation(title) {
+  return compiledCitation({
+    title,
+    datasetUrl: SERVER_REPO,
+    reviewedOn: COMPACTS_REVIEWED_ON,
+    authority: 'each official board, compact commission or federal agency named by the selected capability',
+  });
+}
+
+function discoverHealthcareCapabilities(args) {
+  const rawQuery = args.query;
+  if (rawQuery !== undefined && rawQuery !== null && typeof rawQuery !== 'string') {
+    throw new InputError('query must be a string.');
+  }
+  const limit = numberBetween(args, 'limit', { min: 1, max: 20, fallback: 6 });
+  if (!Number.isInteger(limit)) throw new InputError('limit must be an integer from 1 to 20.');
+  const query = typeof rawQuery === 'string' ? rawQuery.trim().slice(0, 240) : '';
+  const tokens = query
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length >= 2);
+
+  let ranked;
+  if (!query || query.toUpperCase() === 'ALL' || tokens.length === 0) {
+    ranked = CAPABILITY_CATALOG.map((cap) => ({ cap, score: 1 }));
+  } else {
+    ranked = CAPABILITY_CATALOG.map((cap) => {
+      const hay = `${cap.id} ${cap.summary} ${cap.keywords.join(' ')}`.toLowerCase();
+      let score = 0;
+      for (const tok of tokens) {
+        if (cap.id.toLowerCase() === tok) score += 8;
+        else if (cap.keywords.includes(tok)) score += 4;
+        else if (hay.includes(tok)) score += 2;
+      }
+      return { cap, score };
+    })
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score || a.cap.id.localeCompare(b.cap.id));
+  }
+
+  const matched = (ranked.length ? ranked : CAPABILITY_CATALOG.map((cap) => ({ cap, score: 0 }))).slice(0, limit);
+  return ok({
+    query: query || 'ALL',
+    totalCapabilities: CAPABILITY_CATALOG.length,
+    matchedCount: ranked.length,
+    fallbackApplied: ranked.length === 0,
+    capabilities: matched.map(({ cap }) => ({
+      id: cap.id,
+      provenance_class: cap.provenanceClass,
+      summary: cap.summary,
+      params_schema: cap.paramsSchema,
+      markdown_pattern: cap.markdownPattern,
+      openapi_pattern: cap.openapiPattern,
+      call_example: { tool: 'query_healthcare_ops', arguments: { capability: cap.id, params: {} } },
+    })),
+    discovery: {
+      llms_txt: `${ROVN_HOME}/llms.txt`,
+      openapi: `${ROVN_HOME}/api/v1/openapi.json`,
+      hosted_mcp: ROVN_HOSTED_MCP,
+      hosted_mcp_compact: `${ROVN_HOSTED_MCP}?mode=compact`,
+    },
+    sources: [],
+    citation: catalogCitation('Healthcare operations capability catalog'),
+  });
+}
+
+async function queryHealthcareOps(args, fetchImpl) {
+  const started = Date.now();
+  const rawCapability = args.capability;
+  if (rawCapability === undefined || rawCapability === null || (typeof rawCapability === 'string' && !rawCapability.trim())) {
+    throw new InputError('capability is required. Call discover_healthcare_capabilities first.');
+  }
+  if (typeof rawCapability !== 'string') {
+    throw new InputError('capability must be a string. Call discover_healthcare_capabilities first.');
+  }
+  if (args.params !== undefined && args.params !== null && (typeof args.params !== 'object' || Array.isArray(args.params))) {
+    throw new InputError('params must be an object.');
+  }
+  const capability = rawCapability.trim().toLowerCase();
+  const cap = CAPABILITY_BY_ID.get(capability);
+  if (!cap) {
+    const msg = `Unknown capability "${capability.slice(0, 64)}". Call discover_healthcare_capabilities first.`;
+    return buildRunEnvelope({
+      status: 'error',
+      capability: capability.slice(0, 64) || 'unknown',
+      provenanceClass: 'public_analytics_enrichment',
+      result: null,
+      nullStatus: { result: 'not_recognized' },
+      checked: ['capability_catalog'],
+      warnings: [msg],
+      ms: Math.max(0, Date.now() - started),
+      sources: [],
+      citation: catalogCitation('Healthcare operations capability query'),
+      error: msg,
+    });
+  }
+
+  const params = args.params && typeof args.params === 'object' && !Array.isArray(args.params) ? args.params : {};
+
+  if (cap.id === 'hospital_reality_record') {
+    const hospName = typeof params.name === 'string' ? params.name.trim().slice(0, 140) : '';
+    if (!hospName) {
+      const msg = 'Provide params.name (hospital or health system name) and optional params.state or params.city.';
+      return buildRunEnvelope({
+        status: 'needs_user',
+        capability: cap.id,
+        provenanceClass: cap.provenanceClass,
+        result: null,
+        nullStatus: { result: 'not_provided' },
+        checked: ['input_validation'],
+        warnings: [msg],
+        ms: Math.max(0, Date.now() - started),
+        sources: [],
+        citation: catalogCitation('Hospital public federal record lookup'),
+        error: msg,
+      });
+    }
+    const rpcRes = await fetchJson(ROVN_HOSTED_MCP, fetchImpl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: {
+          name: 'get_hospital_record',
+          arguments: {
+            name: hospName,
+            ...(typeof params.state === 'string' && params.state.trim() ? { state: params.state.trim() } : {}),
+            ...(typeof params.city === 'string' && params.city.trim() ? { city: params.city.trim() } : {}),
+          },
+        },
+      }),
+    });
+    const rpcErr = rpcRes.ok ? rpcRes.data?.error ?? null : null;
+    const rpcResult = rpcRes.ok ? rpcRes.data?.result ?? null : null;
+    if (rpcErr || rpcResult?.isError) {
+      const errText = String(
+        rpcErr?.message ??
+          rpcResult?.content?.[0]?.text ??
+          'Hosted Rōvn hospital record endpoint rejected the request.',
+      ).slice(0, 240);
+      const status = /^(?:provide|enter)\b/i.test(errText.trim()) ? 'needs_user' : 'error';
+      return buildRunEnvelope({
+        status,
+        capability: cap.id,
+        provenanceClass: cap.provenanceClass,
+        result: null,
+        nullStatus: { result: status === 'needs_user' ? 'not_provided' : 'upstream_unavailable' },
+        checked: [ROVN_HOSTED_MCP],
+        warnings: [errText],
+        ms: Math.max(0, Date.now() - started),
+        sources: [],
+        citation: catalogCitation('Hospital public federal record lookup'),
+        error: errText,
+      });
+    }
+    const structured = rpcResult?.structuredContent ?? null;
+    if (!rpcRes.ok || !structured) {
+      return buildRunEnvelope({
+        status: 'partial',
+        capability: cap.id,
+        provenanceClass: cap.provenanceClass,
+        result: {
+          requested: { name: hospName, state: params.state ?? null, city: params.city ?? null },
+          upstreamStatus: rpcRes.status,
+          indexMarkdown: `${ROVN_HOME}/md/jobs/hospitals`,
+        },
+        checked: [ROVN_HOSTED_MCP],
+        warnings: ['Hosted Rōvn hospital record endpoint did not answer; inspect /md/jobs/hospitals or retry.'],
+        ms: Math.max(0, Date.now() - started),
+        sources: [],
+        citation: catalogCitation('Hospital public federal record lookup'),
+      });
+    }
+    return buildRunEnvelope({
+      status: 'ok',
+      capability: cap.id,
+      provenanceClass: cap.provenanceClass,
+      result: structured,
+      checked: [ROVN_HOSTED_MCP, 'CMS HCRIS', 'IRS 501(c)(3)', 'HRSA HPSA'],
+      warnings: structured.matched === 0 ? ['No exact hospital name match found; include state and city to disambiguate.'] : [],
+      ms: Math.max(0, Date.now() - started),
+      sources: [],
+      citation: catalogCitation('Hospital public federal record lookup'),
+    });
+  }
+
+  const inner = await callTool(cap.directTool, params, { fetchImpl });
+  const ms = Math.max(0, Date.now() - started);
+  if (inner.isError) {
+    const msg = inner.structuredContent?.error ?? 'Capability execution failed.';
+    return buildRunEnvelope({
+      status: 'error',
+      capability: cap.id,
+      provenanceClass: cap.provenanceClass,
+      result: null,
+      nullStatus: { result: 'not_recognized' },
+      checked: [cap.directTool],
+      warnings: [msg],
+      ms,
+      sources: [],
+      citation: catalogCitation(`Healthcare operations query (${cap.id})`),
+      error: msg,
+    });
+  }
+
+  const sc = inner.structuredContent;
+  const warnings = [];
+  let status = 'ok';
+  if (sc?.lookupStatus === 'upstream_unavailable' || sc?.lookupStatus === 'unexpected_response') {
+    status = sc?.providerName ? 'partial' : 'error';
+    warnings.push(sc?.note ?? 'Upstream CMS dataset did not return a usable answer.');
+  } else if (sc?.lookupStatus === 'rejected_by_source') {
+    status = 'needs_user';
+    warnings.push(sc?.note ?? 'Upstream NPPES rejected the NPI.');
+  }
+
+  const checked =
+    cap.id === 'medicare_revalidation'
+      ? ['data.cms.gov', 'npiregistry.cms.hhs.gov']
+      : cap.id === 'nppes_provider'
+        ? ['npiregistry.cms.hhs.gov']
+        : cap.id === 'medicare_revalidation_exposure'
+          ? ['data/medicare-revalidation-state-totals-2026-11.csv']
+          : ['data/jurisdictions_51.json', 'data/compacts_17.json'];
+
+  const links = {};
+  if (cap.id === 'state_licensing_board' && typeof sc?.code === 'string') {
+    links.markdown = `${ROVN_HOME}/md/coverage/${sc.code.toLowerCase()}`;
+    links.openapi = `${ROVN_HOME}/api/v1/boards/${sc.code.toLowerCase()}/openapi.json`;
+  }
+
+  return buildRunEnvelope({
+    status,
+    capability: cap.id,
+    provenanceClass: cap.provenanceClass,
+    result: sc,
+    checked,
+    warnings,
+    ms,
+    links,
+    sources: Array.isArray(sc?.sources) ? sc.sources : [],
+    citation: sc?.citation ?? catalogCitation(`Healthcare operations query (${cap.id})`),
+    ...(status === 'error' || status === 'needs_user' ? { error: warnings[0] ?? 'Capability query did not succeed.' } : {}),
+  });
+}
+
 const HANDLERS = {
+  discover_healthcare_capabilities: discoverHealthcareCapabilities,
+  query_healthcare_ops: queryHealthcareOps,
   lookup_medicare_revalidation: lookupMedicareRevalidation,
   lookup_nppes_provider: lookupNppesProvider,
   get_state_licensing_board: getStateLicensingBoard,

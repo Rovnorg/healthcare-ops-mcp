@@ -14,6 +14,8 @@ export const SYNTHETIC_NPI = '0000000006';
 const EXAMPLE_TIME = '2026-12-25T12:00:00.000Z';
 
 const EXAMPLE_ARGUMENTS = {
+  discover_healthcare_capabilities: { query: 'Texas nursing board license', limit: 3 },
+  query_healthcare_ops: { capability: 'state_licensing_board', params: { state: 'NC' } },
   check_nlc_compact_status: { home_state: 'GA', work_state: 'MA' },
   check_imlc_compact_status: { home_state: 'HI', target_state: 'TX' },
   get_interstate_compact_info: { compact: 'pa-compact' },
@@ -41,9 +43,13 @@ export async function exampleResponse(request) {
     nppes: { results: SYNTHETIC_NPPES.results.map((record) => ({ ...record, number: SYNTHETIC_NPI })) },
   });
   const RealDate = globalThis.Date;
+  const fixedMs = RealDate.parse(EXAMPLE_TIME);
   globalThis.Date = class extends RealDate {
     constructor(...args) {
       super(...(args.length ? args : [EXAMPLE_TIME]));
+    }
+    static now() {
+      return fixedMs;
     }
   };
   try {

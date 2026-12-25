@@ -27,8 +27,9 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
+    "start:compact": "node src/server.mjs --compact",
     "start:http": "node src/server.mjs --http",
-    "test": "node --test test/data.test.mjs test/docs.test.mjs test/server.test.mjs test/tools.test.mjs",
+    "test": "node --test test/data.test.mjs test/docs.test.mjs test/server.test.mjs test/tools.test.mjs test/compact.test.mjs",
     "build-examples": "node scripts/build-examples.mjs",
     "sync-data": "node scripts/sync-data.mjs",
     "check-data": "node scripts/sync-data.mjs --check"

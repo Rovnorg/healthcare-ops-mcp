@@ -2,7 +2,7 @@
 
 Pick one of two servers. Do not add both: they can offer tools with the same name, and the assistant could not tell them apart.
 
-- **Local** runs this repository on your computer. It has the 12 tools in the [README](../README.md#tools).
+- **Local** runs this repository on your computer. It has the 14 tools in the [README](../README.md#tools) (or 2 tools when started with `--compact`).
 - **Hosted** is `https://rovn.to/api/mcp`. It is a separate deployment, and its version and tool set may differ from this repository.
 
 | Client | Local | Hosted | Where the settings live |

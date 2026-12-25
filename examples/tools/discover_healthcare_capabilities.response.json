@@ -1,0 +1,88 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"query\":\"Texas nursing board license\",\"totalCapabilities\":13,\"matchedCount\":4,\"fallbackApplied\":false,\"capabilities\":[{\"id\":\"state_licensing_board\",\"provenance_class\":\"public_analytics_enrichment\",\"summary\":\"Official RN, LPN, MD, DO and PA licensing boards, CNA registries, NLC status and renewal rules across all 51 US jurisdictions.\",\"params_schema\":{\"state\":\"Two letter US code (GA, TX, CA, DC), full state name, or ALL\"},\"markdown_pattern\":\"https://rovn.to/md/coverage/{state_lower}\",\"openapi_pattern\":\"https://rovn.to/api/v1/boards/{state_lower}/openapi.json\",\"call_example\":{\"tool\":\"query_healthcare_ops\",\"arguments\":{\"capability\":\"state_licensing_board\",\"params\":{}}}},{\"id\":\"snf_onboarding_checklist\",\"provenance_class\":\"public_analytics_enrichment\",\"summary\":\"Four track parallel SNF onboarding checklist separating portable clinician records from employer fresh checks under 42 CFR 483.12 and 483.156.\",\"params_schema\":{\"role\":\"cna | lpn | rn | md_app (required)\",\"state\":\"Optional two letter US code or state name\"},\"markdown_pattern\":\"https://rovn.to/md/credentialing-for-nursing-homes\",\"openapi_pattern\":\"https://rovn.to/api/v1/openapi.json\",\"call_example\":{\"tool\":\"query_healthcare_ops\",\"arguments\":{\"capability\":\"snf_onboarding_checklist\",\"params\":{}}}},{\"id\":\"interstate_compact\",\"provenance_class\":\"public_analytics_enrichment\",\"summary\":\"Covered roles, license mechanism, status, compliance rule and official verification links across all 17 US healthcare compacts.\",\"params_schema\":{\"compact\":\"Compact slug, code or credential (nlc, imlc, psypact, RN) or ALL\"},\"markdown_pattern\":\"https://rovn.to/md/compacts\",\"openapi_pattern\":\"https://rovn.to/api/v1/openapi.json\",\"call_example\":{\"tool\":\"query_healthcare_ops\",\"arguments\":{\"capability\":\"interstate_compact\",\"params\":{}}}}],\"discovery\":{\"llms_txt\":\"https://rovn.to/llms.txt\",\"openapi\":\"https://rovn.to/api/v1/openapi.json\",\"hosted_mcp\":\"https://rovn.to/api/mcp\",\"hosted_mcp_compact\":\"https://rovn.to/api/mcp?mode=compact\"},\"sources\":[],\"citation\":{\"publisher\":\"Rōvn\",\"title\":\"Healthcare operations capability catalog\",\"url\":\"https://github.com/Rovnorg/healthcare-ops-mcp\",\"dataset_url\":\"https://github.com/Rovnorg/healthcare-ops-mcp\",\"reviewed_on\":\"2026-12-25\",\"cite_as\":\"Healthcare operations capability catalog, compiled by Rōvn (https://rovn.to) in its public dataset (https://github.com/Rovnorg/healthcare-ops-mcp), reviewed 2026-12-25; official authority: each official board, compact commission or federal agency named by the selected capability.\"},\"status_legend\":{}}"
+      }
+    ],
+    "structuredContent": {
+      "query": "Texas nursing board license",
+      "totalCapabilities": 13,
+      "matchedCount": 4,
+      "fallbackApplied": false,
+      "capabilities": [
+        {
+          "id": "state_licensing_board",
+          "provenance_class": "public_analytics_enrichment",
+          "summary": "Official RN, LPN, MD, DO and PA licensing boards, CNA registries, NLC status and renewal rules across all 51 US jurisdictions.",
+          "params_schema": {
+            "state": "Two letter US code (GA, TX, CA, DC), full state name, or ALL"
+          },
+          "markdown_pattern": "https://rovn.to/md/coverage/{state_lower}",
+          "openapi_pattern": "https://rovn.to/api/v1/boards/{state_lower}/openapi.json",
+          "call_example": {
+            "tool": "query_healthcare_ops",
+            "arguments": {
+              "capability": "state_licensing_board",
+              "params": {}
+            }
+          }
+        },
+        {
+          "id": "snf_onboarding_checklist",
+          "provenance_class": "public_analytics_enrichment",
+          "summary": "Four track parallel SNF onboarding checklist separating portable clinician records from employer fresh checks under 42 CFR 483.12 and 483.156.",
+          "params_schema": {
+            "role": "cna | lpn | rn | md_app (required)",
+            "state": "Optional two letter US code or state name"
+          },
+          "markdown_pattern": "https://rovn.to/md/credentialing-for-nursing-homes",
+          "openapi_pattern": "https://rovn.to/api/v1/openapi.json",
+          "call_example": {
+            "tool": "query_healthcare_ops",
+            "arguments": {
+              "capability": "snf_onboarding_checklist",
+              "params": {}
+            }
+          }
+        },
+        {
+          "id": "interstate_compact",
+          "provenance_class": "public_analytics_enrichment",
+          "summary": "Covered roles, license mechanism, status, compliance rule and official verification links across all 17 US healthcare compacts.",
+          "params_schema": {
+            "compact": "Compact slug, code or credential (nlc, imlc, psypact, RN) or ALL"
+          },
+          "markdown_pattern": "https://rovn.to/md/compacts",
+          "openapi_pattern": "https://rovn.to/api/v1/openapi.json",
+          "call_example": {
+            "tool": "query_healthcare_ops",
+            "arguments": {
+              "capability": "interstate_compact",
+              "params": {}
+            }
+          }
+        }
+      ],
+      "discovery": {
+        "llms_txt": "https://rovn.to/llms.txt",
+        "openapi": "https://rovn.to/api/v1/openapi.json",
+        "hosted_mcp": "https://rovn.to/api/mcp",
+        "hosted_mcp_compact": "https://rovn.to/api/mcp?mode=compact"
+      },
+      "sources": [],
+      "citation": {
+        "publisher": "Rōvn",
+        "title": "Healthcare operations capability catalog",
+        "url": "https://github.com/Rovnorg/healthcare-ops-mcp",
+        "dataset_url": "https://github.com/Rovnorg/healthcare-ops-mcp",
+        "reviewed_on": "2026-12-25",
+        "cite_as": "Healthcare operations capability catalog, compiled by Rōvn (https://rovn.to) in its public dataset (https://github.com/Rovnorg/healthcare-ops-mcp), reviewed 2026-12-25; official authority: each official board, compact commission or federal agency named by the selected capability."
+      },
+      "status_legend": {}
+    }
+  }
+}

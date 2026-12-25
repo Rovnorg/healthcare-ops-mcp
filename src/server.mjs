@@ -4,7 +4,7 @@ import http from 'node:http';
 import { isIPv6 } from 'node:net';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
-import { TOOL_DEFINITIONS, callTool, isKnownTool } from './tools.mjs';
+import { PRIMARY_TWO_TOOLS, TOOL_DEFINITIONS, callTool, isKnownTool } from './tools.mjs';
 import { VERSION } from './version.mjs';
 
 /** Oldest first. Revision 2026-07-28 replaced the initialize handshake and is not implemented here. */
@@ -20,7 +20,7 @@ export const SERVER_INFO = Object.freeze({
   websiteUrl: 'https://rovn.to',
 });
 const INSTRUCTIONS =
-  'Read only reference data on US healthcare licensing, licensure compacts, checks for a new hire and Medicare revalidation, with live CMS lookups by NPI. In each result, sources lists the pages behind the answer and citation says who to credit and the date. Values marked unverified, and null values explained by null_status, are open questions to settle with the official authority. No result decides whether a person may practice.';
+  'Read only reference data on US healthcare licensing, licensure compacts, checks for a new hire and Medicare revalidation, with live CMS lookups by NPI. Use discover_healthcare_capabilities and query_healthcare_ops in compact mode (--compact or ?mode=compact) for 2-tool routing with RunEnvelope provenance receipts, or call any direct tool. In each result, sources lists the pages behind the answer and citation says who to credit and the date. Values marked unverified, and null values explained by null_status, are open questions to settle with the official authority. No result decides whether a person may practice.';
 
 const MAX_HTTP_BODY_BYTES = 16_384;
 export const MAX_BATCH_MESSAGES = 10;
@@ -43,6 +43,8 @@ export async function handleJsonRpc(message, options = {}) {
   if (id === undefined) return null; // A notification.
   if (!validId) return jsonRpcError(undefined, -32600, 'Invalid Request: id must be a string or an integer');
 
+  const compact = Boolean(options.compact);
+
   switch (method) {
     case 'initialize': {
       const requested = params?.protocolVersion;
@@ -56,7 +58,7 @@ export async function handleJsonRpc(message, options = {}) {
     case 'ping':
       return jsonRpcResult(id, {});
     case 'tools/list':
-      return jsonRpcResult(id, { tools: TOOL_DEFINITIONS });
+      return jsonRpcResult(id, { tools: compact ? PRIMARY_TWO_TOOLS : TOOL_DEFINITIONS });
     case 'tools/call': {
       const name = params?.name;
       if (typeof name !== 'string' || !isKnownTool(name)) {
@@ -181,9 +183,25 @@ export function createHttpServer({ allowedHosts = [], allowedOrigins = [], ...op
       if (!hosts.has(hostnameOf(req.headers.host ?? '', 'http://'))) return refuse(403, 'Forbidden: Host not allowed');
       if (origin !== undefined && !originAllowed(origin)) return refuse(403, 'Forbidden: Origin not allowed');
 
-      const path = req.url.split('?')[0];
-      if (path === '/healthz' && req.method === 'GET') return reply(200, { ok: true, server: SERVER_INFO, tools: TOOL_DEFINITIONS.length });
-      if (path !== '/mcp' && path !== '/') return reply(404, { error: 'Not found. Use POST /mcp or GET /healthz.' });
+      let reqUrl;
+      try {
+        reqUrl = new URL(req.url || '/', 'http://127.0.0.1');
+      } catch {
+        return refuse(400, 'Invalid Request URL');
+      }
+      const compact = Boolean(options.compact) || reqUrl.searchParams.get('mode') === 'compact';
+      const path = reqUrl.pathname;
+      if (path === '/healthz' && req.method === 'GET') {
+        return reply(200, {
+          ok: true,
+          server: SERVER_INFO,
+          tools: compact ? PRIMARY_TWO_TOOLS.length : TOOL_DEFINITIONS.length,
+          totalTools: TOOL_DEFINITIONS.length,
+          compactTools: PRIMARY_TWO_TOOLS.length,
+          mode: compact ? 'compact' : 'full',
+        });
+      }
+      if (path !== '/mcp' && path !== '/') return reply(404, { error: 'Not found. Use POST /mcp (or POST /mcp?mode=compact) or GET /healthz.' });
       if (req.method === 'OPTIONS') {
         return reply(204, undefined, {
           Allow: 'POST, OPTIONS',
@@ -206,7 +224,7 @@ export function createHttpServer({ allowedHosts = [], allowedOrigins = [], ...op
       } catch {
         return reply(400, jsonRpcError(undefined, -32700, 'Parse error'));
       }
-      const answer = await handlePayload(payload, protocolVersion, options);
+      const answer = await handlePayload(payload, protocolVersion, { ...options, compact });
       if (answer === null) return reply(202);
       return reply(answer.error?.code === -32600 ? 400 : 200, answer);
     } catch (error) {
@@ -220,19 +238,21 @@ export function createHttpServer({ allowedHosts = [], allowedOrigins = [], ...op
 const listFrom = (value) => (value ?? '').split(',').map((item) => item.trim()).filter(Boolean);
 
 function main(argv, env) {
+  const compact = argv.includes('--compact');
   const flag = argv.indexOf('--http');
   if (flag === -1) {
-    startStdioServer();
+    startStdioServer({ compact });
     return;
   }
-  const requestedPort = Number(argv[flag + 1] ?? env.PORT ?? 8787);
+  const nextArg = argv[flag + 1];
+  const requestedPort = Number(nextArg && !nextArg.startsWith('-') ? nextArg : env.PORT ?? 8787);
   const port = Number.isInteger(requestedPort) && requestedPort >= 0 && requestedPort <= 65535 ? requestedPort : 8787;
   const host = env.HOST || '127.0.0.1';
   const urlHost = isIPv6(host) ? `[${host}]` : host;
   const allowedHosts = [...listFrom(env.MCP_ALLOWED_HOSTS), ...(['0.0.0.0', '::'].includes(host) ? [] : [host])];
   let server;
   try {
-    server = createHttpServer({ allowedHosts, allowedOrigins: listFrom(env.MCP_ALLOWED_ORIGINS) });
+    server = createHttpServer({ allowedHosts, allowedOrigins: listFrom(env.MCP_ALLOWED_ORIGINS), compact });
   } catch (error) {
     process.stderr.write(`${error.message}\n`);
     process.exitCode = 1;
@@ -243,7 +263,9 @@ function main(argv, env) {
     process.exitCode = 1;
   });
   server.listen(port, host, () => {
-    process.stderr.write(`Rōvn Healthcare Operations MCP listening on http://${urlHost}:${server.address().port}/mcp\n`);
+    process.stderr.write(
+      `Rōvn Healthcare Operations MCP listening on http://${urlHost}:${server.address().port}/mcp${compact ? '?mode=compact' : ''}\n`,
+    );
   });
 }
 

@@ -27,7 +27,13 @@ const V1_2_ROWS = {
   get_np_practice_authority: ['jurisdictions', ['code', 'name', 'npPracticeAuthority', 'npTransitionToPracticeHours', 'npCpaStatute']],
   get_interstate_compact_info: ['compacts', ['slug', 'code', 'name', 'roles', 'statusSummary', 'officialUrl', 'verifyUrl']],
 };
-const NEW_TOOLS = ['check_imlc_compact_status', 'get_medicare_revalidation_exposure', 'get_prestart_requirements'];
+const NEW_TOOLS = [
+  'check_imlc_compact_status',
+  'discover_healthcare_capabilities',
+  'get_medicare_revalidation_exposure',
+  'get_prestart_requirements',
+  'query_healthcare_ops',
+];
 
 const upstream = () => mockUpstream({ cms: [SYNTHETIC_ROW], nppes: SYNTHETIC_NPPES });
 const keysPresent = (object, keys, where) => assert.deepEqual(keys.filter((key) => !(key in object)), [], where);
@@ -120,6 +126,8 @@ test('ALL results keep the contract and cover every row', async () => {
 
 test('bad input is a tool error the caller can act on', async () => {
   const cases = [
+    ['discover_healthcare_capabilities', { limit: 0 }, /1 to 20/],
+    ['query_healthcare_ops', {}, /capability is required/],
     ['lookup_medicare_revalidation', {}, /10 digit/],
     ['lookup_medicare_revalidation', { npi: '12345' }, /10 digit/],
     ['lookup_nppes_provider', { npi: 'abc' }, /10 digit/],

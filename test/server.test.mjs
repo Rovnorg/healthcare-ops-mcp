@@ -159,7 +159,7 @@ test('HTTP end to end: the started process answers and refuses hostile callers',
       child.on('exit', () => reject(new Error('server exited')));
     });
     const health = await send(port, { method: 'GET', path: '/healthz' });
-    assert.deepEqual([health.status, health.body.ok, health.body.tools], [200, true, 12]);
+    assert.deepEqual([health.status, health.body.ok, health.body.tools, health.body.compactTools], [200, true, TOOL_DEFINITIONS.length, 2]);
 
     const init = await send(port, { body: initialize('2025-11-25') });
     assert.deepEqual([init.status, init.body.result.protocolVersion], [200, '2025-11-25']);
