@@ -1,0 +1,15 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "estimate_delayed_start_cost",
+    "arguments": {
+      "delayed_days": 14,
+      "open_hires": 2,
+      "agency_hourly_rate_usd": 110,
+      "employed_loaded_hourly_rate_usd": 60,
+      "daily_unbilled_revenue_usd": 1000
+    }
+  }
+}

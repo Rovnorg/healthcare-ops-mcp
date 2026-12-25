@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "rovn-healthcare-ops": {
+      "url": "https://rovn.to/api/mcp"
+    }
+  }
+}

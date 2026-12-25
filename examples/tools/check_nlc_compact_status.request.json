@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "check_nlc_compact_status",
+    "arguments": {
+      "home_state": "GA",
+      "work_state": "MA"
+    }
+  }
+}

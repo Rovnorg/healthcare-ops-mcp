@@ -1,0 +1,260 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import http from 'node:http';
+import readline from 'node:readline';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { createHttpServer, handleJsonRpc } from '../src/server.mjs';
+import { CAPABILITY_CATALOG, PRIMARY_TWO_TOOLS, TOOL_DEFINITIONS, callTool } from '../src/tools.mjs';
+import { validate } from './json-schema.mjs';
+import { SYNTHETIC_NPPES, SYNTHETIC_ROW, assertCleanText, mockUpstream } from './support.mjs';
+
+globalThis.fetch = async (url) => assert.fail(`live request to ${url}`);
+
+const SERVER = fileURLToPath(new URL('../src/server.mjs', import.meta.url));
+const VALID_NPI = '1234567893';
+
+function sendHttp(port, { method = 'POST', path = '/mcp', headers = {}, body } = {}) {
+  return new Promise((resolve, reject) => {
+    const req = http.request(
+      {
+        host: '127.0.0.1',
+        port,
+        method,
+        path,
+        headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json' }), ...headers },
+      },
+      (res) => {
+        let data = '';
+        res.on('data', (chunk) => (data += chunk));
+        res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: data ? JSON.parse(data) : null }));
+      },
+    );
+    req.on('error', reject);
+    req.end(body === undefined ? undefined : JSON.stringify(body));
+  });
+}
+
+test('compact mode exposes exactly 2 primary tools while full mode exposes all 14 tools', async () => {
+  assert.equal(PRIMARY_TWO_TOOLS.length, 2);
+  assert.equal(TOOL_DEFINITIONS.length, 14);
+  assert.equal(CAPABILITY_CATALOG.length, 13);
+
+  const fullList = await handleJsonRpc({ jsonrpc: '2.0', id: 1, method: 'tools/list' });
+  assert.equal(fullList.result.tools.length, 14);
+
+  const compactList = await handleJsonRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }, { compact: true });
+  assert.deepEqual(
+    compactList.result.tools.map((tool) => tool.name),
+    ['discover_healthcare_capabilities', 'query_healthcare_ops'],
+  );
+});
+
+test('discover_healthcare_capabilities ranks capabilities accurately and covers all 13 capabilities', async () => {
+  const board = await callTool('discover_healthcare_capabilities', { query: 'Texas nursing board license' });
+  assert.equal(board.isError, undefined);
+  assert.equal(board.structuredContent.capabilities[0].id, 'state_licensing_board');
+  assert.equal(board.structuredContent.capabilities[0].provenance_class, 'public_analytics_enrichment');
+
+  const imlc = await callTool('discover_healthcare_capabilities', { query: 'IMLC physician compact' });
+  assert.equal(imlc.structuredContent.capabilities[0].id, 'imlc_compact_status');
+
+  const prestart = await callTool('discover_healthcare_capabilities', { query: 'fingerprint background fair chance prestart' });
+  assert.equal(prestart.structuredContent.capabilities[0].id, 'prestart_requirements');
+
+  const hosp = await callTool('discover_healthcare_capabilities', { query: 'hospital pay PSLF HRSA shortage' });
+  assert.equal(hosp.structuredContent.capabilities[0].id, 'hospital_reality_record');
+
+  const all = await callTool('discover_healthcare_capabilities', { query: 'ALL', limit: 20 });
+  assert.equal(all.structuredContent.capabilities.length, 13);
+  assert.equal(all.structuredContent.fallbackApplied, false);
+
+  const fallback = await callTool('discover_healthcare_capabilities', { query: 'zzzznonexistentterm', limit: 4 });
+  assert.equal(fallback.structuredContent.fallbackApplied, true);
+  assert.equal(fallback.structuredContent.capabilities.length, 4);
+});
+
+test('query_healthcare_ops returns 4-state RunEnvelope, SHA-256 receipt, citations, and fixed NC link', async () => {
+  const { outputSchema } = PRIMARY_TWO_TOOLS.find((tool) => tool.name === 'query_healthcare_ops');
+
+  // NC board through compact router carries the fixed official ncdhhs.gov nurse aide registry link (never hijacked ncnar.org)
+  const ncBoard = await callTool('query_healthcare_ops', {
+    capability: 'state_licensing_board',
+    params: { state: 'NC' },
+  });
+  assert.equal(ncBoard.isError, undefined);
+  const env = ncBoard.structuredContent;
+  assert.deepEqual(validate(outputSchema, env), []);
+  assertCleanText(ncBoard.content[0].text, 'query_healthcare_ops NC');
+  assert.equal(env.ok, true);
+  assert.equal(env.status, 'ok');
+  assert.equal(env.provenance_class, 'public_analytics_enrichment');
+  assert.match(env.source_sha256, /^[0-9a-f]{64}$/);
+  assert.equal(env.result.code, 'NC');
+  assert.equal(env.result.boards.cna_registry_url, 'https://ncnarforms.ncdhhs.gov/verify_listings1.jsp');
+  assert.equal(new URL(env.result.boards.cna_registry_url).hostname, 'ncnarforms.ncdhhs.gov');
+  for (const s of env.sources) assert.notEqual(new URL(s.url).hostname, 'ncnar.org');
+  assert.equal(env.links.openapi, 'https://rovn.to/api/v1/boards/nc/openapi.json');
+  assert.ok(env.sources.length > 0);
+  assert.equal(new URL(env.citation.url).hostname, 'rovn.to');
+  assert.equal(env.citation.publisher, 'Rōvn');
+
+  // All 3 newly added PR #5 capabilities work via query_healthcare_ops
+  const imlcRes = await callTool('query_healthcare_ops', {
+    capability: 'imlc_compact_status',
+    params: { home_state: 'HI', target_state: 'TX' },
+  });
+  assert.equal(imlcRes.structuredContent.status, 'ok');
+  assert.equal(imlcRes.structuredContent.result.home_state.code, 'HI');
+
+  const prestartRes = await callTool('query_healthcare_ops', {
+    capability: 'prestart_requirements',
+    params: { state: 'CO' },
+  });
+  assert.equal(prestartRes.structuredContent.status, 'ok');
+  assert.equal(prestartRes.structuredContent.result.code, 'CO');
+
+  const expRes = await callTool('query_healthcare_ops', {
+    capability: 'medicare_revalidation_exposure',
+    params: { state: 'TX' },
+  });
+  assert.equal(expRes.structuredContent.status, 'ok');
+  assert.equal(expRes.structuredContent.result.code, 'TX');
+
+  // Unknown capability fails closed with status=error
+  const badCap = await callTool('query_healthcare_ops', { capability: 'does_not_exist', params: {} });
+  assert.equal(badCap.isError, true);
+  assert.equal(badCap.structuredContent.ok, false);
+  assert.equal(badCap.structuredContent.status, 'error');
+  assert.deepEqual(validate(outputSchema, badCap.structuredContent), []);
+
+  // Missing hospital name returns needs_user cleanly
+  const needsUser = await callTool('query_healthcare_ops', { capability: 'hospital_reality_record', params: {} });
+  assert.equal(needsUser.isError, true);
+  assert.equal(needsUser.structuredContent.ok, false);
+  assert.equal(needsUser.structuredContent.status, 'needs_user');
+  assert.deepEqual(validate(outputSchema, needsUser.structuredContent), []);
+
+  // Live CMS NPPES & Medicare lookups carry CheckedAtSource provenance_class
+  const { fetchImpl } = mockUpstream({ cms: [SYNTHETIC_ROW], nppes: SYNTHETIC_NPPES });
+  const nppesEnv = await callTool(
+    'query_healthcare_ops',
+    { capability: 'nppes_provider', params: { npi: VALID_NPI } },
+    { fetchImpl },
+  );
+  assert.equal(nppesEnv.isError, undefined);
+  assert.equal(nppesEnv.structuredContent.status, 'ok');
+  assert.equal(nppesEnv.structuredContent.provenance_class, 'CheckedAtSource');
+  assert.deepEqual(validate(outputSchema, nppesEnv.structuredContent), []);
+
+  const revalEnv = await callTool(
+    'query_healthcare_ops',
+    { capability: 'medicare_revalidation', params: { npi: VALID_NPI } },
+    { fetchImpl },
+  );
+  assert.equal(revalEnv.isError, undefined);
+  assert.equal(revalEnv.structuredContent.status, 'ok');
+  assert.equal(revalEnv.structuredContent.provenance_class, 'CheckedAtSource');
+
+  // Upstream outage on hospital_reality_record degrades gracefully to partial
+  const failFetch = async () => ({ ok: false, status: 503, json: async () => ({}) });
+  const partialHosp = await callTool(
+    'query_healthcare_ops',
+    { capability: 'hospital_reality_record', params: { name: 'Emory University Hospital', state: 'GA' } },
+    { fetchImpl: failFetch },
+  );
+  assert.equal(partialHosp.isError, undefined);
+  assert.equal(partialHosp.structuredContent.ok, true);
+  assert.equal(partialHosp.structuredContent.status, 'partial');
+  assert.ok(partialHosp.structuredContent.warnings.length > 0);
+  assert.deepEqual(validate(outputSchema, partialHosp.structuredContent), []);
+
+  // HTTP 200 with JSON-RPC result.isError MUST return error/needs_user (never ok: true partial)
+  const rpcErrFetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      jsonrpc: '2.0',
+      id: 1,
+      result: { isError: true, content: [{ type: 'text', text: 'Provide a valid U.S. two-letter state code.' }] },
+    }),
+  });
+  const badStateHosp = await callTool(
+    'query_healthcare_ops',
+    { capability: 'hospital_reality_record', params: { name: 'Emory University Hospital', state: 'ZZ' } },
+    { fetchImpl: rpcErrFetch },
+  );
+  assert.equal(badStateHosp.isError, true);
+  assert.equal(badStateHosp.structuredContent.ok, false);
+  assert.equal(badStateHosp.structuredContent.status, 'needs_user');
+
+  // Happy path for hospital_reality_record
+  const okHospFetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      jsonrpc: '2.0',
+      id: 1,
+      result: { structuredContent: { matched: 1, hospitals: [{ cms_number: '110010', name: 'Emory University Hospital' }] } },
+    }),
+  });
+  const okHosp = await callTool(
+    'query_healthcare_ops',
+    { capability: 'hospital_reality_record', params: { name: 'Emory University Hospital', state: 'GA' } },
+    { fetchImpl: okHospFetch },
+  );
+  assert.equal(okHosp.isError, undefined);
+  assert.equal(okHosp.structuredContent.status, 'ok');
+  assert.equal(okHosp.structuredContent.result.matched, 1);
+  assert.deepEqual(validate(outputSchema, okHosp.structuredContent), []);
+});
+
+test('stdio --compact and HTTP ?mode=compact serve the 2-tool surface while preserving Host/Origin guards', { timeout: 20_000 }, async () => {
+  const child = spawn(process.execPath, [SERVER, '--compact'], { stdio: ['pipe', 'pipe', 'pipe'] });
+  let stderr = '';
+  child.stderr.on('data', (chunk) => (stderr += chunk));
+  const lines = readline.createInterface({ input: child.stdout });
+  const listPromise = new Promise((resolve, reject) => {
+    lines.once('line', (line) => {
+      child.stdin.end();
+      resolve(JSON.parse(line));
+    });
+    child.on('error', reject);
+  });
+  child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' })}\n`);
+  const stdioList = await listPromise;
+  await new Promise((resolve) => child.on('exit', resolve));
+  assert.equal(stderr, '');
+  assert.deepEqual(
+    stdioList.result.tools.map((tool) => tool.name),
+    ['discover_healthcare_capabilities', 'query_healthcare_ops'],
+  );
+
+  const server = createHttpServer();
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  try {
+    const compactHealth = await sendHttp(port, { method: 'GET', path: '/healthz?mode=compact' });
+    assert.deepEqual([compactHealth.status, compactHealth.body.tools, compactHealth.body.totalTools, compactHealth.body.mode], [200, 2, 14, 'compact']);
+
+    const compactList = await sendHttp(port, {
+      path: '/mcp?mode=compact',
+      body: { jsonrpc: '2.0', id: 5, method: 'tools/list', params: {} },
+    });
+    assert.equal(compactList.status, 200);
+    assert.deepEqual(
+      compactList.body.result.tools.map((tool) => tool.name),
+      ['discover_healthcare_capabilities', 'query_healthcare_ops'],
+    );
+
+    const hostileCompact = await sendHttp(port, {
+      path: '/mcp?mode=compact',
+      headers: { Origin: 'https://evil.example' },
+      body: { jsonrpc: '2.0', id: 6, method: 'tools/list', params: {} },
+    });
+    assert.equal(hostileCompact.status, 403);
+  } finally {
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});

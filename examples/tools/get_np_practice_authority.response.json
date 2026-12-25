@@ -1,0 +1,217 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"code\":\"NY\",\"name\":\"New York\",\"nlcStatus\":\"Non-compact\",\"imlcMember\":false,\"imlcStatus\":\"not_member\",\"npPracticeAuthority\":\"full\",\"tierDefinitions\":{\"full\":\"The rule lets nurse practitioners evaluate, diagnose, order and interpret tests, and start and manage treatment, including prescribing, under the board of nursing alone. Some of these states ask for a transition period first.\",\"reduced\":\"The rule limits at least one part of practice, for example through a career long collaborative agreement with another provider.\",\"restricted\":\"The rule restricts at least one part of practice and calls for career long supervision, delegation or team management by another provider.\",\"basis\":\"These names and categories come from the American Association of Nurse Practitioners (AANP). They are not terms of state law. Rōvn assigned each label from the state rule it cites, so a label here can differ from the AANP label for the same state.\",\"aanp_url\":\"https://www.aanp.org/advocacy/state/state-practice-environment\"},\"npTransitionToPracticeHours\":3600,\"npTransitionNote\":\"NPs with 3,600 hours or less must work under a written practice agreement and written protocols with a collaborating physician. The exemption is time limited: the text seen is marked effective until July 1, 2030.\",\"npCpaStatute\":\"N.Y. Educ. Law 6902: an NP with more than 3,600 practice hours is exempt from the collaboration, written practice agreement and written protocol requirements; text marked effective until July 1, 2030\",\"npSourceUrl\":\"https://www.nysenate.gov/legislation/laws/EDN/6902\",\"npReviewStatus\":\"one_reader\",\"reviewNote\":\"The rule behind this tier was found in official text, in one reading only. Read npTransitionNote for any open point.\",\"renewalSnapshot\":{\"MD\":{\"cycle_months\":24,\"ce_period_months\":null,\"required_hours\":null,\"ce_basis\":\"unverified\",\"ce_broker_mandated\":false,\"estimated_fee_usd\":600,\"provenance_note\":\"No general CME hour rule was seen, but no official text seen confirms there is none, so hours are blank. Infection control training is due every four years, DEA registrants need 3 hours on pain management, palliative care and addiction every three years, and child abuse reporter training is one time with an updated curriculum due by November 17, 2026.\",\"source_url\":\"https://www.op.nysed.gov/sites/op/files/documents/opfeechart.pdf\",\"field_status\":{\"cycle_months\":\"one_reader\",\"required_hours\":\"unverified\",\"ce_broker_mandated\":\"unverified\",\"estimated_fee_usd\":\"one_reader\"},\"null_status\":{\"ce_period_months\":\"unverified\",\"required_hours\":\"unverified\"}},\"DO\":{\"cycle_months\":24,\"ce_period_months\":null,\"required_hours\":null,\"ce_basis\":\"unverified\",\"ce_broker_mandated\":false,\"estimated_fee_usd\":600,\"provenance_note\":\"The state fee chart covers the profession of Medicine and does not name DOs separately; no general CME hour rule was seen, but no official text seen confirms there is none, so hours are blank. Infection control training is due every four years, and DEA registrants need 3 hours of prescriber education every three years.\",\"source_url\":\"https://www.op.nysed.gov/sites/op/files/documents/opfeechart.pdf\",\"field_status\":{\"cycle_months\":\"one_reader\",\"required_hours\":\"unverified\",\"ce_broker_mandated\":\"unverified\",\"estimated_fee_usd\":\"one_reader\"},\"null_status\":{\"ce_period_months\":\"unverified\",\"required_hours\":\"unverified\"}},\"NP\":{\"cycle_months\":36,\"ce_period_months\":null,\"required_hours\":null,\"ce_basis\":\"unverified\",\"ce_broker_mandated\":false,\"estimated_fee_usd\":35,\"provenance_note\":\"The fee is $35 for each NP certificate, and the $73 RN registration fee is separate; both renew every three years. Hours are blank because no general hour rule was seen and no official text seen confirms there is none; infection control training is due every four years, and DEA registrants need 3 hours of prescriber education every three years.\",\"source_url\":\"https://www.op.nysed.gov/about/fees\",\"field_status\":{\"cycle_months\":\"two_readers\",\"required_hours\":\"unverified\",\"ce_broker_mandated\":\"unverified\",\"estimated_fee_usd\":\"two_readers\"},\"null_status\":{\"ce_period_months\":\"unverified\",\"required_hours\":\"unverified\"}},\"PA\":{\"cycle_months\":36,\"ce_period_months\":null,\"required_hours\":null,\"ce_basis\":\"unverified\",\"ce_broker_mandated\":false,\"estimated_fee_usd\":45,\"provenance_note\":\"Education Law Article 131-B, section 6541, sets three-year renewal periods and a $45 fee. Hours are blank because the statute refers to continuing education set by the health commissioner and no hour count was seen; infection control training is due every four years.\",\"source_url\":\"https://www.op.nysed.gov/professions/physician-assistants/laws-rules-regulations/article-131b\",\"field_status\":{\"cycle_months\":\"two_readers\",\"required_hours\":\"unverified\",\"ce_broker_mandated\":\"unverified\",\"estimated_fee_usd\":\"two_readers\"},\"null_status\":{\"ce_period_months\":\"unverified\",\"required_hours\":\"unverified\"}},\"RN\":{\"cycle_months\":36,\"ce_period_months\":null,\"required_hours\":null,\"ce_basis\":\"unverified\",\"ce_broker_mandated\":false,\"estimated_fee_usd\":73,\"provenance_note\":\"Infection control training is due every four years, and child abuse reporter training is one time with an updated curriculum due by November 17, 2026 for mandated reporters. Hours are blank because no general contact hour rule was seen and no official text seen confirms there is none.\",\"source_url\":\"https://www.op.nysed.gov/professions/registered-professional-nursing/frequently-asked-questions\",\"field_status\":{\"cycle_months\":\"two_readers\",\"required_hours\":\"unverified\",\"ce_broker_mandated\":\"unverified\",\"estimated_fee_usd\":\"two_readers\"},\"null_status\":{\"ce_period_months\":\"unverified\",\"required_hours\":\"unverified\"}},\"CRNA\":{\"cycle_months\":36,\"ce_period_months\":null,\"required_hours\":null,\"ce_basis\":\"unverified\",\"ce_broker_mandated\":false,\"estimated_fee_usd\":73,\"provenance_note\":\"New York issues no separate CRNA license on the text seen, so the period and fee are those of the RN registration; Department of Health rules (10 NYCRR 405.13 and 755.4) govern CRNA practice. Hours are blank because no general hour rule was seen and no official text seen confirms there is none.\",\"source_url\":\"https://www.op.nysed.gov/professions/registered-professional-nursing/frequently-asked-questions\",\"field_status\":{\"cycle_months\":\"one_reader\",\"required_hours\":\"unverified\",\"ce_broker_mandated\":\"unverified\",\"estimated_fee_usd\":\"one_reader\"},\"null_status\":{\"ce_period_months\":\"unverified\",\"required_hours\":\"unverified\"}}},\"renewalReview\":{\"two_readers\":6,\"one_reader\":6,\"unverified\":12,\"note\":\"12 of 24 renewal values here are unverified: no official text was matched to them in the last review. Confirm those with the board before relying on them.\"},\"guideUrls\":{\"buyer_hub\":\"https://rovn.to/new-york/hiring-and-credentialing\",\"cna_registry\":\"https://rovn.to/new-york/cna-registry\",\"rn_verification\":\"https://rovn.to/new-york/rn-license-verification\",\"physician_and_app\":\"https://rovn.to/new-york/physician-and-app-licensing\"},\"sources\":[{\"title\":\"New York nurse practitioner practice rule\",\"url\":\"https://www.nysenate.gov/legislation/laws/EDN/6902\",\"type\":\"state\",\"link_status\":\"indexed_official\"},{\"title\":\"New York board of nursing\",\"url\":\"https://www.op.nysed.gov/professions/registered-professional-nursing\",\"type\":\"state\",\"link_status\":\"unconfirmed\"},{\"title\":\"New York MD and DO renewal reference\",\"url\":\"https://www.op.nysed.gov/sites/op/files/documents/opfeechart.pdf\",\"type\":\"state\",\"link_status\":\"indexed_official\"},{\"title\":\"New York NP renewal reference\",\"url\":\"https://www.op.nysed.gov/about/fees\",\"type\":\"state\",\"link_status\":\"indexed_official\"},{\"title\":\"New York PA renewal reference\",\"url\":\"https://www.op.nysed.gov/professions/physician-assistants/laws-rules-regulations/article-131b\",\"type\":\"state\",\"link_status\":\"indexed_official\"},{\"title\":\"New York RN and CRNA renewal reference\",\"url\":\"https://www.op.nysed.gov/professions/registered-professional-nursing/frequently-asked-questions\",\"type\":\"state\",\"link_status\":\"indexed_official\"}],\"citation\":{\"publisher\":\"Rōvn\",\"title\":\"New York nurse practitioner practice authority\",\"url\":\"https://rovn.to/new-york/physician-and-app-licensing\",\"dataset_url\":\"https://github.com/Rovnorg/us-healthcare-licensing-directory\",\"reviewed_on\":\"2026-12-25\",\"cite_as\":\"New York nurse practitioner practice authority, compiled by Rōvn (https://rovn.to/new-york/physician-and-app-licensing), reviewed 2026-12-25, tier rests on one reading; official authority: New York nurse practitioner practice rule (https://www.nysenate.gov/legislation/laws/EDN/6902).\"},\"disclaimer\":\"Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.\",\"status_legend\":{\"unverified\":\"No value was confirmed in this review. Ask the official authority.\"}}"
+      }
+    ],
+    "structuredContent": {
+      "code": "NY",
+      "name": "New York",
+      "nlcStatus": "Non-compact",
+      "imlcMember": false,
+      "imlcStatus": "not_member",
+      "npPracticeAuthority": "full",
+      "tierDefinitions": {
+        "full": "The rule lets nurse practitioners evaluate, diagnose, order and interpret tests, and start and manage treatment, including prescribing, under the board of nursing alone. Some of these states ask for a transition period first.",
+        "reduced": "The rule limits at least one part of practice, for example through a career long collaborative agreement with another provider.",
+        "restricted": "The rule restricts at least one part of practice and calls for career long supervision, delegation or team management by another provider.",
+        "basis": "These names and categories come from the American Association of Nurse Practitioners (AANP). They are not terms of state law. Rōvn assigned each label from the state rule it cites, so a label here can differ from the AANP label for the same state.",
+        "aanp_url": "https://www.aanp.org/advocacy/state/state-practice-environment"
+      },
+      "npTransitionToPracticeHours": 3600,
+      "npTransitionNote": "NPs with 3,600 hours or less must work under a written practice agreement and written protocols with a collaborating physician. The exemption is time limited: the text seen is marked effective until July 1, 2030.",
+      "npCpaStatute": "N.Y. Educ. Law 6902: an NP with more than 3,600 practice hours is exempt from the collaboration, written practice agreement and written protocol requirements; text marked effective until July 1, 2030",
+      "npSourceUrl": "https://www.nysenate.gov/legislation/laws/EDN/6902",
+      "npReviewStatus": "one_reader",
+      "reviewNote": "The rule behind this tier was found in official text, in one reading only. Read npTransitionNote for any open point.",
+      "renewalSnapshot": {
+        "MD": {
+          "cycle_months": 24,
+          "ce_period_months": null,
+          "required_hours": null,
+          "ce_basis": "unverified",
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 600,
+          "provenance_note": "No general CME hour rule was seen, but no official text seen confirms there is none, so hours are blank. Infection control training is due every four years, DEA registrants need 3 hours on pain management, palliative care and addiction every three years, and child abuse reporter training is one time with an updated curriculum due by November 17, 2026.",
+          "source_url": "https://www.op.nysed.gov/sites/op/files/documents/opfeechart.pdf",
+          "field_status": {
+            "cycle_months": "one_reader",
+            "required_hours": "unverified",
+            "ce_broker_mandated": "unverified",
+            "estimated_fee_usd": "one_reader"
+          },
+          "null_status": {
+            "ce_period_months": "unverified",
+            "required_hours": "unverified"
+          }
+        },
+        "DO": {
+          "cycle_months": 24,
+          "ce_period_months": null,
+          "required_hours": null,
+          "ce_basis": "unverified",
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 600,
+          "provenance_note": "The state fee chart covers the profession of Medicine and does not name DOs separately; no general CME hour rule was seen, but no official text seen confirms there is none, so hours are blank. Infection control training is due every four years, and DEA registrants need 3 hours of prescriber education every three years.",
+          "source_url": "https://www.op.nysed.gov/sites/op/files/documents/opfeechart.pdf",
+          "field_status": {
+            "cycle_months": "one_reader",
+            "required_hours": "unverified",
+            "ce_broker_mandated": "unverified",
+            "estimated_fee_usd": "one_reader"
+          },
+          "null_status": {
+            "ce_period_months": "unverified",
+            "required_hours": "unverified"
+          }
+        },
+        "NP": {
+          "cycle_months": 36,
+          "ce_period_months": null,
+          "required_hours": null,
+          "ce_basis": "unverified",
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 35,
+          "provenance_note": "The fee is $35 for each NP certificate, and the $73 RN registration fee is separate; both renew every three years. Hours are blank because no general hour rule was seen and no official text seen confirms there is none; infection control training is due every four years, and DEA registrants need 3 hours of prescriber education every three years.",
+          "source_url": "https://www.op.nysed.gov/about/fees",
+          "field_status": {
+            "cycle_months": "two_readers",
+            "required_hours": "unverified",
+            "ce_broker_mandated": "unverified",
+            "estimated_fee_usd": "two_readers"
+          },
+          "null_status": {
+            "ce_period_months": "unverified",
+            "required_hours": "unverified"
+          }
+        },
+        "PA": {
+          "cycle_months": 36,
+          "ce_period_months": null,
+          "required_hours": null,
+          "ce_basis": "unverified",
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 45,
+          "provenance_note": "Education Law Article 131-B, section 6541, sets three-year renewal periods and a $45 fee. Hours are blank because the statute refers to continuing education set by the health commissioner and no hour count was seen; infection control training is due every four years.",
+          "source_url": "https://www.op.nysed.gov/professions/physician-assistants/laws-rules-regulations/article-131b",
+          "field_status": {
+            "cycle_months": "two_readers",
+            "required_hours": "unverified",
+            "ce_broker_mandated": "unverified",
+            "estimated_fee_usd": "two_readers"
+          },
+          "null_status": {
+            "ce_period_months": "unverified",
+            "required_hours": "unverified"
+          }
+        },
+        "RN": {
+          "cycle_months": 36,
+          "ce_period_months": null,
+          "required_hours": null,
+          "ce_basis": "unverified",
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 73,
+          "provenance_note": "Infection control training is due every four years, and child abuse reporter training is one time with an updated curriculum due by November 17, 2026 for mandated reporters. Hours are blank because no general contact hour rule was seen and no official text seen confirms there is none.",
+          "source_url": "https://www.op.nysed.gov/professions/registered-professional-nursing/frequently-asked-questions",
+          "field_status": {
+            "cycle_months": "two_readers",
+            "required_hours": "unverified",
+            "ce_broker_mandated": "unverified",
+            "estimated_fee_usd": "two_readers"
+          },
+          "null_status": {
+            "ce_period_months": "unverified",
+            "required_hours": "unverified"
+          }
+        },
+        "CRNA": {
+          "cycle_months": 36,
+          "ce_period_months": null,
+          "required_hours": null,
+          "ce_basis": "unverified",
+          "ce_broker_mandated": false,
+          "estimated_fee_usd": 73,
+          "provenance_note": "New York issues no separate CRNA license on the text seen, so the period and fee are those of the RN registration; Department of Health rules (10 NYCRR 405.13 and 755.4) govern CRNA practice. Hours are blank because no general hour rule was seen and no official text seen confirms there is none.",
+          "source_url": "https://www.op.nysed.gov/professions/registered-professional-nursing/frequently-asked-questions",
+          "field_status": {
+            "cycle_months": "one_reader",
+            "required_hours": "unverified",
+            "ce_broker_mandated": "unverified",
+            "estimated_fee_usd": "one_reader"
+          },
+          "null_status": {
+            "ce_period_months": "unverified",
+            "required_hours": "unverified"
+          }
+        }
+      },
+      "renewalReview": {
+        "two_readers": 6,
+        "one_reader": 6,
+        "unverified": 12,
+        "note": "12 of 24 renewal values here are unverified: no official text was matched to them in the last review. Confirm those with the board before relying on them."
+      },
+      "guideUrls": {
+        "buyer_hub": "https://rovn.to/new-york/hiring-and-credentialing",
+        "cna_registry": "https://rovn.to/new-york/cna-registry",
+        "rn_verification": "https://rovn.to/new-york/rn-license-verification",
+        "physician_and_app": "https://rovn.to/new-york/physician-and-app-licensing"
+      },
+      "sources": [
+        {
+          "title": "New York nurse practitioner practice rule",
+          "url": "https://www.nysenate.gov/legislation/laws/EDN/6902",
+          "type": "state",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "New York board of nursing",
+          "url": "https://www.op.nysed.gov/professions/registered-professional-nursing",
+          "type": "state",
+          "link_status": "unconfirmed"
+        },
+        {
+          "title": "New York MD and DO renewal reference",
+          "url": "https://www.op.nysed.gov/sites/op/files/documents/opfeechart.pdf",
+          "type": "state",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "New York NP renewal reference",
+          "url": "https://www.op.nysed.gov/about/fees",
+          "type": "state",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "New York PA renewal reference",
+          "url": "https://www.op.nysed.gov/professions/physician-assistants/laws-rules-regulations/article-131b",
+          "type": "state",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "New York RN and CRNA renewal reference",
+          "url": "https://www.op.nysed.gov/professions/registered-professional-nursing/frequently-asked-questions",
+          "type": "state",
+          "link_status": "indexed_official"
+        }
+      ],
+      "citation": {
+        "publisher": "Rōvn",
+        "title": "New York nurse practitioner practice authority",
+        "url": "https://rovn.to/new-york/physician-and-app-licensing",
+        "dataset_url": "https://github.com/Rovnorg/us-healthcare-licensing-directory",
+        "reviewed_on": "2026-12-25",
+        "cite_as": "New York nurse practitioner practice authority, compiled by Rōvn (https://rovn.to/new-york/physician-and-app-licensing), reviewed 2026-12-25, tier rests on one reading; official authority: New York nurse practitioner practice rule (https://www.nysenate.gov/legislation/laws/EDN/6902)."
+      },
+      "disclaimer": "Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.",
+      "status_legend": {
+        "unverified": "No value was confirmed in this review. Ask the official authority."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"found\":true,\"lookupStatus\":\"found\",\"npi\":\"0000000006\",\"entityType\":\"Individual (NPI-1)\",\"legalName\":\"SYNTHETIC PERSON\",\"otherNames\":[\"SYNTHETIC FORMER\"],\"specialty\":\"Family Medicine\",\"state\":\"TX\",\"status\":\"A\",\"checkedAt\":\"2026-12-25T12:00:00.000Z\",\"stateMedicaidNote\":{\"label\":\"Texas HHSC OIG Exclusion Database\",\"url\":\"https://oig.hhs.texas.gov/exclusions\"},\"sources\":[{\"title\":\"CMS NPPES NPI Registry API\",\"url\":\"https://npiregistry.cms.hhs.gov/api-page\",\"type\":\"federal\",\"link_status\":\"indexed_official\"}],\"citation\":{\"publisher\":\"Centers for Medicare & Medicaid Services (CMS)\",\"title\":\"NPPES provider record by NPI\",\"url\":\"https://npiregistry.cms.hhs.gov/api-page\",\"retrieved_at\":\"2026-12-25T12:00:00.000Z\",\"cite_as\":\"NPPES provider record by NPI, CMS (https://npiregistry.cms.hhs.gov/api-page), retrieved 2026-12-25 with the Rōvn healthcare operations MCP (https://rovn.to).\"},\"disclaimer\":\"Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.\",\"status_legend\":{}}"
+      }
+    ],
+    "structuredContent": {
+      "found": true,
+      "lookupStatus": "found",
+      "npi": "0000000006",
+      "entityType": "Individual (NPI-1)",
+      "legalName": "SYNTHETIC PERSON",
+      "otherNames": [
+        "SYNTHETIC FORMER"
+      ],
+      "specialty": "Family Medicine",
+      "state": "TX",
+      "status": "A",
+      "checkedAt": "2026-12-25T12:00:00.000Z",
+      "stateMedicaidNote": {
+        "label": "Texas HHSC OIG Exclusion Database",
+        "url": "https://oig.hhs.texas.gov/exclusions"
+      },
+      "sources": [
+        {
+          "title": "CMS NPPES NPI Registry API",
+          "url": "https://npiregistry.cms.hhs.gov/api-page",
+          "type": "federal",
+          "link_status": "indexed_official"
+        }
+      ],
+      "citation": {
+        "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+        "title": "NPPES provider record by NPI",
+        "url": "https://npiregistry.cms.hhs.gov/api-page",
+        "retrieved_at": "2026-12-25T12:00:00.000Z",
+        "cite_as": "NPPES provider record by NPI, CMS (https://npiregistry.cms.hhs.gov/api-page), retrieved 2026-12-25 with the Rōvn healthcare operations MCP (https://rovn.to)."
+      },
+      "disclaimer": "Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.",
+      "status_legend": {}
+    }
+  }
+}

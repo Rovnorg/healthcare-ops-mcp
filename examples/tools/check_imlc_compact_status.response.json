@@ -1,0 +1,146 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"home_state\":{\"code\":\"HI\",\"name\":\"Hawaii\",\"imlc_status\":\"member_issuing_not_spl\",\"can_be_state_of_principal_license\":false,\"issues_compact_licenses\":true,\"note\":\"Issues compact licenses but cannot serve as the State of Principal License.\"},\"target_state\":{\"code\":\"TX\",\"name\":\"Texas\",\"imlc_status\":\"member_spl_and_issuing\",\"can_be_state_of_principal_license\":true,\"issues_compact_licenses\":true,\"note\":null,\"null_status\":{\"note\":\"not_recorded\"}},\"pathway\":\"home_state_cannot_be_spl\",\"what_the_compact_allows\":\"As of the 2026-12-25 review, Hawaii issues compact licenses to physicians from other states but cannot serve as the State of Principal License. The route is open only if another full member state qualifies as the State of Principal License, for example because at least 25 percent of practice occurs there or the employer is located there. Texas issues licenses through the compact, so a physician with a Letter of Qualification can request a separate license from Texas by the expedited route.\",\"what_to_confirm\":[\"Confirm the current status of each state with the commission (https://imlcc.com/). Go live dates move.\",\"Confirm that the physician holds a full, unrestricted license in the State of Principal License, and which test makes it the principal state.\",\"Confirm eligibility with the commission or the medical board. The compact has eligibility rules this tool does not cover.\",\"Before any patient care in Texas, confirm the license number and status with the medical board there.\",\"Handle controlled substance registration, DEA registration, payer enrollment and privileging separately.\"],\"how_the_compact_works\":[\"There is no multistate medical license. Each state the physician selects issues its own separate, full and unrestricted license, and the commission issues none.\",\"The State of Principal License issues a Letter of Qualification. It can be used for 365 days to request licenses in member states.\",\"Each license runs on the term, renewal and continuing education rules of the state that issued it.\",\"A license in one state gives no right to practice in another.\",\"The commission tells physicians to keep State of Principal License status at all times to stay active in the compact. It can be moved to another state.\"],\"state_of_principal_license_tests\":[\"Required: a full, unrestricted medical license in that state.\",\"And one of these: it is the primary residence, at least 25 percent of practice occurs there, or the employer is located there.\",\"If none of the three applies: the state of residence for federal income tax.\"],\"issue_only_states\":[\"HI\",\"VT\"],\"states_still_implementing\":[{\"code\":\"AK\",\"name\":\"Alaska\",\"note\":\"Enacted June 2026 (HB 110). The State Medical Board says it may not be live until early 2027.\"},{\"code\":\"NM\",\"name\":\"New Mexico\",\"note\":\"Enacted February 2026 (SB 1). The commission announced a live date of January 1, 2027.\"},{\"code\":\"RI\",\"name\":\"Rhode Island\",\"note\":\"Enacted 2022. Implementation is still in process and no compact licenses are issued yet.\"}],\"states_not_members\":[\"CA\",\"MA\",\"NY\",\"OR\",\"SC\",\"VA\"],\"jurisdictions_issuing\":42,\"sources\":[{\"title\":\"Interstate Medical Licensure Compact Commission\",\"url\":\"https://imlcc.com/\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"Interstate Medical Licensure Compact Commission: map of member states, July 8, 2026\",\"url\":\"https://imlcc.com/wp-content/uploads/2026/07/Map-Handout-7-08-2026.pdf\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"Interstate Medical Licensure Compact Commission: compact law\",\"url\":\"https://imlcc.com/wp-content/uploads/2021/02/IMLC-Compact-Law.pdf\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"Interstate Medical Licensure Compact Commission: questions and answers\",\"url\":\"https://imlcc.com/faqs/\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"Interstate Medical Licensure Compact Commission: information for physicians\",\"url\":\"https://imlcc.com/information-for-physicians/\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"Interstate Medical Licensure Compact Commission: Rule Chapter 5, expedited licensure\",\"url\":\"https://imlcc.com/wp-content/uploads/2023/11/IMLCC-Rule-Chapter-5-Expedited-Licensure-Amended-November-14-2023-FINAL.pdf\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"Hawaii medical board\",\"url\":\"https://cca.hawaii.gov/pvl/boards/medical/\",\"type\":\"state\",\"link_status\":\"unconfirmed\"},{\"title\":\"Texas medical board\",\"url\":\"https://www.tmb.texas.gov/index.php/\",\"type\":\"state\",\"link_status\":\"indexed_official\"}],\"citation\":{\"publisher\":\"Rōvn\",\"title\":\"Interstate Medical Licensure Compact status, Hawaii and Texas\",\"url\":\"https://rovn.to/compacts/imlc\",\"dataset_url\":\"https://github.com/Rovnorg/healthcare-ops-mcp\",\"reviewed_on\":\"2026-12-25\",\"cite_as\":\"Interstate Medical Licensure Compact status, Hawaii and Texas, compiled by Rōvn (https://rovn.to/compacts/imlc), reviewed 2026-12-25; official authority: Interstate Medical Licensure Compact Commission (https://imlcc.com/).\"},\"disclaimer\":\"Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.\",\"status_legend\":{\"not_recorded\":\"The dataset holds no value. That does not mean no value exists.\"}}"
+      }
+    ],
+    "structuredContent": {
+      "home_state": {
+        "code": "HI",
+        "name": "Hawaii",
+        "imlc_status": "member_issuing_not_spl",
+        "can_be_state_of_principal_license": false,
+        "issues_compact_licenses": true,
+        "note": "Issues compact licenses but cannot serve as the State of Principal License."
+      },
+      "target_state": {
+        "code": "TX",
+        "name": "Texas",
+        "imlc_status": "member_spl_and_issuing",
+        "can_be_state_of_principal_license": true,
+        "issues_compact_licenses": true,
+        "note": null,
+        "null_status": {
+          "note": "not_recorded"
+        }
+      },
+      "pathway": "home_state_cannot_be_spl",
+      "what_the_compact_allows": "As of the 2026-12-25 review, Hawaii issues compact licenses to physicians from other states but cannot serve as the State of Principal License. The route is open only if another full member state qualifies as the State of Principal License, for example because at least 25 percent of practice occurs there or the employer is located there. Texas issues licenses through the compact, so a physician with a Letter of Qualification can request a separate license from Texas by the expedited route.",
+      "what_to_confirm": [
+        "Confirm the current status of each state with the commission (https://imlcc.com/). Go live dates move.",
+        "Confirm that the physician holds a full, unrestricted license in the State of Principal License, and which test makes it the principal state.",
+        "Confirm eligibility with the commission or the medical board. The compact has eligibility rules this tool does not cover.",
+        "Before any patient care in Texas, confirm the license number and status with the medical board there.",
+        "Handle controlled substance registration, DEA registration, payer enrollment and privileging separately."
+      ],
+      "how_the_compact_works": [
+        "There is no multistate medical license. Each state the physician selects issues its own separate, full and unrestricted license, and the commission issues none.",
+        "The State of Principal License issues a Letter of Qualification. It can be used for 365 days to request licenses in member states.",
+        "Each license runs on the term, renewal and continuing education rules of the state that issued it.",
+        "A license in one state gives no right to practice in another.",
+        "The commission tells physicians to keep State of Principal License status at all times to stay active in the compact. It can be moved to another state."
+      ],
+      "state_of_principal_license_tests": [
+        "Required: a full, unrestricted medical license in that state.",
+        "And one of these: it is the primary residence, at least 25 percent of practice occurs there, or the employer is located there.",
+        "If none of the three applies: the state of residence for federal income tax."
+      ],
+      "issue_only_states": [
+        "HI",
+        "VT"
+      ],
+      "states_still_implementing": [
+        {
+          "code": "AK",
+          "name": "Alaska",
+          "note": "Enacted June 2026 (HB 110). The State Medical Board says it may not be live until early 2027."
+        },
+        {
+          "code": "NM",
+          "name": "New Mexico",
+          "note": "Enacted February 2026 (SB 1). The commission announced a live date of January 1, 2027."
+        },
+        {
+          "code": "RI",
+          "name": "Rhode Island",
+          "note": "Enacted 2022. Implementation is still in process and no compact licenses are issued yet."
+        }
+      ],
+      "states_not_members": [
+        "CA",
+        "MA",
+        "NY",
+        "OR",
+        "SC",
+        "VA"
+      ],
+      "jurisdictions_issuing": 42,
+      "sources": [
+        {
+          "title": "Interstate Medical Licensure Compact Commission",
+          "url": "https://imlcc.com/",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Interstate Medical Licensure Compact Commission: map of member states, July 8, 2026",
+          "url": "https://imlcc.com/wp-content/uploads/2026/07/Map-Handout-7-08-2026.pdf",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Interstate Medical Licensure Compact Commission: compact law",
+          "url": "https://imlcc.com/wp-content/uploads/2021/02/IMLC-Compact-Law.pdf",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Interstate Medical Licensure Compact Commission: questions and answers",
+          "url": "https://imlcc.com/faqs/",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Interstate Medical Licensure Compact Commission: information for physicians",
+          "url": "https://imlcc.com/information-for-physicians/",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Interstate Medical Licensure Compact Commission: Rule Chapter 5, expedited licensure",
+          "url": "https://imlcc.com/wp-content/uploads/2023/11/IMLCC-Rule-Chapter-5-Expedited-Licensure-Amended-November-14-2023-FINAL.pdf",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Hawaii medical board",
+          "url": "https://cca.hawaii.gov/pvl/boards/medical/",
+          "type": "state",
+          "link_status": "unconfirmed"
+        },
+        {
+          "title": "Texas medical board",
+          "url": "https://www.tmb.texas.gov/index.php/",
+          "type": "state",
+          "link_status": "indexed_official"
+        }
+      ],
+      "citation": {
+        "publisher": "Rōvn",
+        "title": "Interstate Medical Licensure Compact status, Hawaii and Texas",
+        "url": "https://rovn.to/compacts/imlc",
+        "dataset_url": "https://github.com/Rovnorg/healthcare-ops-mcp",
+        "reviewed_on": "2026-12-25",
+        "cite_as": "Interstate Medical Licensure Compact status, Hawaii and Texas, compiled by Rōvn (https://rovn.to/compacts/imlc), reviewed 2026-12-25; official authority: Interstate Medical Licensure Compact Commission (https://imlcc.com/)."
+      },
+      "disclaimer": "Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.",
+      "status_legend": {
+        "not_recorded": "The dataset holds no value. That does not mean no value exists."
+      }
+    }
+  }
+}

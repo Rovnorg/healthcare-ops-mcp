@@ -1,0 +1,2 @@
+# Keep these files byte for byte, so the hashes in SOURCES.json hold on every platform.
+* -text

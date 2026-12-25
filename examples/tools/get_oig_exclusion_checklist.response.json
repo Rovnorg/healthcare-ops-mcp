@@ -1,0 +1,79 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"federalSources\":[{\"source\":\"HHS OIG LEIE\",\"url\":\"https://exclusions.oig.hhs.gov/\",\"cadence\":\"Before hire, then monthly, for employees, contractors, ordering or referring clinicians and vendors. No federal rule sets a frequency. OIG updates the list monthly and says monthly screening best limits overpayment and penalty risk.\"},{\"source\":\"SAM.gov Exclusions\",\"url\":\"https://sam.gov/\",\"cadence\":\"Before hire, then monthly, for federal procurement and nonprocurement debarments.\"}],\"matchingDiscipline\":[\"Screen the exact legal name and every prior, maiden or alternate name, including the other names in NPPES.\",\"Confirm a possible match in the OIG online search with the SSN or EIN. The downloadable OIG file holds neither, so it cannot confirm a match. Never send an SSN to this tool.\",\"Keep a dated record of each search and of how each possible match was resolved.\"],\"state\":{\"code\":\"TX\",\"name\":\"Texas\"},\"stateMedicaidNote\":\"Check the Texas HHSC OIG exclusion list monthly alongside the HHS OIG LEIE and SAM.gov.\",\"stateMedicaidNoteStatus\":\"reviewed\",\"sources\":[{\"title\":\"HHS OIG List of Excluded Individuals and Entities\",\"url\":\"https://oig.hhs.gov/exclusions/\",\"type\":\"federal\",\"link_status\":\"indexed_official\"},{\"title\":\"HHS OIG LEIE quick tips and instructions\",\"url\":\"https://oig.hhs.gov/exclusions/leie-quick-tips-instructions/\",\"type\":\"federal\",\"link_status\":\"indexed_official\"},{\"title\":\"HHS OIG Special Advisory Bulletin on exclusion, 2013\",\"url\":\"https://oig.hhs.gov/exclusions/special-advisory-bulletin-and-other-guidance/the-effect-of-exclusion-from-participation-in-federal-health-care-programs/\",\"type\":\"federal\",\"link_status\":\"indexed_official\"},{\"title\":\"SAM.gov exclusions\",\"url\":\"https://sam.gov/\",\"type\":\"federal\",\"link_status\":\"unconfirmed\"},{\"title\":\"Texas HHSC OIG Exclusion Database\",\"url\":\"https://oig.hhs.texas.gov/exclusions\",\"type\":\"state\",\"link_status\":\"indexed_official\"}],\"citation\":{\"publisher\":\"Rōvn\",\"title\":\"Healthcare exclusion screening checklist\",\"url\":\"https://rovn.to/texas/hiring-and-credentialing\",\"dataset_url\":\"https://github.com/Rovnorg/healthcare-ops-mcp\",\"reviewed_on\":\"2026-12-25\",\"cite_as\":\"Healthcare exclusion screening checklist, compiled by Rōvn (https://rovn.to/texas/hiring-and-credentialing), reviewed 2026-12-25; official authority: HHS OIG List of Excluded Individuals and Entities (https://oig.hhs.gov/exclusions/).\"},\"disclaimer\":\"Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.\",\"status_legend\":{}}"
+      }
+    ],
+    "structuredContent": {
+      "federalSources": [
+        {
+          "source": "HHS OIG LEIE",
+          "url": "https://exclusions.oig.hhs.gov/",
+          "cadence": "Before hire, then monthly, for employees, contractors, ordering or referring clinicians and vendors. No federal rule sets a frequency. OIG updates the list monthly and says monthly screening best limits overpayment and penalty risk."
+        },
+        {
+          "source": "SAM.gov Exclusions",
+          "url": "https://sam.gov/",
+          "cadence": "Before hire, then monthly, for federal procurement and nonprocurement debarments."
+        }
+      ],
+      "matchingDiscipline": [
+        "Screen the exact legal name and every prior, maiden or alternate name, including the other names in NPPES.",
+        "Confirm a possible match in the OIG online search with the SSN or EIN. The downloadable OIG file holds neither, so it cannot confirm a match. Never send an SSN to this tool.",
+        "Keep a dated record of each search and of how each possible match was resolved."
+      ],
+      "state": {
+        "code": "TX",
+        "name": "Texas"
+      },
+      "stateMedicaidNote": "Check the Texas HHSC OIG exclusion list monthly alongside the HHS OIG LEIE and SAM.gov.",
+      "stateMedicaidNoteStatus": "reviewed",
+      "sources": [
+        {
+          "title": "HHS OIG List of Excluded Individuals and Entities",
+          "url": "https://oig.hhs.gov/exclusions/",
+          "type": "federal",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "HHS OIG LEIE quick tips and instructions",
+          "url": "https://oig.hhs.gov/exclusions/leie-quick-tips-instructions/",
+          "type": "federal",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "HHS OIG Special Advisory Bulletin on exclusion, 2013",
+          "url": "https://oig.hhs.gov/exclusions/special-advisory-bulletin-and-other-guidance/the-effect-of-exclusion-from-participation-in-federal-health-care-programs/",
+          "type": "federal",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "SAM.gov exclusions",
+          "url": "https://sam.gov/",
+          "type": "federal",
+          "link_status": "unconfirmed"
+        },
+        {
+          "title": "Texas HHSC OIG Exclusion Database",
+          "url": "https://oig.hhs.texas.gov/exclusions",
+          "type": "state",
+          "link_status": "indexed_official"
+        }
+      ],
+      "citation": {
+        "publisher": "Rōvn",
+        "title": "Healthcare exclusion screening checklist",
+        "url": "https://rovn.to/texas/hiring-and-credentialing",
+        "dataset_url": "https://github.com/Rovnorg/healthcare-ops-mcp",
+        "reviewed_on": "2026-12-25",
+        "cite_as": "Healthcare exclusion screening checklist, compiled by Rōvn (https://rovn.to/texas/hiring-and-credentialing), reviewed 2026-12-25; official authority: HHS OIG List of Excluded Individuals and Entities (https://oig.hhs.gov/exclusions/)."
+      },
+      "disclaimer": "Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.",
+      "status_legend": {}
+    }
+  }
+}

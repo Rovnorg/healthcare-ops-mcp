@@ -1,0 +1,112 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"homeState\":{\"code\":\"GA\",\"name\":\"Georgia\",\"nlcMember\":true,\"nlcStatus\":\"NLC Compact\"},\"workState\":{\"code\":\"MA\",\"name\":\"Massachusetts\",\"nlcMember\":false,\"nlcStatus\":\"Enacted, not implemented\"},\"multistateNlcEligible\":false,\"compactSituation\":\"work_state_enacted_not_implemented\",\"whatTheCompactAllows\":\"As of the 2026-12-25 review, Massachusetts had enacted the NLC but had not implemented it. Signed November 20, 2024. The state board says the NLC is not in effect until implementation is complete and gives May 2027 as a target. Multistate licensees may not practice there on that license yet. Check whether it has gone live since. Until the NLC is in effect there, a multistate license from Georgia does not reach Massachusetts, and the nurse needs a license issued by Massachusetts.\",\"implementedStatesCount\":40,\"enactedStatesCount\":41,\"verificationSteps\":[\"Confirm with the Massachusetts board of nursing that the nurse holds an active license issued by Massachusetts before any shift there.\",\"Confirm that Georgia is the legal primary state of residence of the nurse, and that no move is under way.\",\"Confirm current NLC status with the state board. Implementation dates move, and a target date is not a start date.\",\"Check APRN and nurse aide credentials separately. The NLC covers RN and LPN or LVN licenses only.\"],\"changeOfResidence\":{\"rule\":\"A nurse with a multistate license who changes primary state of residence to another state where the NLC is live must apply for a multistate license there within 60 days. The deadline is for applying, not for the new license being issued.\",\"clock\":\"The 60 days start when the nurse arrives in the new state intending it to be the new primary state of residence. A temporary travel assignment does not start the clock unless the nurse changes legal residence.\",\"while_pending\":\"The rules let the nurse keep using the existing multistate license while the new application is processed.\",\"missed_deadline\":\"A nurse who does not apply within 60 days is in violation of the rule and may face action by the board of nursing.\",\"move_to_state_outside_compact\":\"When a nurse moves to a state where the NLC is not live, the former state converts the multistate license to a single state license within 15 calendar days after it verifies the move.\",\"citation\":\"NLC Commission Final Rules, Sections 402(2), 403(1) and 403(3), in the text effective January 2, 2024.\",\"for_these_states\":\"If the nurse moves to Massachusetts, the conversion rule applies, because the NLC was not live there at the review. The nurse then needs a license issued by Massachusetts.\"},\"sources\":[{\"title\":\"Nurse Licensure Compact\",\"url\":\"https://www.nursecompact.com/\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"Nurse Licensure Compact: map of member states\",\"url\":\"https://www.nursecompact.com/files/NLC_Map.pdf\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"National Council of State Boards of Nursing: membership count, November 9, 2026\",\"url\":\"https://ncsbn.org/news/interstate-commission-of-nlc-administrators-elects-executive-committee-members\",\"type\":\"national_organization\",\"link_status\":\"indexed_official\"},{\"title\":\"Nurse Licensure Compact: Final Rules, 2024\",\"url\":\"https://www.nursecompact.com/files/nlc_rules_2024.pdf\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"Nurse Licensure Compact: 60 day rule questions and answers\",\"url\":\"https://nursecompact.com/files/60_day_rule_faqs.pdf\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"Nurse Licensure Compact: 60 day rule for employers\",\"url\":\"https://nursecompact.com/files/60_day_rule_nurse_employers.pdf\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"Commonwealth of Massachusetts: NLC implementation status\",\"url\":\"https://www.mass.gov/info-details/the-nurse-licensure-compact-nlc\",\"type\":\"state\",\"link_status\":\"indexed_official\"},{\"title\":\"Georgia board of nursing\",\"url\":\"https://sos.ga.gov/georgia-board-nursing\",\"type\":\"state\",\"link_status\":\"indexed_official\"},{\"title\":\"Massachusetts board of nursing\",\"url\":\"https://www.mass.gov/orgs/board-of-registration-in-nursing\",\"type\":\"state\",\"link_status\":\"indexed_official\"}],\"citation\":{\"publisher\":\"Rōvn\",\"title\":\"Nurse Licensure Compact status, Georgia and Massachusetts\",\"url\":\"https://rovn.to/compacts/nlc\",\"dataset_url\":\"https://github.com/Rovnorg/healthcare-ops-mcp\",\"reviewed_on\":\"2026-12-25\",\"cite_as\":\"Nurse Licensure Compact status, Georgia and Massachusetts, compiled by Rōvn (https://rovn.to/compacts/nlc), reviewed 2026-12-25; official authority: Nurse Licensure Compact (https://www.nursecompact.com/).\"},\"disclaimer\":\"Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.\",\"status_legend\":{}}"
+      }
+    ],
+    "structuredContent": {
+      "homeState": {
+        "code": "GA",
+        "name": "Georgia",
+        "nlcMember": true,
+        "nlcStatus": "NLC Compact"
+      },
+      "workState": {
+        "code": "MA",
+        "name": "Massachusetts",
+        "nlcMember": false,
+        "nlcStatus": "Enacted, not implemented"
+      },
+      "multistateNlcEligible": false,
+      "compactSituation": "work_state_enacted_not_implemented",
+      "whatTheCompactAllows": "As of the 2026-12-25 review, Massachusetts had enacted the NLC but had not implemented it. Signed November 20, 2024. The state board says the NLC is not in effect until implementation is complete and gives May 2027 as a target. Multistate licensees may not practice there on that license yet. Check whether it has gone live since. Until the NLC is in effect there, a multistate license from Georgia does not reach Massachusetts, and the nurse needs a license issued by Massachusetts.",
+      "implementedStatesCount": 40,
+      "enactedStatesCount": 41,
+      "verificationSteps": [
+        "Confirm with the Massachusetts board of nursing that the nurse holds an active license issued by Massachusetts before any shift there.",
+        "Confirm that Georgia is the legal primary state of residence of the nurse, and that no move is under way.",
+        "Confirm current NLC status with the state board. Implementation dates move, and a target date is not a start date.",
+        "Check APRN and nurse aide credentials separately. The NLC covers RN and LPN or LVN licenses only."
+      ],
+      "changeOfResidence": {
+        "rule": "A nurse with a multistate license who changes primary state of residence to another state where the NLC is live must apply for a multistate license there within 60 days. The deadline is for applying, not for the new license being issued.",
+        "clock": "The 60 days start when the nurse arrives in the new state intending it to be the new primary state of residence. A temporary travel assignment does not start the clock unless the nurse changes legal residence.",
+        "while_pending": "The rules let the nurse keep using the existing multistate license while the new application is processed.",
+        "missed_deadline": "A nurse who does not apply within 60 days is in violation of the rule and may face action by the board of nursing.",
+        "move_to_state_outside_compact": "When a nurse moves to a state where the NLC is not live, the former state converts the multistate license to a single state license within 15 calendar days after it verifies the move.",
+        "citation": "NLC Commission Final Rules, Sections 402(2), 403(1) and 403(3), in the text effective January 2, 2024.",
+        "for_these_states": "If the nurse moves to Massachusetts, the conversion rule applies, because the NLC was not live there at the review. The nurse then needs a license issued by Massachusetts."
+      },
+      "sources": [
+        {
+          "title": "Nurse Licensure Compact",
+          "url": "https://www.nursecompact.com/",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Nurse Licensure Compact: map of member states",
+          "url": "https://www.nursecompact.com/files/NLC_Map.pdf",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "National Council of State Boards of Nursing: membership count, November 9, 2026",
+          "url": "https://ncsbn.org/news/interstate-commission-of-nlc-administrators-elects-executive-committee-members",
+          "type": "national_organization",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Nurse Licensure Compact: Final Rules, 2024",
+          "url": "https://www.nursecompact.com/files/nlc_rules_2024.pdf",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Nurse Licensure Compact: 60 day rule questions and answers",
+          "url": "https://nursecompact.com/files/60_day_rule_faqs.pdf",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Nurse Licensure Compact: 60 day rule for employers",
+          "url": "https://nursecompact.com/files/60_day_rule_nurse_employers.pdf",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Commonwealth of Massachusetts: NLC implementation status",
+          "url": "https://www.mass.gov/info-details/the-nurse-licensure-compact-nlc",
+          "type": "state",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Georgia board of nursing",
+          "url": "https://sos.ga.gov/georgia-board-nursing",
+          "type": "state",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "Massachusetts board of nursing",
+          "url": "https://www.mass.gov/orgs/board-of-registration-in-nursing",
+          "type": "state",
+          "link_status": "indexed_official"
+        }
+      ],
+      "citation": {
+        "publisher": "Rōvn",
+        "title": "Nurse Licensure Compact status, Georgia and Massachusetts",
+        "url": "https://rovn.to/compacts/nlc",
+        "dataset_url": "https://github.com/Rovnorg/healthcare-ops-mcp",
+        "reviewed_on": "2026-12-25",
+        "cite_as": "Nurse Licensure Compact status, Georgia and Massachusetts, compiled by Rōvn (https://rovn.to/compacts/nlc), reviewed 2026-12-25; official authority: Nurse Licensure Compact (https://www.nursecompact.com/)."
+      },
+      "disclaimer": "Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.",
+      "status_legend": {}
+    }
+  }
+}

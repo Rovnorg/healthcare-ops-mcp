@@ -1,0 +1,41 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"inputs\":{\"delayed_days\":14,\"open_hires\":2,\"hours_per_week\":36,\"agency_hourly_rate_usd\":110,\"employed_loaded_hourly_rate_usd\":60,\"daily_unbilled_revenue_usd\":1000},\"derived\":{\"delayed_hours_per_hire\":72,\"agency_spread_per_hour_usd\":50,\"agency_premium_usd\":7200,\"delayed_billing_exposure_usd\":28000,\"total_estimated_impact_usd\":35200},\"defaulted_inputs\":[\"hours_per_week\"],\"note\":\"Arithmetic on the figures supplied; no rates are assumed. Not supplied, so a default was used: hours_per_week 36. An agency rate below the employed rate counts as zero premium. The total adds agency premium and delayed billing. If agency cover lets you keep billing, use the premium alone.\",\"sources\":[],\"citation\":{\"title\":\"Delayed start cost estimate\",\"url\":\"https://rovn.to\",\"calculated_at\":\"2026-12-25T12:00:00.000Z\",\"cite_as\":\"Delayed start cost estimate, calculated 2026-12-25 from the caller's figures with the Rōvn healthcare operations MCP (https://rovn.to).\"},\"status_legend\":{}}"
+      }
+    ],
+    "structuredContent": {
+      "inputs": {
+        "delayed_days": 14,
+        "open_hires": 2,
+        "hours_per_week": 36,
+        "agency_hourly_rate_usd": 110,
+        "employed_loaded_hourly_rate_usd": 60,
+        "daily_unbilled_revenue_usd": 1000
+      },
+      "derived": {
+        "delayed_hours_per_hire": 72,
+        "agency_spread_per_hour_usd": 50,
+        "agency_premium_usd": 7200,
+        "delayed_billing_exposure_usd": 28000,
+        "total_estimated_impact_usd": 35200
+      },
+      "defaulted_inputs": [
+        "hours_per_week"
+      ],
+      "note": "Arithmetic on the figures supplied; no rates are assumed. Not supplied, so a default was used: hours_per_week 36. An agency rate below the employed rate counts as zero premium. The total adds agency premium and delayed billing. If agency cover lets you keep billing, use the premium alone.",
+      "sources": [],
+      "citation": {
+        "title": "Delayed start cost estimate",
+        "url": "https://rovn.to",
+        "calculated_at": "2026-12-25T12:00:00.000Z",
+        "cite_as": "Delayed start cost estimate, calculated 2026-12-25 from the caller's figures with the Rōvn healthcare operations MCP (https://rovn.to)."
+      },
+      "status_legend": {}
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "rovn-healthcare-ops": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/healthcare-ops-mcp/src/server.mjs"]
+    }
+  }
+}

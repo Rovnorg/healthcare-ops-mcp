@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "Rōvn Healthcare Operations MCP"
+message: "To cite this server, use the details below. To cite one answer, use the cite_as sentence in the result, and link the official page behind the rule."
+type: software
+authors:
+  - name: "Rōvn, Inc."
+    website: "https://rovn.to"
+version: "1.4.0"
+abstract: "Read only Model Context Protocol server for US healthcare licensing boards and renewal rules, licensure compacts, checks for a new hire and Medicare revalidation. Answers about rules link the official pages and mark the values nobody has confirmed."
+url: "https://rovn.to"
+repository-code: "https://github.com/Rovnorg/healthcare-ops-mcp"
+license: MIT
+keywords:
+  - model-context-protocol
+  - healthcare-licensing
+  - licensure-compacts
+  - nurse-licensure-compact
+  - medicare-revalidation
+references:
+  - type: data
+    title: "US healthcare licensing directory"
+    authors:
+      - name: "Rōvn, Inc."
+        website: "https://rovn.to"
+    url: "https://github.com/Rovnorg/us-healthcare-licensing-directory"
+    license: MIT
+  - type: data
+    title: "Medicare revalidation due dates by state"
+    authors:
+      - family-names: Mboumi
+        given-names: Giles-Evan
+        affiliation: "Rōvn, Inc."
+      - name: "Rōvn Research"
+        website: "https://rovn.to"
+    url: "https://github.com/Rovnorg/cms-medicare-revalidation-us"
+    license: CC-BY-4.0

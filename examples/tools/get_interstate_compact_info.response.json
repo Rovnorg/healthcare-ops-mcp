@@ -1,0 +1,71 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"slug\":\"pa-compact\",\"code\":\"PA\",\"name\":\"PA Licensure Compact\",\"short_name\":\"PA Compact\",\"roles\":\"Physician Assistants / Physician Associates (PA)\",\"mechanism\":\"Compact privilege granted on top of an unrestricted qualifying home-state PA license\",\"status_summary\":\"30 states had joined as of December 18, 2026. No compact privileges have been issued yet. The commission projects the first in early 2027.\",\"reviewed_on\":\"2026-12-25\",\"status_detail\":{\"stage\":\"enacted_not_issuing\",\"enacted_count\":30,\"enacted_count_unit\":\"states\",\"operational_count\":0,\"operational_count_meaning\":\"States where a compact privilege can be used today.\",\"as_of\":\"2026-12-18\",\"confidence\":\"official_text_indexed\",\"note\":\"Until privileges are issued, the PA license rules of each state apply as before.\"},\"official_url\":\"https://www.pacompact.org/\",\"official_label\":\"PA Licensure Compact Commission\",\"verify_url\":\"https://www.nccpa.net/\",\"verify_label\":\"NCCPA Certification Lookup\",\"key_rule\":\"Verify whether the compact commission is actively issuing privileges in the target state before relying on a compact privilege instead of a state PA license.\",\"employer_checks\":[\"Check whether the target state accepts active PA Compact privileges or still requires direct state PA licensure.\",\"Verify active NCCPA certification alongside the state PA license.\",\"Document any state-required supervising or collaborating physician agreement, chart review cadence, and ratio cap.\"],\"source_urls\":[\"https://www.pacompact.org/\",\"https://www.pacompact.org/news/\"],\"rovn_guide_url\":\"https://rovn.to/compacts/pa-compact\",\"sources\":[{\"title\":\"PA Compact Commission\",\"url\":\"https://www.pacompact.org/\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"},{\"title\":\"PA Compact Commission\",\"url\":\"https://www.pacompact.org/news/\",\"type\":\"compact_commission\",\"link_status\":\"indexed_official\"}],\"citation\":{\"publisher\":\"Rōvn\",\"title\":\"PA Licensure Compact status\",\"url\":\"https://rovn.to/compacts/pa-compact\",\"dataset_url\":\"https://github.com/Rovnorg/healthcare-ops-mcp\",\"reviewed_on\":\"2026-12-25\",\"cite_as\":\"PA Licensure Compact status, compiled by Rōvn (https://rovn.to/compacts/pa-compact), reviewed 2026-12-25; official authority: PA Licensure Compact Commission (https://www.pacompact.org/).\"},\"disclaimer\":\"Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.\",\"status_legend\":{}}"
+      }
+    ],
+    "structuredContent": {
+      "slug": "pa-compact",
+      "code": "PA",
+      "name": "PA Licensure Compact",
+      "short_name": "PA Compact",
+      "roles": "Physician Assistants / Physician Associates (PA)",
+      "mechanism": "Compact privilege granted on top of an unrestricted qualifying home-state PA license",
+      "status_summary": "30 states had joined as of December 18, 2026. No compact privileges have been issued yet. The commission projects the first in early 2027.",
+      "reviewed_on": "2026-12-25",
+      "status_detail": {
+        "stage": "enacted_not_issuing",
+        "enacted_count": 30,
+        "enacted_count_unit": "states",
+        "operational_count": 0,
+        "operational_count_meaning": "States where a compact privilege can be used today.",
+        "as_of": "2026-12-18",
+        "confidence": "official_text_indexed",
+        "note": "Until privileges are issued, the PA license rules of each state apply as before."
+      },
+      "official_url": "https://www.pacompact.org/",
+      "official_label": "PA Licensure Compact Commission",
+      "verify_url": "https://www.nccpa.net/",
+      "verify_label": "NCCPA Certification Lookup",
+      "key_rule": "Verify whether the compact commission is actively issuing privileges in the target state before relying on a compact privilege instead of a state PA license.",
+      "employer_checks": [
+        "Check whether the target state accepts active PA Compact privileges or still requires direct state PA licensure.",
+        "Verify active NCCPA certification alongside the state PA license.",
+        "Document any state-required supervising or collaborating physician agreement, chart review cadence, and ratio cap."
+      ],
+      "source_urls": [
+        "https://www.pacompact.org/",
+        "https://www.pacompact.org/news/"
+      ],
+      "rovn_guide_url": "https://rovn.to/compacts/pa-compact",
+      "sources": [
+        {
+          "title": "PA Compact Commission",
+          "url": "https://www.pacompact.org/",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        },
+        {
+          "title": "PA Compact Commission",
+          "url": "https://www.pacompact.org/news/",
+          "type": "compact_commission",
+          "link_status": "indexed_official"
+        }
+      ],
+      "citation": {
+        "publisher": "Rōvn",
+        "title": "PA Licensure Compact status",
+        "url": "https://rovn.to/compacts/pa-compact",
+        "dataset_url": "https://github.com/Rovnorg/healthcare-ops-mcp",
+        "reviewed_on": "2026-12-25",
+        "cite_as": "PA Licensure Compact status, compiled by Rōvn (https://rovn.to/compacts/pa-compact), reviewed 2026-12-25; official authority: PA Licensure Compact Commission (https://www.pacompact.org/)."
+      },
+      "disclaimer": "Informational only. Not legal advice, and not primary source verification of any person. Confirm the current rule and the live license with the official authority. Not affiliated with CMS, HHS, OIG, NCSBN, FSMB, any compact commission or any state board.",
+      "status_legend": {}
+    }
+  }
+}
