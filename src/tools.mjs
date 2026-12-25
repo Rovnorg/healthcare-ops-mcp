@@ -265,7 +265,7 @@ async function lookupMedicareRevalidation({ npi: rawNpi }, fetchImpl) {
     howToRead: [
       'A posted date that has passed does not show that a provider is late. Most dates in the CMS list are in the past, and CMS describes that column as the previously assigned due date.',
       'CMS posts new dates in dueDate too, so a dueDate still ahead is the one now posted. CMS describes adjustedDueDate as the next due date, but left it blank on every row of the November and December 2026 editions. A blank there says nothing about this provider.',
-      'receivingReassignments counts the organizations this person reassigns Medicare benefits to or works for. reassignedToCount counts the people who reassign benefits to this organization or work for it.',
+      'receivingReassignments counts the organization enrollments that this enrollment reassigns Medicare benefits to or works for. reassignedToCount counts the individual enrollments that reassign benefits to this enrollment or work for it. Neither counts organizations or people, because one organization or person can hold several enrollments.',
       'A blank or TBD date does not show that a provider is exempt, compliant or not due. CMS says TBD means it has not set the date yet.',
       noAnswer ?? 'No row for an NPI does not show that the provider has no Medicare enrollment or nothing to do.',
       'This reads the edition CMS serves at the time of the lookup. The response does not state which edition that is.',
@@ -789,13 +789,13 @@ function getPrestartRequirements({ state, kind }) {
 
 function sumRevalidation(rows) {
   const total = (key) => rows.reduce((sum, row) => sum + row[key], 0);
-  const enrollments = total('total_medicare_enrollments');
-  const posted = total('posted_revalidation_due_dates');
+  const listed = total('rows_in_cms_list');
+  const posted = total('rows_with_posted_due_date');
   return {
-    total_medicare_enrollments: enrollments,
-    posted_revalidation_due_dates: posted,
-    tbd_or_unassigned: total('tbd_or_unassigned'),
-    posted_share_pct: roundTo((posted / enrollments) * 100, 1),
+    rows_in_cms_list: listed,
+    rows_with_posted_due_date: posted,
+    rows_blank_or_tbd: total('rows_blank_or_tbd'),
+    posted_share_of_rows_pct: roundTo((posted / listed) * 100, 1),
   };
 }
 
@@ -804,14 +804,14 @@ function getMedicareRevalidationExposure({ state }) {
   const j = all ? null : requireState(state, 'state', { allowAll: true });
   const covered = REVALIDATION_TOTALS.map((row) => row.state).sort();
   const notCovered = JURISDICTIONS_51.map((x) => x.state_abbr).filter((abbr) => !covered.includes(abbr)).sort();
-  const counts = ({ total_medicare_enrollments, posted_revalidation_due_dates, tbd_or_unassigned, posted_share_pct }) => ({
-    total_medicare_enrollments,
-    posted_revalidation_due_dates,
-    tbd_or_unassigned,
-    posted_share_pct,
+  const counts = ({ rows_in_cms_list, rows_with_posted_due_date, rows_blank_or_tbd, posted_share_of_rows_pct }) => ({
+    rows_in_cms_list,
+    rows_with_posted_due_date,
+    rows_blank_or_tbd,
+    posted_share_of_rows_pct,
   });
   const row = REVALIDATION_TOTALS.find((r) => r.state === j?.state_abbr);
-  const none = { total_medicare_enrollments: null, posted_revalidation_due_dates: null, tbd_or_unassigned: null, posted_share_pct: null };
+  const none = { rows_in_cms_list: null, rows_with_posted_due_date: null, rows_blank_or_tbd: null, posted_share_of_rows_pct: null };
   const scope = `The file covers ${covered.length} states: ${nameList(covered.map(stateName))}.`;
   const single = j && {
     code: j.state_abbr,
@@ -832,9 +832,9 @@ function getMedicareRevalidationExposure({ state }) {
     states_not_covered: notCovered,
     how_to_read: [
       'A posted date does not mean a provider is late. CMS posts dates months ahead, and most dates in the list have already passed.',
-      'A blank or TBD date does not show that a provider is exempt, compliant or not due. CMS says TBD means it has not set the date yet. tbd_or_unassigned counts blank and TBD together. In this edition every row without a date is blank and none says TBD.',
-      'Counts are rows of the CMS list, not enrollments or providers. CMS lists an enrollment once for every NPI attached to it, so total_medicare_enrollments is higher than the number of enrollments.',
-      'Do not rank states by posted_share_pct. One Texas enrollment alone fills more than 9,000 rows. With each enrollment in the same CMS edition counted once, Texas is at 9.6% and the 15 states together are at 8.0%. Do not compare those two figures with the shares by row in this result.',
+      'A blank or TBD date does not show that a provider is exempt, compliant or not due. CMS says TBD means it has not set the date yet. rows_blank_or_tbd counts blank and TBD together. In this edition every row without a date is blank and none says TBD.',
+      'Counts are rows of the CMS list, not enrollments or providers. CMS lists an enrollment once for every NPI attached to it, so rows_in_cms_list is higher than the number of enrollments.',
+      'Do not rank states by posted_share_of_rows_pct. One Texas enrollment alone fills more than 9,000 rows. With each enrollment in the same CMS edition counted once, Texas is at 9.6% and the 15 states together are at 8.0%. Do not compare those two figures with the shares by row in this result.',
       'The counts use the Revalidation Due Date column only. The Adjusted Due Date column is empty on every row of this edition, so leaving it out changes nothing.',
       `CMS edition ${REVALIDATION_EDITION} is a snapshot. CMS publishes newer editions, so check one provider in the CMS lookup tool.`,
       'CMS may deactivate Medicare billing privileges when a provider does not revalidate (42 CFR 424.540).',

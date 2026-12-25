@@ -64,10 +64,10 @@ function readRevalidationTotals(name) {
     const row = Object.fromEntries(line.split(',').map((value, i) => [columns[i], value]));
     return Object.freeze({
       state: row.state,
-      total_medicare_enrollments: Number(row.total_medicare_enrollments),
-      posted_revalidation_due_dates: Number(row.posted_revalidation_due_dates),
-      tbd_or_unassigned: Number(row.tbd_or_unassigned),
-      posted_share_pct: Number(row.posted_share_pct),
+      rows_in_cms_list: Number(row.total_medicare_enrollments),
+      rows_with_posted_due_date: Number(row.posted_revalidation_due_dates),
+      rows_blank_or_tbd: Number(row.tbd_or_unassigned),
+      posted_share_of_rows_pct: Number(row.posted_share_pct),
       cms_dataset_edition: row.cms_dataset_edition,
     });
   });

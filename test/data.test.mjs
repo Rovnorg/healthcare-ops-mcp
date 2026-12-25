@@ -79,8 +79,8 @@ test('each compact has a review date, official sources and counts that add up', 
 
 test('revalidation rows add up', () => {
   for (const row of REVALIDATION_TOTALS) {
-    assert.equal(row.posted_revalidation_due_dates + row.tbd_or_unassigned, row.total_medicare_enrollments, row.state);
-    assert.ok(Math.abs((row.posted_revalidation_due_dates / row.total_medicare_enrollments) * 100 - row.posted_share_pct) <= 0.051, row.state);
+    assert.equal(row.rows_with_posted_due_date + row.rows_blank_or_tbd, row.rows_in_cms_list, row.state);
+    assert.ok(Math.abs((row.rows_with_posted_due_date / row.rows_in_cms_list) * 100 - row.posted_share_of_rows_pct) <= 0.051, row.state);
   }
   assert.equal(new Set(REVALIDATION_TOTALS.map((row) => row.cms_dataset_edition)).size, 1);
 });

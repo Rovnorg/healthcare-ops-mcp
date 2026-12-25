@@ -105,7 +105,7 @@ npm run build-examples   # then rebuild the examples
 npm test                 # fails if a count in the README is now out of date
 ```
 
-The Medicare counts are rows of the CMS list. The column `total_medicare_enrollments` keeps its name for callers, but CMS lists an enrollment once for every NPI attached to it, so it is higher than the number of enrollments. Counts of enrollments are in the [revalidation dataset](https://github.com/Rovnorg/cms-medicare-revalidation-us).
+The Medicare counts are rows of the CMS list. CMS lists an enrollment once for every NPI attached to it, so there are more rows than enrollments. The CSV file keeps its published column name `total_medicare_enrollments`, and the tool returns that column as `rows_in_cms_list`. Counts of enrollments are in the [revalidation dataset](https://github.com/Rovnorg/cms-medicare-revalidation-us).
 
 Before a release, publish the [licensing directory](https://github.com/Rovnorg/us-healthcare-licensing-directory) and the [revalidation dataset](https://github.com/Rovnorg/cms-medicare-revalidation-us) first. Then run both `sync-data` commands. Each must end with `(unchanged)`. If one does not, this repository holds data its source does not show.
 

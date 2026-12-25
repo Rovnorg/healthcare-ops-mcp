@@ -185,7 +185,7 @@ test('counts and dates in the docs match the data', () => {
   const checks = JURISDICTIONS_51.flatMap((j) => j.prestart_checks);
   const medicaid = Object.entries(STATE_MEDICAID_EXCLUSIONS);
   const format = (value) => value.toLocaleString('en-US');
-  const posted = (rows) => format(rows.reduce((sum, row) => sum + row.posted_revalidation_due_dates, 0));
+  const posted = (rows) => format(rows.reduce((sum, row) => sum + row.rows_with_posted_due_date, 0));
   for (const phrase of [
     `version ${VERSION}, the ${TOOL_NAMES.length} tools below`,
     `${open()} of ${format(renewal.length)} renewal values: ${open('ce_broker_mandated')} on whether CE Broker is required, ${open('estimated_fee_usd')} fees, ${open('required_hours')} hour counts and ${open('cycle_months')} renewal cycles. Also ${count(JURISDICTIONS_51, (j) => j.np_review_status === 'unverified')} of ${JURISDICTIONS_51.length} nurse practitioner tiers`,

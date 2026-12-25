@@ -188,10 +188,10 @@ const imlcState = obj({
   note: orNull(str()),
 });
 const revalidationCounts = {
-  total_medicare_enrollments: orNull(int('Rows in the CMS list. Higher than the number of enrollments.')),
-  posted_revalidation_due_dates: orNull(int('Rows with a posted due date.')),
-  tbd_or_unassigned: orNull(int('Rows with a blank or TBD due date.')),
-  posted_share_pct: orNull(num('Rows with a posted due date as a percentage of rows.')),
+  rows_in_cms_list: orNull(int('Rows in the CMS list. Higher than the number of enrollments.')),
+  rows_with_posted_due_date: orNull(int('Rows with a posted due date.')),
+  rows_blank_or_tbd: orNull(int('Rows with a blank or TBD due date.')),
+  posted_share_of_rows_pct: orNull(num('Rows with a posted due date as a percentage of rows.')),
 };
 const prestartKind = oneOf(PRESTART_KINDS, 'criminal_background covers fingerprint checks and name based record checks. The summary says which.');
 const prestartConfidence = oneOf(['official_text_seen', 'secondary_source_only']);
@@ -249,8 +249,8 @@ export const TOOL_DEFINITIONS = Object.freeze([
             dueDateStatus: oneOf(['posted', 'tbd', 'blank']),
             adjustedDueDate: str('The CMS column Adjusted Due Date, as CMS returned it. CMS calls it the next due date, but left it blank on every row of the November and December 2026 editions.'),
             adjustedDueDateStatus: oneOf(['posted', 'tbd', 'blank']),
-            receivingReassignments: str('For a person: how many organizations they reassign Medicare benefits to or work for. Empty when CMS left it blank.'),
-            reassignedToCount: str('For an organization: how many people reassign Medicare benefits to it or work for it. Empty when CMS left it blank.'),
+            receivingReassignments: str('How many organization enrollments this enrollment reassigns Medicare benefits to or works for. Not a count of organizations: one can hold several enrollments. Empty when CMS left it blank.'),
+            reassignedToCount: str('How many individual enrollments reassign Medicare benefits to this enrollment or work for it. Not a count of people: one can hold several enrollments. Empty when CMS left it blank.'),
           }),
         ),
         enrollmentsMayBeIncomplete: bool('True when the row limit of 25 was reached.'),

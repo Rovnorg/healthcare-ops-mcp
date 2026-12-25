@@ -447,28 +447,30 @@ test('revalidation counts cover 15 states and say which ones are missing', async
   assert.equal(all.states_not_covered.length, 36);
   assert.deepEqual([...all.states_covered, ...all.states_not_covered].sort(), [...CODES].sort());
   const sum = (key) => all.states.reduce((total, row) => total + row[key], 0);
-  assert.equal(all.covered_states_total.total_medicare_enrollments, sum('total_medicare_enrollments'));
-  assert.equal(all.covered_states_total.posted_revalidation_due_dates + all.covered_states_total.tbd_or_unassigned, sum('total_medicare_enrollments'));
+  assert.equal(all.covered_states_total.rows_in_cms_list, sum('rows_in_cms_list'));
+  assert.equal(all.covered_states_total.rows_with_posted_due_date + all.covered_states_total.rows_blank_or_tbd, sum('rows_in_cms_list'));
   assert.match(all.coverage_note, /not national totals/);
 
   const texas = await resultOf('get_medicare_revalidation_exposure', { state: 'TX' });
   assert.equal(texas.coverage_status, 'covered');
   assert.deepEqual(
-    [texas.total_medicare_enrollments, texas.posted_revalidation_due_dates, texas.tbd_or_unassigned, texas.posted_share_pct, texas.cms_dataset_edition],
+    [texas.rows_in_cms_list, texas.rows_with_posted_due_date, texas.rows_blank_or_tbd, texas.posted_share_of_rows_pct, texas.cms_dataset_edition],
     [222775, 34795, 187980, 15.6, '2026-11-01'],
   );
 
   const colorado = await resultOf('get_medicare_revalidation_exposure', { state: 'CO' });
   assert.equal(colorado.coverage_status, 'not_covered');
-  assert.equal(colorado.total_medicare_enrollments, null);
-  assert.equal(colorado.null_status.total_medicare_enrollments, 'not_covered');
+  assert.equal(colorado.rows_in_cms_list, null);
+  assert.equal(colorado.null_status.rows_in_cms_list, 'not_covered');
   assert.match(colorado.coverage_note, /no figures for Colorado/);
   for (const result of [all, texas, colorado]) {
     const notes = result.how_to_read.join(' ');
     assert.match(notes, /blank or TBD date does not show that a provider is exempt, compliant or not due/);
     assert.match(notes, /Counts are rows of the CMS list, not enrollments or providers/);
-    assert.match(notes, /Do not rank states by posted_share_pct/);
+    assert.match(notes, /Do not rank states by posted_share_of_rows_pct/);
     assert.match(notes, /none says TBD/);
+    // No figure may be named as a count of enrollments, because CMS lists one enrollment on many rows.
+    assert.doesNotMatch(JSON.stringify(result), /"[a-z_]*enrollments":/);
   }
   for (const result of [all, texas]) assert.match(result.citation.cite_as, /15 states only, counts are rows of the CMS list and not enrollments/);
   assert.match(colorado.citation.cite_as, /no figures for Colorado/);
@@ -491,6 +493,7 @@ test('revalidation lookup reports what CMS returned and claims no edition', asyn
   assert.equal(found.citation.publisher, 'Centers for Medicare & Medicaid Services (CMS)');
   assert.match(found.howToRead.join(' '), /posted date that has passed does not show that a provider is late/);
   assert.match(found.howToRead.join(' '), /blank there says nothing about this provider/);
+  assert.match(found.howToRead.join(' '), /Neither counts organizations or people/);
   // CMS fills the first column for a person and the second for an organization.
   assert.deepEqual([found.enrollments[0].receivingReassignments, found.enrollments[0].reassignedToCount], ['1', '']);
 
