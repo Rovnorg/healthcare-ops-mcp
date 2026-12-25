@@ -18,6 +18,7 @@ globalThis.fetch = async (url) => assert.fail(`live request to ${url}`);
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOSTED_URL = 'https://rovn.to/api/mcp';
+const givesHostedUrl = (text) => (text.match(/https:\/\/[^\s"'`<>()[\]]+/g) ?? []).some((url) => url === HOSTED_URL);
 const LOCAL_PATH = '/absolute/path/to/healthcare-ops-mcp/src/server.mjs';
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
 const filesIn = (dir) => readdirSync(join(ROOT, dir)).map((name) => `${dir}/${name}`);
@@ -126,8 +127,9 @@ test('each client file has the keys that client reads, and the guide shows the s
 });
 
 test('ChatGPT is shown the hosted server only, never a local command', () => {
+  for (const other of [`${HOSTED_URL}-old`, `https://example.com/?to=${HOSTED_URL}`]) assert.ok(!givesHostedUrl(other), other);
   for (const content of [section('docs/clients.md', 'ChatGPT'), read('examples/clients/chatgpt.md')]) {
-    assert.ok(content.includes(HOSTED_URL));
+    assert.ok(givesHostedUrl(content));
     assert.doesNotMatch(content, /server\.mjs|\bnode\b|"command"|localhost|127\.0\.0\.1/);
   }
 });
@@ -144,7 +146,7 @@ test('the local settings start this server', { timeout: 20_000 }, async () => {
 });
 
 test('every page that gives the hosted address says it is a separate deployment', () => {
-  for (const path of PAGES.filter((page) => read(page).includes(HOSTED_URL))) assert.match(read(path), /separate deployment/, path);
+  for (const path of PAGES.filter((page) => givesHostedUrl(read(page)))) assert.match(read(path), /separate deployment/, path);
   assert.match(section('README.md', 'Connect'), /version and tool set may differ from this repository/);
 });
 
