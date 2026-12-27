@@ -620,3 +620,34 @@ test('delayed start cost is arithmetic on the figures supplied', async () => {
   assert.equal(bare.derived.null_status.total_estimated_impact_usd, 'not_provided');
   assert.deepEqual(bare.sources, []);
 });
+
+test('non-200 2xx responses (202/206) fail closed as upstream_unavailable and exclusion checklists enforce SAM-vs-Medicaid independence', async () => {
+  for (const status of [202, 206]) {
+    const fetch2xx = async () => ({
+      ok: true,
+      status,
+      json: async () => SYNTHETIC_NPPES,
+    });
+    const nppes = await resultOf('lookup_nppes_provider', { npi: NPI }, { fetchImpl: fetch2xx });
+    assert.deepEqual([nppes.found, nppes.lookupStatus, nppes.upstreamStatus], [false, 'upstream_unavailable', status]);
+
+    const fetchCms2xx = async () => ({
+      ok: true,
+      status,
+      json: async () => [SYNTHETIC_ROW],
+    });
+    const reval = await resultOf('lookup_medicare_revalidation', { npi: NPI }, { fetchImpl: fetchCms2xx });
+    assert.deepEqual([reval.lookupStatus, reval.enrollments.length, reval.upstreamUnavailable], ['upstream_unavailable', 0, true]);
+  }
+
+  const txOig = await resultOf('get_oig_exclusion_checklist', { state: 'TX' });
+  assert.ok(
+    txOig.matchingDiscipline.some((line) => /SAM\.gov.*independent/i.test(line) && /state Medicaid/i.test(line)),
+    'get_oig_exclusion_checklist must state SAM.gov vs state Medicaid independence',
+  );
+  const snf = await resultOf('get_snf_onboarding_checklist', { role: 'rn', state: 'TX' });
+  assert.ok(
+    snf.tracks.track2_federal_and_state_exclusions.some((line) => /independently of SAM\.gov/i.test(line)),
+    'SNF track 2 must state state Medicaid independence from SAM.gov',
+  );
+});

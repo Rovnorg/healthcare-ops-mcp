@@ -52,6 +52,10 @@ Rōvn assigned each label from the state rule in `npCpaStatute`, so a label can 
 
 `criminal_background` covers fingerprint checks and name based record checks. Some checks are due within days after hire, not before. The `summary` of each entry says which.
 
+### Exclusion screening independence and scope boundary
+
+HHS OIG LEIE, SAM.gov federal debarment and state Medicaid exclusion lists are independent checks: a clear SAM.gov search never clears or substitutes for a fresh state Medicaid check, and a state Medicaid sanction must not be conflated with SAM.gov. Live transactional workflows in the separate Rōvn CVO engine (such as Texas TDLR allied health Socrata checks, May 2025 BLS OEWS wage benchmarks, CMS 9115-F FHIR payer directory lookups and school-only verification packages) are outside this read-only reference server.
+
 ### Lookup status
 
 | `lookupStatus` | Meaning |
