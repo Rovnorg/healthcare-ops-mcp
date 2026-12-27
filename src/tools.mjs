@@ -213,6 +213,7 @@ async function fetchJson(url, fetchImpl, init = {}) {
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
   try {
     const res = await fetchImpl(url, {
+      redirect: 'error',
       ...init,
       headers: {
         Accept: 'application/json',
@@ -221,7 +222,8 @@ async function fetchJson(url, fetchImpl, init = {}) {
       },
       signal: controller.signal,
     });
-    if (!res.ok) return { ok: false, status: res.status, data: null };
+    // Strict HTTP 200 only: never treat 202 Accepted or 206 Partial Content as confirmed live data.
+    if (!res.ok || res.status !== 200) return { ok: false, status: res.status, data: null };
     return { ok: true, status: res.status, data: await res.json() };
   } catch {
     return { ok: false, status: 502, data: null };
@@ -1162,11 +1164,17 @@ function buildFunnelLinks(capability, result, extraLinks) {
     const rawState =
       typeof result?.code === 'string'
         ? result.code
-        : typeof result?.home_state?.code === 'string'
-          ? result.home_state.code
-          : typeof result?.state === 'string'
-            ? result.state
-            : '';
+        : typeof result?.homeState?.code === 'string'
+          ? result.homeState.code
+          : typeof result?.home_state?.code === 'string'
+            ? result.home_state.code
+            : typeof result?.state?.code === 'string'
+              ? result.state.code
+              : typeof result?.statePointers?.code === 'string'
+                ? result.statePointers.code
+                : typeof result?.state === 'string'
+                  ? result.state
+                  : '';
     const st = rawState.trim().toLowerCase();
     if (/^[a-z]{2}$/.test(st)) {
       realityPageUrl = `${ROVN_HOME}/coverage/${st}`;
@@ -1448,7 +1456,13 @@ async function queryHealthcareOps(args, fetchImpl) {
         ? ['npiregistry.cms.hhs.gov']
         : cap.id === 'medicare_revalidation_exposure'
           ? ['data/medicare-revalidation-state-totals-2026-11.csv']
-          : ['data/jurisdictions_51.json', 'data/compacts_17.json'];
+          : cap.id === 'delayed_start_cost'
+            ? ['caller_supplied_inputs']
+            : cap.id === 'oig_exclusion_checklist' || cap.id === 'snf_onboarding_checklist'
+              ? ['src/checklists.mjs', 'data/jurisdictions_51.json']
+              : cap.id === 'state_licensing_board' || cap.id === 'np_practice_authority' || cap.id === 'prestart_requirements'
+                ? ['data/jurisdictions_51.json']
+                : ['data/jurisdictions_51.json', 'data/compacts_17.json'];
 
   const links = {};
   if (cap.id === 'state_licensing_board' && typeof sc?.code === 'string') {

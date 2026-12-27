@@ -282,3 +282,58 @@ test('stdio --compact and HTTP ?mode=compact serve the 2-tool surface while pres
     await new Promise((resolve) => server.close(resolve));
   }
 });
+
+test('query_healthcare_ops routes state funnel links for camelCase/nested results, sets exact checked sources, and refuses 202/206 hosted proxy answers', async () => {
+  const { outputSchema } = PRIMARY_TWO_TOOLS.find((tool) => tool.name === 'query_healthcare_ops');
+
+  const nlc = await callTool('query_healthcare_ops', {
+    capability: 'nlc_compact_status',
+    params: { home_state: 'TX', work_state: 'GA' },
+  });
+  assert.equal(nlc.structuredContent.links.reality_page_url, 'https://rovn.to/coverage/tx');
+  assert.equal(new URL(nlc.structuredContent.links.instant_booking_url).searchParams.get('state'), 'TX');
+  assert.deepEqual(validate(outputSchema, nlc.structuredContent), []);
+
+  const oig = await callTool('query_healthcare_ops', {
+    capability: 'oig_exclusion_checklist',
+    params: { state: 'NY' },
+  });
+  assert.equal(oig.structuredContent.links.reality_page_url, 'https://rovn.to/coverage/ny');
+  assert.deepEqual(oig.structuredContent.checked, ['src/checklists.mjs', 'data/jurisdictions_51.json']);
+  assert.deepEqual(validate(outputSchema, oig.structuredContent), []);
+
+  const snf = await callTool('query_healthcare_ops', {
+    capability: 'snf_onboarding_checklist',
+    params: { role: 'rn', state: 'TX' },
+  });
+  assert.equal(snf.structuredContent.links.reality_page_url, 'https://rovn.to/coverage/tx');
+  assert.deepEqual(snf.structuredContent.checked, ['src/checklists.mjs', 'data/jurisdictions_51.json']);
+  assert.deepEqual(validate(outputSchema, snf.structuredContent), []);
+
+  const cost = await callTool('query_healthcare_ops', {
+    capability: 'delayed_start_cost',
+    params: { delayed_days: 10, agency_hourly_rate_usd: 110, employed_loaded_hourly_rate_usd: 60 },
+  });
+  assert.deepEqual(cost.structuredContent.checked, ['caller_supplied_inputs']);
+  assert.deepEqual(validate(outputSchema, cost.structuredContent), []);
+
+  for (const status of [202, 206]) {
+    const partialFetch = async () => ({
+      ok: true,
+      status,
+      json: async () => ({
+        jsonrpc: '2.0',
+        id: 1,
+        result: { structuredContent: { matched: 1, hospitals: [] } },
+      }),
+    });
+    const res = await callTool(
+      'query_healthcare_ops',
+      { capability: 'hospital_reality_record', params: { name: 'Emory University Hospital', state: 'GA' } },
+      { fetchImpl: partialFetch },
+    );
+    assert.equal(res.structuredContent.status, 'partial');
+    assert.equal(res.structuredContent.result.upstreamStatus, status);
+    assert.deepEqual(validate(outputSchema, res.structuredContent), []);
+  }
+});

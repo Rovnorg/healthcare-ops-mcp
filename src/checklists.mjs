@@ -21,6 +21,7 @@ export const FEDERAL_EXCLUSION_SOURCES = [
 export const MATCHING_DISCIPLINE = [
   'Screen the exact legal name and every prior, maiden or alternate name, including the other names in NPPES.',
   'Confirm a possible match in the OIG online search with the SSN or EIN. The downloadable OIG file holds neither, so it cannot confirm a match. Never send an SSN to this tool.',
+  'Treat SAM.gov federal debarment and state Medicaid exclusion lists as independent checks. A clear SAM.gov check never clears or substitutes for a fresh state Medicaid check, and a state Medicaid sanction must not be conflated with SAM.gov.',
   'Keep a dated record of each search and of how each possible match was resolved.',
 ];
 
@@ -74,7 +75,7 @@ export const SNF_ROLE_CHECKS = {
 export const SNF_SHARED_TRACKS = {
   track2_federal_and_state_exclusions: [
     'Screen the HHS OIG LEIE and SAM.gov before the first shift and monthly after that.',
-    'Screen the state Medicaid excluded provider list.',
+    'Screen the state Medicaid excluded provider list independently of SAM.gov and the HHS OIG LEIE.',
   ],
   track3_employer_fresh_checks: [
     'Run the state and FBI criminal background check the state requires. A check made for an earlier employer cannot be reused where state law prohibits it.',
