@@ -152,6 +152,7 @@ test('bad input is a tool error the caller can act on', async () => {
     ['estimate_delayed_start_cost', { delayed_days: 0 }, /1 to 365/],
     ['estimate_delayed_start_cost', { delayed_days: 14, agency_hourly_rate_usd: '110' }, /agency_hourly_rate_usd must be a number/],
     ['estimate_delayed_start_cost', { delayed_days: 14, daily_unbilled_revenue_usd: -1 }, /0 or more/],
+    ['estimate_delayed_start_cost', { delayed_days: 365, daily_unbilled_revenue_usd: 1e308 }, /too large to report in cents/],
   ];
   assert.deepEqual([...new Set(cases.map(([name]) => name))].sort(), TOOL_DEFINITIONS.map((tool) => tool.name).sort(), 'every tool has an error case');
   for (const [name, args, message] of cases) {
@@ -593,6 +594,30 @@ test('checklists say whether the state note was reviewed and whether the state w
     assert.equal(Object.keys(snf.tracks).length, 4);
     assert.equal(snf.null_status.statePointers, 'not_provided');
   }
+});
+
+test('delayed start rounds decimal half cents once per component before adding', async () => {
+  const cost = (params) => resultOf('estimate_delayed_start_cost', {
+    delayed_days: 1, hours_per_week: 7, ...params,
+  });
+  const full = await cost({
+    agency_hourly_rate_usd: 61.005, employed_loaded_hourly_rate_usd: 60,
+    daily_unbilled_revenue_usd: 1.005,
+  });
+  assert.equal(full.derived.agency_spread_per_hour_usd, 1.01);
+  assert.equal(full.derived.agency_premium_usd, 1.01);
+  assert.equal(full.derived.delayed_billing_exposure_usd, 1.01);
+  assert.equal(full.derived.total_estimated_impact_usd, 2.02);
+  const fractional = await cost({
+    hours_per_week: 1, agency_hourly_rate_usd: 7.035, employed_loaded_hourly_rate_usd: 0,
+  });
+  assert.equal(fractional.derived.agency_premium_usd, 1.01);
+  const tiny = await cost({ daily_unbilled_revenue_usd: 1e-7 });
+  assert.equal(tiny.derived.total_estimated_impact_usd, 0);
+  const below = await cost({ daily_unbilled_revenue_usd: 1.0049999999999997 });
+  assert.equal(below.derived.total_estimated_impact_usd, 1);
+  const larger = await cost({ daily_unbilled_revenue_usd: 1.004, open_hires: 2 });
+  assert.equal(larger.derived.total_estimated_impact_usd, 2.01);
 });
 
 test('delayed start cost is arithmetic on the figures supplied', async () => {
