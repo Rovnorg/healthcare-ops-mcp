@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      styne:
+        description: Use Styne for this run only
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,7 +20,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ inputs.styne && 'tr-4x8' || 'ubuntu-24.04' }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
