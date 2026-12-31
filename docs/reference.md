@@ -70,6 +70,10 @@ HHS OIG LEIE, SAM.gov federal debarment and state Medicaid exclusion lists are i
 
 `open_hires` is 1 and `hours_per_week` is 36 when you leave them out. `defaulted_inputs` and `note` name each default that was used. No rate has a default.
 
+Agency premium requires both hourly rates. Multiply the positive difference between them by weekly hours, delayed days and hires, then divide by seven. Delayed billing is daily unbilled revenue per hire times delayed days and hires. The calculation uses the supplied numbers at their full parsed precision, even when the displayed hourly difference or hours are rounded. Each cost rounds to cents, with half cents rounded up, before the total is added.
+
+A missing cost is `null`. The total includes whichever costs can be calculated and is `null` if neither can be calculated. If agency cover lets the facility keep billing, use the premium alone.
+
 ### Compact mode and RunEnvelope
 
 Start the server with `node src/server.mjs --compact` (or call `POST /mcp?mode=compact` over local HTTP) to expose a 2-tool surface in `tools/list`: `discover_healthcare_capabilities` and `query_healthcare_ops`. All 12 direct tools remain callable for backwards compatibility.

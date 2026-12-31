@@ -152,8 +152,12 @@ export const CAPABILITY_CATALOG = Object.freeze([
     id: 'delayed_start_cost',
     directTool: 'estimate_delayed_start_cost',
     provenanceClass: 'public_analytics_enrichment',
-    keywords: ['cost', 'roi', 'delay', 'delayed', 'agency', 'billing', 'unbilled', 'revenue', 'calculator', 'start'],
-    summary: 'Deterministic delayed start agency spread and delayed billing exposure arithmetic strictly from caller supplied inputs.',
+    keywords: ['cost', 'roi', 'delay', 'delayed', 'agency', 'spread', 'billing', 'unbilled', 'revenue', 'calculator', 'start'],
+    summary: 'Estimate agency premium and delayed billing from your own rates. Replace the example figures with your own.',
+    exampleParams: {
+      delayed_days: 14, open_hires: 2, agency_hourly_rate_usd: 110,
+      employed_loaded_hourly_rate_usd: 60, daily_unbilled_revenue_usd: 1000,
+    },
     paramsSchema: {
       delayed_days: 'Number 1 to 365 (required)',
       open_hires: 'Optional 1 to 500',
@@ -1071,6 +1075,37 @@ function getSnfOnboardingChecklist({ role: rawRole, state }) {
   });
 }
 
+// Use the decimal value exposed by JSON.parse. Keep the weekly divisor and
+// fractional rates exact until each component is expressed in cents.
+function decimal(value) {
+  const [mantissa, exponent = '0'] = String(value).split('e');
+  const [whole, fraction = ''] = mantissa.split('.');
+  const places = fraction.length - Number(exponent);
+  return {
+    units: BigInt(whole + fraction) * 10n ** BigInt(Math.max(0, -places)),
+    scale: 10n ** BigInt(Math.max(0, places)),
+  };
+}
+
+function hundredths(factors, divisor = 1n) {
+  let numerator = 100n;
+  let denominator = divisor;
+  for (const { units, scale } of factors) {
+    numerator *= units;
+    denominator *= scale;
+  }
+  return (numerator + denominator / 2n) / denominator;
+}
+
+function dollars(amount) {
+  if (amount === null) return null;
+  const value = Number(amount) / 100;
+  if (amount > BigInt(Number.MAX_SAFE_INTEGER) || hundredths([decimal(value)]) !== amount) {
+    throw new InputError('The supplied figures produce an amount too large to report in cents.');
+  }
+  return value;
+}
+
 function estimateDelayedStartCost(args) {
   const defaults = { open_hires: 1, hours_per_week: 36 };
   const days = numberBetween(args, 'delayed_days', { min: 1, max: 365, required: true });
@@ -1081,11 +1116,18 @@ function estimateDelayedStartCost(args) {
   const employedRate = numberBetween(args, 'employed_loaded_hourly_rate_usd');
   const dailyRevenue = numberBetween(args, 'daily_unbilled_revenue_usd');
 
-  const hoursPerHire = (days / 7) * hoursPerWeek;
-  const spread = agencyRate === null || employedRate === null ? null : Math.max(0, agencyRate - employedRate);
-  const premium = spread === null ? null : roundTo(spread * hoursPerHire * hires, 2);
-  const billing = dailyRevenue === null ? null : roundTo(dailyRevenue * days * hires, 2);
-  const total = premium === null && billing === null ? null : roundTo((premium ?? 0) + (billing ?? 0), 2);
+  const duration = [decimal(days), decimal(hoursPerWeek)];
+  const headcount = decimal(hires);
+  let spread = null;
+  if (agencyRate !== null && employedRate !== null) {
+    const a = decimal(agencyRate);
+    const b = decimal(employedRate);
+    const difference = a.units * b.scale - b.units * a.scale;
+    spread = { units: difference > 0n ? difference : 0n, scale: a.scale * b.scale };
+  }
+  const premium = spread === null ? null : hundredths([spread, ...duration, headcount], 7n);
+  const billing = dailyRevenue === null ? null : hundredths([decimal(dailyRevenue), decimal(days), headcount]);
+  const total = premium === null && billing === null ? null : (premium ?? 0n) + (billing ?? 0n);
   const notProvided = (entries) => Object.fromEntries(Object.entries(entries).filter(([, value]) => value === null).map(([key]) => [key, 'not_provided']));
   const inputs = {
     delayed_days: days,
@@ -1096,17 +1138,30 @@ function estimateDelayedStartCost(args) {
     daily_unbilled_revenue_usd: dailyRevenue,
   };
   const derived = {
-    delayed_hours_per_hire: roundTo(hoursPerHire, 2),
-    agency_spread_per_hour_usd: roundTo(spread, 2),
-    agency_premium_usd: premium,
-    delayed_billing_exposure_usd: billing,
-    total_estimated_impact_usd: total,
+    delayed_hours_per_hire: Number(hundredths(duration, 7n)) / 100,
+    agency_spread_per_hour_usd: spread === null ? null : dollars(hundredths([spread])),
+    agency_premium_usd: dollars(premium),
+    delayed_billing_exposure_usd: dollars(billing),
+    total_estimated_impact_usd: dollars(total),
   };
+  const notes = ['The estimate uses only the rates you supplied.'];
+  if (defaulted.length) {
+    notes.push(`The calculation used the default for ${nameList(defaulted.map((key) => `${key} (${defaults[key]})`))}.`);
+  }
+  if (premium !== null) notes.push('An agency rate below the employed rate counts as zero premium.');
+  if (total === null) {
+    notes.push('To get a total, supply both hourly rates or the daily unbilled revenue per hire.');
+  } else {
+    if (premium === null) notes.push('The total includes only delayed billing. Supply both hourly rates to include the agency premium.');
+    else if (billing === null) notes.push('The total includes only the agency premium. Supply daily unbilled revenue per hire to include delayed billing.');
+    else notes.push('The total adds agency premium and delayed billing. If agency cover lets you keep billing, use the premium alone.');
+    notes.push('Each cost is rounded to cents before addition, with half cents rounded up.');
+  }
   return ok({
     inputs: { ...inputs, null_status: notProvided(inputs) },
     derived: { ...derived, null_status: notProvided(derived) },
     defaulted_inputs: defaulted,
-    note: `Arithmetic on the figures supplied; no rates are assumed.${defaulted.length ? ` Not supplied, so a default was used: ${nameList(defaulted.map((key) => `${key} ${defaults[key]}`))}.` : ''} An agency rate below the employed rate counts as zero premium. The total adds agency premium and delayed billing. If agency cover lets you keep billing, use the premium alone.`,
+    note: notes.join(' '),
     sources: [],
     citation: calculationCitation({ title: 'Delayed start cost estimate', calculatedAt: new Date().toISOString() }),
   });
@@ -1284,7 +1339,7 @@ function discoverHealthcareCapabilities(args) {
       params_schema: cap.paramsSchema,
       markdown_pattern: cap.markdownPattern,
       openapi_pattern: cap.openapiPattern,
-      call_example: { tool: 'query_healthcare_ops', arguments: { capability: cap.id, params: {} } },
+      call_example: { tool: 'query_healthcare_ops', arguments: { capability: cap.id, params: { ...cap.exampleParams } } },
     })),
     discovery: {
       llms_txt: `${ROVN_HOME}/llms.txt`,
