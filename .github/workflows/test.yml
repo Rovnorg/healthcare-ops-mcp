@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ${{ (inputs.styne || vars.ROVN_STYNE_CI == 'true') && 'tr-4x8' || ('ubuntu-24.04') }}
+    runs-on: ${{ inputs.styne && 'tr-4x8' || 'ubuntu-24.04' }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
