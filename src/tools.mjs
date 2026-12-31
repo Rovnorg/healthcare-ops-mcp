@@ -152,8 +152,12 @@ export const CAPABILITY_CATALOG = Object.freeze([
     id: 'delayed_start_cost',
     directTool: 'estimate_delayed_start_cost',
     provenanceClass: 'public_analytics_enrichment',
-    keywords: ['cost', 'roi', 'delay', 'delayed', 'agency', 'billing', 'unbilled', 'revenue', 'calculator', 'start'],
-    summary: 'Deterministic delayed start agency spread and delayed billing exposure arithmetic strictly from caller supplied inputs.',
+    keywords: ['cost', 'roi', 'delay', 'delayed', 'agency', 'spread', 'billing', 'unbilled', 'revenue', 'calculator', 'start'],
+    summary: 'Estimate agency premium and delayed billing from your own rates. Replace the example figures with your own.',
+    exampleParams: {
+      delayed_days: 14, open_hires: 2, agency_hourly_rate_usd: 110,
+      employed_loaded_hourly_rate_usd: 60, daily_unbilled_revenue_usd: 1000,
+    },
     paramsSchema: {
       delayed_days: 'Number 1 to 365 (required)',
       open_hires: 'Optional 1 to 500',
@@ -1140,11 +1144,24 @@ function estimateDelayedStartCost(args) {
     delayed_billing_exposure_usd: dollars(billing),
     total_estimated_impact_usd: dollars(total),
   };
+  const notes = ['The estimate uses only the rates you supplied.'];
+  if (defaulted.length) {
+    notes.push(`The calculation used the default for ${nameList(defaulted.map((key) => `${key} (${defaults[key]})`))}.`);
+  }
+  if (premium !== null) notes.push('An agency rate below the employed rate counts as zero premium.');
+  if (total === null) {
+    notes.push('To get a total, supply both hourly rates or the daily unbilled revenue per hire.');
+  } else {
+    if (premium === null) notes.push('The total includes only delayed billing. Supply both hourly rates to include the agency premium.');
+    else if (billing === null) notes.push('The total includes only the agency premium. Supply daily unbilled revenue per hire to include delayed billing.');
+    else notes.push('The total adds agency premium and delayed billing. If agency cover lets you keep billing, use the premium alone.');
+    notes.push('Each cost is rounded to cents before addition, with half cents rounded up.');
+  }
   return ok({
     inputs: { ...inputs, null_status: notProvided(inputs) },
     derived: { ...derived, null_status: notProvided(derived) },
     defaulted_inputs: defaulted,
-    note: `The estimate uses only the rates you supplied.${defaulted.length ? ` Not supplied, so a default was used: ${nameList(defaulted.map((key) => `${key} ${defaults[key]}`))}.` : ''} An agency rate below the employed rate counts as zero premium. The total adds agency premium and delayed billing after rounding each to cents, with half cents rounded up. If agency cover lets you keep billing, use the premium alone.`,
+    note: notes.join(' '),
     sources: [],
     citation: calculationCitation({ title: 'Delayed start cost estimate', calculatedAt: new Date().toISOString() }),
   });
@@ -1322,7 +1339,7 @@ function discoverHealthcareCapabilities(args) {
       params_schema: cap.paramsSchema,
       markdown_pattern: cap.markdownPattern,
       openapi_pattern: cap.openapiPattern,
-      call_example: { tool: 'query_healthcare_ops', arguments: { capability: cap.id, params: {} } },
+      call_example: { tool: 'query_healthcare_ops', arguments: { capability: cap.id, params: { ...cap.exampleParams } } },
     })),
     discovery: {
       llms_txt: `${ROVN_HOME}/llms.txt`,

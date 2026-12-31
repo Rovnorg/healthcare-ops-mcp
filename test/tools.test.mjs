@@ -620,6 +620,21 @@ test('delayed start rounds decimal half cents once per component before adding',
   assert.equal(larger.derived.total_estimated_impact_usd, 2.01);
 });
 
+test('delayed start identifies which costs are included even when a component is zero', async () => {
+  const cost = (params) => resultOf('estimate_delayed_start_cost', { delayed_days: 1, ...params });
+  const revenue = await cost({ daily_unbilled_revenue_usd: 0, agency_hourly_rate_usd: 50 });
+  assert.equal(revenue.derived.total_estimated_impact_usd, 0);
+  assert.equal(revenue.derived.agency_premium_usd, null);
+  assert.match(revenue.note, /only delayed billing/i);
+  const premium = await cost({ agency_hourly_rate_usd: 50, employed_loaded_hourly_rate_usd: 60 });
+  assert.equal(premium.derived.total_estimated_impact_usd, 0);
+  assert.equal(premium.derived.delayed_billing_exposure_usd, null);
+  assert.match(premium.note, /only the agency premium/i);
+  const noCosts = await cost({ agency_hourly_rate_usd: 50 });
+  assert.equal(noCosts.derived.total_estimated_impact_usd, null);
+  assert.match(noCosts.note, /both hourly rates or the daily unbilled revenue/i);
+});
+
 test('delayed start cost is arithmetic on the figures supplied', async () => {
   const full = await resultOf('estimate_delayed_start_cost', {
     delayed_days: 14,
@@ -639,7 +654,7 @@ test('delayed start cost is arithmetic on the figures supplied', async () => {
   const bare = await resultOf('estimate_delayed_start_cost', { delayed_days: 7, open_hires: null });
   assert.deepEqual([bare.inputs.open_hires, bare.inputs.hours_per_week], [1, 36]);
   assert.deepEqual([full.defaulted_inputs, bare.defaulted_inputs], [[], ['open_hires', 'hours_per_week']]);
-  assert.match(bare.note, /default was used: open_hires 1 and hours_per_week 36/);
+  assert.match(bare.note, /default for open_hires \(1\) and hours_per_week \(36\)/);
   assert.doesNotMatch(full.note, /default/);
   assert.equal(bare.derived.total_estimated_impact_usd, null);
   assert.equal(bare.derived.null_status.total_estimated_impact_usd, 'not_provided');

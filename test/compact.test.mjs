@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import http from 'node:http';
 import readline from 'node:readline';
 import test from 'node:test';
@@ -72,6 +73,34 @@ test('discover_healthcare_capabilities ranks capabilities accurately and covers 
   const fallback = await callTool('discover_healthcare_capabilities', { query: 'zzzznonexistentterm', limit: 4 });
   assert.equal(fallback.structuredContent.fallbackApplied, true);
   assert.equal(fallback.structuredContent.capabilities.length, 4);
+});
+
+test('the compact delayed-start example runs unchanged and matches the direct calculator', async () => {
+  const spread = await callTool('discover_healthcare_capabilities', { query: 'hourly spread', limit: 1 });
+  assert.equal(spread.structuredContent.fallbackApplied, false);
+  assert.equal(spread.structuredContent.capabilities[0].id, 'delayed_start_cost');
+  const search = await callTool('discover_healthcare_capabilities', { query: 'delayed start cost', limit: 1 });
+  const { tool, arguments: args } = search.structuredContent.capabilities[0].call_example;
+  assert.equal(tool, 'query_healthcare_ops');
+  assert.equal(args.capability, 'delayed_start_cost');
+  const fixture = new URL('../examples/tools/estimate_delayed_start_cost.request.json', import.meta.url);
+  assert.deepEqual(args.params, JSON.parse(readFileSync(fixture, 'utf8')).params.arguments);
+  const example = await callTool(tool, args);
+  assert.equal(example.structuredContent.status, 'ok');
+  assert.equal(example.structuredContent.result.derived.total_estimated_impact_usd, 35200);
+
+  const params = {
+    delayed_days: 1, hours_per_week: 7, agency_hourly_rate_usd: 61.005,
+    employed_loaded_hourly_rate_usd: 60, daily_unbilled_revenue_usd: 1.005,
+  };
+  const answer = await callTool(tool, { ...args, params });
+  const { result, checked } = answer.structuredContent;
+  assert.deepEqual(checked, ['caller_supplied_inputs']);
+  assert.equal(result.derived.total_estimated_impact_usd, 2.02);
+  assert.deepEqual(JSON.parse(answer.content[0].text).result.derived, result.derived);
+  const direct = await callTool('estimate_delayed_start_cost', params);
+  assert.deepEqual(result.derived, direct.structuredContent.derived);
+  assert.equal(result.note, direct.structuredContent.note);
 });
 
 test('query_healthcare_ops returns 4-state RunEnvelope, SHA-256 receipt, citations, and fixed NC link', async () => {
