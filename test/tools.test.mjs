@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { COMPACTS_REVIEWED_ON } from '../src/data.mjs';
 import { COMPACTS_17, JURISDICTIONS_51, TOOL_DEFINITIONS, hasValidCheckDigit, normalizeNpi, resolveJurisdiction } from '../src/tools.mjs';
 import { schemaProblems, validate } from './json-schema.mjs';
 import { SYNTHETIC_NPPES, SYNTHETIC_ROW, assertCleanText, callChecked, mockUpstream, resultOf } from './support.mjs';
@@ -236,9 +237,14 @@ test('once an announced live date has come, the compact answers ask for a fresh 
   await onDay(t, '2026-12-31', async () => {
     const before = await imlc('GA', 'NM');
     assert.equal(before.pathway, 'target_state_not_live');
+    assert.equal((await imlc('NM', 'GA')).pathway, 'home_state_not_live');
     assert.match(before.what_the_compact_allows, /As of the \d{4}-\d{2}-\d{2} review/);
     assert.match(before.what_the_compact_allows, /Check whether it has gone live since/);
     assert.doesNotMatch(before.citation.cite_as, /has passed since the review/);
+  });
+  await onDay(t, '2027-01-01', async () => {
+    assert.equal((await imlc('GA', 'NM')).pathway, 'target_state_live_date_passed');
+    assert.equal((await imlc('NM', 'GA')).pathway, 'home_state_live_date_passed');
   });
   await onDay(t, '2027-01-15', async () => {
     const target = await imlc('GA', 'NM');
@@ -316,7 +322,8 @@ test('NLC: states where it is live, enacted only, and outside are told apart', a
   }
 });
 
-test('IMLC: principal license limits, states still implementing, and separate licenses', async () => {
+test('IMLC: principal license limits, states still implementing, and separate licenses at review', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date(`${COMPACTS_REVIEWED_ON}T12:00:00Z`) });
   const check = (home_state, target_state) => resultOf('check_imlc_compact_status', { home_state, target_state });
 
   const open = await check('GA', 'TX');

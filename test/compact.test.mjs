@@ -75,6 +75,35 @@ test('discover_healthcare_capabilities ranks capabilities accurately and covers 
   assert.equal(fallback.structuredContent.capabilities.length, 4);
 });
 
+test('every offline discovery example runs unchanged and matches its direct tool', async (t) => {
+  // The delayed-start citation includes the instant of calculation.
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-25T12:00:00Z') });
+  const invoke = async (name, args, compact) => {
+    const reply = await handleJsonRpc(
+      { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } },
+      { compact },
+    );
+    assert.equal(reply.error, undefined);
+    assert.equal(reply.result.isError, undefined, `${name}: ${reply.result.structuredContent.error}`);
+    return reply.result.structuredContent;
+  };
+  const discovery = await invoke('discover_healthcare_capabilities', { query: 'ALL', limit: 20 }, true);
+  const offline = TOOL_DEFINITIONS.filter((tool) => !tool.annotations.openWorldHint && !PRIMARY_TWO_TOOLS.includes(tool));
+  assert.equal(offline.length, 10);
+  for (const { name } of offline) {
+    const { id } = CAPABILITY_CATALOG.find((cap) => cap.directTool === name);
+    const { tool, arguments: args } = discovery.capabilities.find((cap) => cap.id === id).call_example;
+    assert.equal(tool, 'query_healthcare_ops');
+    assert.equal(args.capability, id);
+    const example = await invoke(tool, args, true);
+    assert.equal(example.status, 'ok', id);
+    const fixture = new URL(`../examples/tools/${name}.request.json`, import.meta.url);
+    const params = JSON.parse(readFileSync(fixture, 'utf8')).params.arguments;
+    assert.deepEqual(args.params, params, id);
+    assert.deepEqual(example.result, await invoke(name, params, false), id);
+  }
+});
+
 test('the compact delayed-start example runs unchanged and matches the direct calculator', async () => {
   const spread = await callTool('discover_healthcare_capabilities', { query: 'hourly spread', limit: 1 });
   assert.equal(spread.structuredContent.fallbackApplied, false);

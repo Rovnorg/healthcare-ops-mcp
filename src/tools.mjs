@@ -41,6 +41,7 @@ export const CAPABILITY_CATALOG = Object.freeze([
   {
     id: 'state_licensing_board',
     directTool: 'get_state_licensing_board',
+    exampleParams: { state: 'NC' },
     provenanceClass: 'public_analytics_enrichment',
     keywords: ['state', 'board', 'bon', 'rn', 'lpn', 'cna', 'license', 'nursing', 'medical', 'jurisdiction', '51', 'registry'],
     summary: 'Official RN, LPN, MD, DO and PA licensing boards, CNA registries, NLC status and renewal rules across all 51 US jurisdictions.',
@@ -51,6 +52,7 @@ export const CAPABILITY_CATALOG = Object.freeze([
   {
     id: 'np_practice_authority',
     directTool: 'get_np_practice_authority',
+    exampleParams: { state: 'NY' },
     provenanceClass: 'public_analytics_enrichment',
     keywords: ['np', 'nurse practitioner', 'pa', 'cpa', 'collaborative', 'practice', 'authority', 'transition', 'statute', 'full', 'reduced', 'restricted'],
     summary: 'Nurse practitioner practice authority tier (full, reduced or restricted), transition hours and statutory citations across 51 jurisdictions.',
@@ -61,6 +63,7 @@ export const CAPABILITY_CATALOG = Object.freeze([
   {
     id: 'interstate_compact',
     directTool: 'get_interstate_compact_info',
+    exampleParams: { compact: 'pa-compact' },
     provenanceClass: 'public_analytics_enrichment',
     keywords: ['compact', 'interstate', 'nlc', 'imlc', 'psypact', 'aprn', 'pt', 'ot', 'ems', 'counseling', '17', 'multistate'],
     summary: 'Covered roles, license mechanism, status, compliance rule and official verification links across all 17 US healthcare compacts.',
@@ -71,6 +74,7 @@ export const CAPABILITY_CATALOG = Object.freeze([
   {
     id: 'nlc_compact_status',
     directTool: 'check_nlc_compact_status',
+    exampleParams: { home_state: 'GA', work_state: 'MA' },
     provenanceClass: 'public_analytics_enrichment',
     keywords: ['nlc', 'enlc', 'multistate', 'endorsement', 'travel', 'home', 'work', 'nurse', 'compact', 'eligibility'],
     summary: 'Evaluate Nurse Licensure Compact (NLC) multistate eligibility between a home state and an optional work state.',
@@ -81,6 +85,7 @@ export const CAPABILITY_CATALOG = Object.freeze([
   {
     id: 'imlc_compact_status',
     directTool: 'check_imlc_compact_status',
+    exampleParams: { home_state: 'HI', target_state: 'TX' },
     provenanceClass: 'public_analytics_enrichment',
     keywords: ['imlc', 'imlcc', 'physician', 'md', 'do', 'medical', 'spl', 'principal', 'compact', 'expedited'],
     summary: 'Check whether a physician can use the Interstate Medical Licensure Compact from a home state to a target state.',
@@ -91,6 +96,7 @@ export const CAPABILITY_CATALOG = Object.freeze([
   {
     id: 'prestart_requirements',
     directTool: 'get_prestart_requirements',
+    exampleParams: { state: 'CO' },
     provenanceClass: 'public_analytics_enrichment',
     keywords: ['prestart', 'background', 'fingerprint', 'abuse', 'registry', 'fair chance', 'ban the box', 'onboarding', 'hire'],
     summary: 'State abuse registries, criminal background and fingerprint rules, and fair chance hiring limits for healthcare hires.',
@@ -101,6 +107,7 @@ export const CAPABILITY_CATALOG = Object.freeze([
   {
     id: 'medicare_revalidation_exposure',
     directTool: 'get_medicare_revalidation_exposure',
+    exampleParams: { state: 'TX' },
     provenanceClass: 'public_analytics_enrichment',
     keywords: ['revalidation', 'exposure', 'rows', 'counts', 'medicare', 'state', 'totals', 'cms'],
     summary: 'Posted and blank Medicare revalidation row counts by state from the published CMS revalidation dataset (15 states covered).',
@@ -131,6 +138,7 @@ export const CAPABILITY_CATALOG = Object.freeze([
   {
     id: 'oig_exclusion_checklist',
     directTool: 'get_oig_exclusion_checklist',
+    exampleParams: { state: 'TX' },
     provenanceClass: 'public_analytics_enrichment',
     keywords: ['oig', 'leie', 'sam', 'exclusion', 'sanction', 'medicaid', 'debarment', 'compliance', 'screening'],
     summary: 'Federal HHS OIG LEIE, SAM.gov and state Medicaid exclusion screening steps and verification boundaries.',
@@ -141,6 +149,7 @@ export const CAPABILITY_CATALOG = Object.freeze([
   {
     id: 'snf_onboarding_checklist',
     directTool: 'get_snf_onboarding_checklist',
+    exampleParams: { role: 'cna', state: 'NC' },
     provenanceClass: 'public_analytics_enrichment',
     keywords: ['snf', 'nursing home', 'skilled nursing', 'cna', '42 cfr', '483.12', '483.156', 'onboarding', 'abuse'],
     summary: 'Four track parallel SNF onboarding checklist separating portable clinician records from employer fresh checks under 42 CFR 483.12 and 483.156.',
